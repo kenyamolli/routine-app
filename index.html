@@ -34,8 +34,39 @@ h1,h2,.sync,.rest,.note,.past{text-shadow:0 1px 14px rgba(0,0,0,.35)}
 .dcard{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 20px;border-radius:26px;color:#fff}
 .dnum{font:500 50px/1 "Cormorant Garamond",serif;letter-spacing:-.01em;font-variant-numeric:lining-nums}
 .dtx{display:grid;line-height:1.35;flex:1}.dtx b{font-weight:500;font-size:18px}.dtx span{font-size:13px;color:rgba(255,255,255,.75)}
-.clock{padding:10px 16px;border-radius:18px;background:rgba(0,0,0,.28);font-size:26px;display:grid;justify-items:end;gap:6px;color:#fff}
-.clock small{font-size:11px;color:rgba(255,255,255,.65);line-height:1}
+.clock{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:20px;background:rgba(0,0,0,.24);color:#fff;min-height:0}
+.clock .dial{width:58px;height:58px;flex:none}
+.clock .ct{display:grid;justify-items:start;line-height:1.1;text-align:left}
+.clock .ct b{font:500 22px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums}
+.clock .ct small{font-size:11px;color:rgba(255,255,255,.65);margin-top:4px}
+.clock.run .ct b{color:var(--g1)}
+.dial .tk{stroke:rgba(255,255,255,.55)}.dial .tk.b{stroke:#fff}
+.dial .nm{fill:rgba(255,255,255,.85);font:500 13px "Cormorant Garamond",serif;text-anchor:middle;dominant-baseline:central}
+.dial .face{fill:rgba(0,0,0,.18);stroke:rgba(255,255,255,.18)}
+.dial .hd{stroke:#fff;stroke-linecap:round}
+.dial .sc{stroke:var(--g1);stroke-linecap:round}
+#clk{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 14px) max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 18px);color:#fff;background:rgba(6,6,10,.35);-webkit-backdrop-filter:blur(36px) saturate(150%);backdrop-filter:blur(36px) saturate(150%);overflow-y:auto}
+#clk[hidden]{display:none}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:560px;width:100%;margin:0 auto}
+.ctop .x{padding:0 16px;border-radius:999px;background:rgba(var(--gt),var(--ga));border:1px solid rgba(255,255,255,.2);font-size:14px}
+.cmid{display:grid;place-items:center;align-content:center;gap:14px;flex:1 0 auto}
+.bigd{position:relative;width:min(78vw,52vh,420px);aspect-ratio:1}
+.bigd .dial{width:100%;height:100%}
+.bigd .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.bigd .mid b{font:300 clamp(54px,15vw,92px)/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.bigd .mid span{font-size:14px;color:rgba(255,255,255,.8);margin-top:6px}
+.csub{text-align:center;margin:0;color:rgba(255,255,255,.85)}
+.csub b{display:block;font:300 44px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums;color:#fff;margin-bottom:6px}
+.cbot{display:grid;gap:12px;max-width:560px;width:100%;margin:0 auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chips button{min-width:52px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(var(--gt),calc(var(--ga) * .7));font-size:15px}
+.chips button[aria-pressed=true]{background:#fff;color:#0a0a0c}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cbtns .solid{grid-column:1/-1}
+.cbtns .pill{justify-content:space-between;min-height:54px}
+.cset{border-radius:22px;padding:6px 16px;background:rgba(var(--gt),var(--ga));border:1px solid rgba(255,255,255,.2)}
+.cset summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px}
+.cset .g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:4px 0 12px;font-size:14px}
+.step{display:inline-flex;align-items:center;gap:4px}.step button{width:40px;min-height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}.step output{min-width:2.4em;text-align:center;font:500 20px "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:8;display:flex;gap:4px;padding:6px;border-radius:999px}
 .tabbar button{white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:92px;height:58px;border-radius:999px;color:rgba(255,255,255,.75);font-size:12px;padding:0 10px}
 .tabbar svg{width:20px;height:20px}
@@ -225,6 +256,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
   <h2 id="pstep"></h2><p class="pnext" id="pnext"></p>
   <div class="pbtns" id="pbtns"></div>
 </div></div>
+<div id="clk" hidden role="dialog" aria-modal="true"></div>
 <div id="toastbox"></div>
 <script>
 {
@@ -248,7 +280,8 @@ const IC={play:'<svg viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="current
 
 /* ---- 言語 ---- */
 const L={
-ja:{tabs:['今日','カレンダー','ルーティン'],titles:['今日','カレンダー','ルーティン'],
+ja:{clkModes:['時計','タイマー','ポモドーロ'],openClock:'時計を開く',tReset:'リセット',tDone:'タイマーが終了しました',timerLbl:'タイマー',phases:{work:'集中',short:'小休憩',long:'長い休憩'},cycle:(a,b)=>`${a} / ${b} セット目`,todayFocus:n=>`今日の集中 ${n} 回`,pomoSet:'ポモドーロの設定',pWork:'集中（分）',pShort:'小休憩（分）',pLong:'長い休憩（分）',pEvery:'長い休憩までのセット数',pAuto:'次を自動で開始',phaseEnd:p=>`${p}が終わりました`,nextPh:p=>`次は${p}`,custom:'分を調整',
+  tabs:['今日','カレンダー','ルーティン'],titles:['今日','カレンダー','ルーティン'],
   wd:['日','月','火','水','木','金','土'],wdl:['日','月','火','水','木','金','土'],when:['朝','昼','夜','随時'],
   wdLong:d=>'日月火水木金土'[d.getDay()]+'曜日',ym:d=>`${d.getFullYear()}年 ${d.getMonth()+1}月`,now:'現在時刻',
   lang:'言語',bgH:'背景',bgUpload:'画像を選ぶ',bgRemove:'画像を外す',bgNote:'背景画像はこの端末にのみ保存されます',dim:'暗さ',blur:'ぼかし',glassA:'ガラスの濃さ',tint:'ガラスの色',tints:['フロスト','スモーク'],bgFail:'画像を保存できませんでした。小さめの画像でお試しください',bgNames:['フロスト','霧','夜','オーロラ','ポイント','漆黒'],
@@ -276,7 +309,8 @@ ja:{tabs:['今日','カレンダー','ルーティン'],titles:['今日','カレ
   syncLogin:'未ログイン ・ ルーティン画面の設定からログインすると端末間で同期されます',
   syncCloud:'クラウドに同期済み ・ どの端末からでも続きができます',syncLocal:'この端末に保存しています',syncSample:'サンプルを表示中 ・ ルーティン画面で自分用に編集できます',syncSaving:'保存しています…',syncFail:'クラウドに保存できませんでした。この端末には保存されています',syncNo:'クラウドにつながりません。この端末に保存しています',
   seed:[['朝のルーティン','am',[1,2,3,4,5,6,0],'06:30',[['白湯を飲む',1],['ストレッチ',5],['瞑想',5],['今日の目標を書く',3]]],['夜のルーティン','pm',ALL,'22:00',[['スマホを置く',1],['読書',15],['明日の準備',5],['一日の振り返り',5]]],['週末のリセット','am',[0],'10:00',[['部屋を整える',20],['一週間の振り返り',10],['来週の計画',10]]]]},
-en:{tabs:['Today','Calendar','Routines'],titles:['Today','Calendar','Routines'],
+en:{clkModes:['Clock','Timer','Pomodoro'],openClock:'Open clock',tReset:'Reset',tDone:'Timer finished',timerLbl:'Timer',phases:{work:'Focus',short:'Short break',long:'Long break'},cycle:(a,b)=>`Set ${a} of ${b}`,todayFocus:n=>`${n} focus sessions today`,pomoSet:'Pomodoro settings',pWork:'Focus (min)',pShort:'Short break (min)',pLong:'Long break (min)',pEvery:'Sets before a long break',pAuto:'Start the next one automatically',phaseEnd:p=>`${p} finished`,nextPh:p=>`Next: ${p}`,custom:'Adjust minutes',
+  tabs:['Today','Calendar','Routines'],titles:['Today','Calendar','Routines'],
   wd:['S','M','T','W','T','F','S'],wdl:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],when:['Morning','Midday','Evening','Anytime'],
   wdLong:d=>d.toLocaleDateString('en-US',{weekday:'long'}),ym:d=>d.toLocaleDateString('en-US',{month:'long',year:'numeric'}),now:'Now',
   lang:'Language',bgH:'Background',bgUpload:'Choose image',bgRemove:'Remove image',bgNote:'Background images are stored on this device only.',dim:'Dim',blur:'Blur',glassA:'Glass',tint:'Glass tint',tints:['Frost','Smoke'],bgFail:'Could not store this image. Try a smaller one.',bgNames:['Frost','Mist','Night','Aurora','Accent','Ink'],
@@ -330,7 +364,7 @@ const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='M
 let BGIMG=null;try{BGIMG=localStorage.getItem('routine-bg')}catch(e){}
 const OLDW={'朝':'am','昼':'noon','夜':'pm','いつでも':'any'};
 const DEFT={am:'07:00',noon:'12:00',pm:'21:00',any:'09:00'};
-function norm(d){const th=d.theme||{};d.theme={g1:hx(th.g1,PRE[0][0]),g2:hx(th.g2,PRE[0][1])};d.lang=d.lang==='en'?'en':'ja';const bg=d.bg||{};const cl=(v,a,b,df)=>typeof v==='number'&&v>=a&&v<=b?v:df;
+function norm(d){const th=d.theme||{};d.theme={g1:hx(th.g1,PRE[0][0]),g2:hx(th.g2,PRE[0][1])};d.lang=d.lang==='en'?'en':'ja';{const q=d.pomo||{},iv=(v,a,b,df)=>Number.isInteger(v)&&v>=a&&v<=b?v:df;d.pomo={work:iv(q.work,1,120,25),short:iv(q.short,1,60,5),long:iv(q.long,1,90,15),every:iv(q.every,1,12,4),auto:q.auto!==false,timer:iv(q.timer,1,180,10)};d.plog=d.plog&&typeof d.plog==='object'?d.plog:{}}const bg=d.bg||{};const cl=(v,a,b,df)=>typeof v==='number'&&v>=a&&v<=b?v:df;
   d.bg={kind:bg.kind==='image'?'image':'preset',preset:BGK.includes(bg.preset)?bg.preset:'frost',tint:bg.tint==='smoke'?'smoke':'frost',dim:cl(bg.dim,0,.8,.12),blur:cl(bg.blur,0,40,0),glass:cl(bg.glass,.05,.9,.16)};
   d.routines.forEach((r,i)=>{const p=PRE[(i+1)%PRE.length];r.c1=hx(r.c1,hx(r.color,p[0]));r.c2=hx(r.c2,p[1]);delete r.color;
     r.when=OLDW[r.when]||(WHEN.includes(r.when)?r.when:'any');
@@ -428,8 +462,17 @@ const NAVIC=['<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4" fill="none"
   '<svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.5h14M7 2.5v3.5M13 2.5v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
   '<svg viewBox="0 0 20 20"><path d="M7 5.5h10M7 10h10M7 14.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="3.5" cy="5.5" r="1.1" fill="currentColor"/><circle cx="3.5" cy="10" r="1.1" fill="currentColor"/><circle cx="3.5" cy="14.5" r="1.1" fill="currentColor"/></svg>'];
 let clockS='';
+function dialSVG(mini){let t='';for(let i=0;i<60;i++){if(mini&&i%5)continue;const a=i*6*Math.PI/180,b=i%5===0,r1=mini?88:90,r2=mini?(i%15?78:72):(b?80:85);t+=`<line class="tk${b?' b':''}" x1="${(100+r1*Math.sin(a)).toFixed(2)}" y1="${(100-r1*Math.cos(a)).toFixed(2)}" x2="${(100+r2*Math.sin(a)).toFixed(2)}" y2="${(100-r2*Math.cos(a)).toFixed(2)}" stroke-width="${mini?3:b?1.6:.7}"/>`}
+  const nums=mini?'':[[12,0],[3,90],[6,180],[9,270]].map(([n,d])=>{const a=d*Math.PI/180;return `<text class="nm" x="${100+66*Math.sin(a)}" y="${100-66*Math.cos(a)}">${n}</text>`}).join('');
+  return `<svg class="dial${mini?' mini':''}" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="cg${mini?'m':''}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient></defs>
+  <circle class="face" cx="100" cy="100" r="${mini?97:98}" stroke-width="1"/>${t}${nums}
+  ${mini?'':'<circle class="arc" cx="100" cy="100" r="94" fill="none" stroke="url(#cg)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/>'}
+  <g class="hands"><line class="hd hh" x1="100" y1="${mini?112:110}" x2="100" y2="${mini?52:56}" stroke-width="${mini?9:4}"/><line class="hd mh" x1="100" y1="${mini?114:114}" x2="100" y2="${mini?24:28}" stroke-width="${mini?6:2.4}"/><line class="sc sh" x1="100" y1="${mini?120:122}" x2="100" y2="${mini?20:16}" stroke-width="${mini?3:1}"/><circle cx="100" cy="100" r="${mini?8:4}" fill="#fff"/><circle cx="100" cy="100" r="${mini?3.5:1.8}" style="fill:var(--g1)"/></g></svg>`}
+function setHands(svg,d){const h=d.getHours()%12,m=d.getMinutes(),sec=d.getSeconds()+d.getMilliseconds()/1000;
+  const rot=(c,deg)=>{const e=svg.querySelector(c);if(e)e.setAttribute('transform',`rotate(${deg.toFixed(2)} 100 100)`)};
+  rot('.hh',(h+m/60)*30);rot('.mh',(m+sec/60)*6);rot('.sh',Math.floor(sec)*6)}
 function header(){const vi=VIEWS.indexOf(view),n=new Date();clockS=pad(n.getHours())+':'+pad(n.getMinutes());
-  $('#dcard').innerHTML=`<div class="dnum">${pad(n.getDate())}</div><div class="dtx"><b>${esc(tr('wdLong',n))}</b><span>${esc(tr('ym',n))}</span></div><div class="clock">${dm(clockS)}<small>${tr('now')}</small></div>`;
+  $('#dcard').innerHTML=`<div class="dnum">${pad(n.getDate())}</div><div class="dtx"><b>${esc(tr('wdLong',n))}</b><span>${esc(tr('ym',n))}</span></div><button class="clock" data-clk aria-label="${tr('openClock')}">${dialSVG(true)}<span class="ct"><b id="hct">${clockS}</b><small id="hcl">${tr('now')}</small></span></button>`;
   $('#title').textContent=tr('titles')[vi];
   $('#nav').setAttribute('aria-label',S.lang==='en'?'Views':'表示切替');
   $('#nav').innerHTML=tr('tabs').map((t,i)=>`<button data-v="${VIEWS[i]}"${i===vi?' aria-current="page"':''}>${NAVIC[i]}<span>${t}</span></button>`).join('');
@@ -646,6 +689,60 @@ function checkRem(){const now=new Date(),k=today(),nm=now.getHours()*60+now.getM
 $('#remind').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=$('#remind').dataset.r;$('#remind').hidden=true;if(b.hasAttribute('data-rs')){if(view!=='today'){view='today';history.replaceState(null,'','#today')}D=today();startPlay(id)}};
 setInterval(checkRem,20000);setTimeout(checkRem,1500);
 
+/* ---- 時計・タイマー・ポモドーロ ---- */
+let CK={mode:'clock',open:false},WL=null;
+const TM2={dur:600,left:600,end:0,run:false};
+const PO={ph:'work',cyc:1,left:0,end:0,run:false,init:false};
+const phDur=ph=>S.pomo[ph==='work'?'work':ph]*60;
+const tLeft=o=>o.run?Math.max(0,(o.end-Date.now())/1000):o.left;
+const mmss=x=>{x=Math.ceil(x);return (x>=3600?Math.floor(x/3600)+':'+pad(Math.floor(x%3600/60)):Math.floor(x/60))+':'+pad(x%60)};
+function poInit(){if(!PO.init){PO.ph='work';PO.cyc=1;PO.left=phDur('work');PO.init=true}}
+async function wake(on){try{if(on&&!WL&&navigator.wakeLock){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>WL=null)}else if(!on&&WL){await WL.release();WL=null}}catch(e){}}
+function syncWake(){wake(CK.open&&(TM2.run||PO.run))}
+function openClk(mode){audio();CK.open=true;if(mode)CK.mode=mode;poInit();$('#clk').hidden=false;renderClk();syncWake()}
+function closeClk(){CK.open=false;$('#clk').hidden=true;syncWake();header()}
+function startStop(o){if(o.run){o.left=tLeft(o);o.run=false}else{if(o.left<=0)o.left=o===TM2?o.dur:phDur(PO.ph);o.end=Date.now()+o.left*1000;o.run=true;audio()}syncWake();renderClk()}
+function poNext(done){if(PO.ph==='work'){if(done){const k=today();S.plog[k]=(S.plog[k]||0)+1;for(const x in S.plog)if(x<key(dayAgo(60)))delete S.plog[x];save()}PO.ph=PO.cyc>=S.pomo.every?'long':'short'}else{PO.cyc=PO.ph==='long'?1:PO.cyc+1;PO.ph='work'}
+  PO.left=phDur(PO.ph);PO.run=false;if(done&&S.pomo.auto){PO.end=Date.now()+PO.left*1000;PO.run=true}}
+function ckLoop(){const now=new Date();
+  if(TM2.run&&tLeft(TM2)<=0){TM2.run=false;TM2.left=0;beep();notify(tr('tDone'),mmss(TM2.dur),'timer');if(CK.open)renderClk();else toast(tr('tDone'))}
+  if(PO.run&&tLeft(PO)<=0){const was=tr('phases')[PO.ph];poNext(true);beep();notify(tr('phaseEnd',was),tr('nextPh',tr('phases')[PO.ph]),'pomo');if(CK.open)renderClk();else toast(tr('phaseEnd',was))}
+  document.querySelectorAll('.dial').forEach(d=>setHands(d,now));
+  const hct=$('#hct'),hcl=$('#hcl'),hb=$('.clock');
+  if(hct){const o=PO.run?PO:TM2.run?TM2:null;hb.classList.toggle('run',!!o);if(o){hct.textContent=mmss(tLeft(o));hcl.textContent=o===PO?tr('phases')[PO.ph]:tr('timerLbl')}else{hct.textContent=pad(now.getHours())+':'+pad(now.getMinutes());hcl.textContent=tr('now')}}
+  if(CK.open&&CK.mode!=='clock'){const o=CK.mode==='timer'?TM2:PO,l=tLeft(o),tot=CK.mode==='timer'?TM2.dur:phDur(PO.ph);const b=$('#ckt');if(b)b.textContent=mmss(l);const a=$('#clk .arc');if(a)a.setAttribute('stroke-dashoffset',(100*(1-l/Math.max(1,tot))).toFixed(2))}
+  if(CK.open&&CK.mode==='clock'){const b=$('#ckt');if(b)b.textContent=now.toLocaleTimeString(S.lang==='en'?'en-US':'ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}}
+setInterval(ckLoop,250);
+function stepper(k,min,max){return `<span class="step"><button data-ps="${k}" data-d="-1" aria-label="-">−</button><output>${S.pomo[k]}</output><button data-ps="${k}" data-d="1" aria-label="+">＋</button></span>`}
+function renderClk(){const m=CK.mode,el=$('#clk'),M=tr('clkModes');el.setAttribute('aria-label',M[['clock','timer','pomo'].indexOf(m)]);
+  const top=`<div class="ctop"><div class="seg sm" role="group">${['clock','timer','pomo'].map((k,i)=>`<button data-cm="${k}" aria-pressed="${k===m}">${M[i]}</button>`).join('')}</div><button class="x" data-cx>${tr('close')}</button></div>`;
+  let mid='',bot='';const n=new Date();
+  if(m==='clock'){mid=`<div class="bigd">${dialSVG(false)}</div><p class="csub"><b id="ckt"></b>${esc(tr('shortDate',n))}</p>`}
+  else{const o=m==='timer'?TM2:PO,lbl=m==='timer'?tr('timerLbl'):tr('phases')[PO.ph]+' ・ '+tr('cycle',PO.cyc,S.pomo.every);
+    mid=`<div class="bigd tm">${dialSVG(false)}<div class="mid"><b id="ckt">${mmss(tLeft(o))}</b><span>${esc(lbl)}</span></div></div>${m==='pomo'?`<p class="csub">${tr('todayFocus',S.plog[today()]||0)}</p>`:''}`;
+    const btn=`<button class="pill solid" data-ck="go">${o.run?tr('pause'):tr(o.left<(m==='timer'?TM2.dur:phDur(PO.ph))&&o.left>0?'resume':'start')}<span class="ic">${o.run?IC.pause:IC.play}</span></button>`;
+    if(m==='timer')bot=`<div class="chips">${[1,3,5,10,15,25,30,45,60].map(v=>`<button data-tp2="${v}" aria-pressed="${TM2.dur===v*60}">${v}</button>`).join('')}</div>
+      <div class="cbtns">${btn}<button class="pill" data-ck="m1">−1 ${tr('min')}<span class="ic">−</span></button><button class="pill" data-ck="p1">＋1 ${tr('min')}<span class="ic">＋</span></button></div>
+      <div class="cbtns" style="grid-template-columns:1fr"><button class="pill" data-ck="reset">${tr('tReset')}<span class="ic">${IC.check}</span></button></div>`;
+    else bot=`<div class="cbtns">${btn}<button class="pill" data-ck="skip">${tr('skip')}<span class="ic">${IC.play}</span></button><button class="pill" data-ck="reset">${tr('tReset')}<span class="ic">${IC.check}</span></button></div>
+      <details class="cset"><summary>${tr('pomoSet')}</summary><div class="g"><span>${tr('pWork')}</span>${stepper('work')}<span>${tr('pShort')}</span>${stepper('short')}<span>${tr('pLong')}</span>${stepper('long')}<span>${tr('pEvery')}</span>${stepper('every')}<span>${tr('pAuto')}</span><button class="tg" role="switch" data-pauto aria-checked="${S.pomo.auto}">${S.pomo.auto?tr('on'):tr('off')}<i></i></button></div></details>`}
+  const op=el.querySelector('details[open]');el.innerHTML=top+`<div class="cmid">${mid}</div><div class="cbot">${bot}</div>`;if(op){const d=el.querySelector('details');d&&(d.open=true)}
+  el.querySelectorAll('.bigd .hands').forEach(h=>h.style.display=m==='clock'?'':'none');el.querySelectorAll('.bigd .arc').forEach(h=>h.style.display=m==='clock'?'none':'');ckLoop()}
+$('#dcard').addEventListener('click',e=>{if(e.target.closest('[data-clk]'))openClk()});
+$('#clk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cm){CK.mode=b.dataset.cm;return renderClk()}
+  if(b.hasAttribute('data-cx'))return closeClk();
+  if(b.dataset.tp2){TM2.dur=+b.dataset.tp2*60;TM2.left=TM2.dur;TM2.run=false;S.pomo.timer=+b.dataset.tp2;save();syncWake();return renderClk()}
+  const a=b.dataset.ck,o=CK.mode==='timer'?TM2:PO;
+  if(a==='go')return startStop(o);
+  if(a==='m1'||a==='p1'){const d=a==='m1'?-60:60;TM2.dur=Math.max(60,Math.min(180*60,TM2.dur+d));if(TM2.run)TM2.end=Math.max(Date.now()+1000,TM2.end+d*1000);else TM2.left=Math.max(0,Math.min(TM2.dur,TM2.left+d))||TM2.dur;return renderClk()}
+  if(a==='reset'){if(o===TM2){TM2.run=false;TM2.left=TM2.dur}else{PO.run=false;PO.init=false;poInit()}syncWake();return renderClk()}
+  if(a==='skip'){poNext(false);syncWake();return renderClk()}
+  if(b.dataset.ps){const k=b.dataset.ps,lim={work:[1,120],short:[1,60],long:[1,90],every:[1,12]}[k];S.pomo[k]=Math.max(lim[0],Math.min(lim[1],S.pomo[k]+ +b.dataset.d));save();if(!PO.run&&k!=='every'&&(PO.ph===k||(k==='work'&&PO.ph==='work')))PO.left=phDur(PO.ph);return renderClk()}
+  if(b.hasAttribute('data-pauto')){S.pomo.auto=!S.pomo.auto;save();return renderClk()}});
+TM2.dur=TM2.left=(S.pomo&&S.pomo.timer||10)*60;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncWake()});
+
 /* ---- フォーカスモード ---- */
 let P=null;
 function startPlay(rid){const r=R(rid);if(!r||!r.steps.length)return;audio();T=null;D=today();
@@ -673,7 +770,7 @@ $('#pbtns').onclick=e=>{const a=e.target.closest('button')?.dataset.p;if(!a||!P)
   else if(a==='pause'){pauseToggle(P);drawPlay()}
   else if(a==='close')closePlay()};
 $('#pclose').onclick=closePlay;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&P)closePlay()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(P)closePlay();else if(CK.open)closeClk()}});
 setInterval(()=>{if(P)drawPTime();else if(T)drawStep()},250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!P&&view!=='edit'){if(D!==today()&&!T&&D>key(dayAgo(1)))D=today();render()}});
 
