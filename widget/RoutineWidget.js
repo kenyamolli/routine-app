@@ -1,4 +1,4 @@
-// Routine — Scriptable widget
+// gliiint — Scriptable widget
 // Widget parameter:
 //   today            今日の達成率と時計 / completion and clock
 //   todo             ToDo の最初のリスト / first to-do list
@@ -21,7 +21,7 @@ const TXT = {
     allDone: "今日のステップはすべて完了", none: "今日の予定はありません", cards: n => `${n} 枚`, empty: "カードはありません",
     more: n => `ほか ${n} 件`, login: "Scriptable でこのスクリプトを一度実行して、ログインしてください。",
     offline: "オフライン表示", wd: ["日", "月", "火", "水", "木", "金", "土"], units: ["分", "秒", "回", "セット", "ページ", "km", "杯", ""],
-    menu: ["プレビュー：今日（中）", "プレビュー：次にやること（小）", "プレビュー：ToDo（大）", "ログアウト"], signinTitle: "Routine にログイン",
+    menu: ["プレビュー：今日（中）", "プレビュー：次にやること（小）", "プレビュー：ToDo（大）", "ログアウト"], signinTitle: "gliiint にログイン",
     signinMsg: "アプリと同じメールアドレスとパスワードを入力してください。", email: "メールアドレス", password: "パスワード", signin: "ログイン", cancel: "キャンセル", loggedOut: "ログアウトしました"
   },
   en: {
@@ -29,7 +29,7 @@ const TXT = {
     allDone: "All steps done for today", none: "Nothing scheduled today", cards: n => `${n} cards`, empty: "No cards",
     more: n => `+${n} more`, login: "Run this script once in Scriptable and sign in.",
     offline: "Offline", wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], units: ["min", "sec", "reps", "sets", "pages", "km", "cups", ""],
-    menu: ["Preview: Today (medium)", "Preview: Up next (small)", "Preview: To-do (large)", "Sign out"], signinTitle: "Sign in to Routine",
+    menu: ["Preview: Today (medium)", "Preview: Up next (small)", "Preview: To-do (large)", "Sign out"], signinTitle: "Sign in to gliiint",
     signinMsg: "Use the same email and password as the app.", email: "Email", password: "Password", signin: "Sign in", cancel: "Cancel", loggedOut: "Signed out"
   }
 };
@@ -277,7 +277,7 @@ function wTodo(S, fam, param) {
 
 function wMessage(msg, S) {
   const t = theme(S || {}), w = base(t);
-  txt(w, "Routine", t, 14, "bold"); w.addSpacer(6); txt(w, msg, t, 12, null, t.mut, 5); w.addSpacer(); return w;
+  txt(w, "gliiint", t, 14, "bold"); w.addSpacer(6); txt(w, msg, t, 12, null, t.mut, 5); w.addSpacer(); return w;
 }
 
 function build(res, fam, param) {
@@ -303,7 +303,7 @@ async function main() {
   }
   const res = await loadState(true);
   const lang = res.state && res.state.lang === "en" ? "en" : "ja", L = TXT[lang];
-  const a = new Alert(); a.title = "Routine"; L.menu.forEach(m => a.addAction(m)); a.addCancelAction(L.cancel);
+  const a = new Alert(); a.title = "gliiint"; L.menu.forEach(m => a.addAction(m)); a.addCancelAction(L.cancel);
   const i = await a.present();
   if (i === 0) await build(res, "medium", "today").presentMedium();
   else if (i === 1) await build(res, "small", "next").presentSmall();
