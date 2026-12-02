@@ -92,6 +92,14 @@ h1,h2,.rest,.note,.past{text-shadow:var(--tsh)}
 .tabbar svg{width:20px;height:20px}
 .tabbar button[aria-current=page]{background:rgb(var(--fg));color:rgb(var(--on))}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding:16px 16px 16px 20px;border-radius:24px;margin-top:20px}.cta p{margin:0;flex:1 1 220px}
+.sets{margin-top:28px;padding-block:6px}
+.sets>summary,.grp>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;min-height:56px}
+.sets>summary::-webkit-details-marker,.grp>summary::-webkit-details-marker{display:none}
+.gt{display:grid;gap:2px}.gt small{font-size:13px;color:var(--muted)}.sets>summary h3{font-size:24px}
+.grp{border-top:1px solid rgba(var(--fg),.12)}.grp>summary{font-size:1.05em}.grp[open]{padding-bottom:16px}
+.chev{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--fg),.08);flex:none}
+.chev::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+[open]>summary .chev::after{transform:translateY(2px) rotate(-135deg)}
 .auth{display:grid;gap:10px;max-width:460px}.auth input{width:100%}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 input[type=range]{width:100%;min-height:32px;padding:0;border:0;background:none;accent-color:var(--g1)}
@@ -304,7 +312,7 @@ ja:{clkModes:['時計','タイマー','ポモドーロ'],openClock:'時計を開
   tabs:['今日','カレンダー','ルーティン'],titles:['今日','カレンダー','ルーティン'],
   wd:['日','月','火','水','木','金','土'],wdl:['日','月','火','水','木','金','土'],when:['朝','昼','夜','随時'],
   wdLong:d=>'日月火水木金土'[d.getDay()]+'曜日',ym:d=>`${d.getFullYear()}年 ${d.getMonth()+1}月`,now:'現在時刻',
-  lang:'言語',bgH:'背景',bgUpload:'画像を選ぶ',bgRemove:'画像を外す',bgNote:'背景画像はこの端末にのみ保存されます',dim:'暗さ',blur:'ぼかし',glassA:'ガラスの濃さ',tint:'ガラスの色',tints:['フロスト','スモーク'],bgFail:'画像を保存できませんでした。小さめの画像でお試しください',bgNames:['フロスト','霧','夜','オーロラ','ポイント','漆黒','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット'],thH:'テーマ',thNote:'背景・ポイントカラー・カードの色をまとめて切り替えます',thNames:['フロスト','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','漆黒'],thApplied:n=>`テーマ「${n}」にしました`,modeH:'表示',modes:['ダーク','ライト'],texH:'質感',texs:['ガラス','フラット'],fontH:'書体',fonts:['明朝','ゴシック'],
+  lang:'言語',bgH:'背景',bgUpload:'画像を選ぶ',bgRemove:'画像を外す',bgNote:'背景画像はこの端末にのみ保存されます',dim:'暗さ',blur:'ぼかし',glassA:'ガラスの濃さ',tint:'ガラスの色',tints:['フロスト','スモーク'],bgFail:'画像を保存できませんでした。小さめの画像でお試しください',bgNames:['フロスト','霧','夜','オーロラ','ポイント','漆黒','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット'],thH:'テーマ',grpLook:'テーマと表示',grpBg:'背景とガラス',grpNotif:'通知とリマインダー',grpApp:'アプリとバックアップ',setSum:'アカウント・テーマ・背景・通知・バックアップ',thNote:'背景・ポイントカラー・カードの色をまとめて切り替えます',thNames:['フロスト','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','漆黒'],thApplied:n=>`テーマ「${n}」にしました`,modeH:'表示',modes:['ダーク','ライト'],texH:'質感',texs:['ガラス','フラット'],fontH:'書体',fonts:['明朝','ゴシック'],
   install:'ホーム画面に追加',instIOS:'Safari でこのページを開き、共有ボタン →「ホーム画面に追加」を選びます。',instOther:'ブラウザのメニューから「ホーム画面に追加」または「インストール」を選びます。',instFrame:'ここは claude.ai 内の表示です。ホーム画面アプリにするには、Web アプリ版のページを iPhone の Safari で開いて追加してください。',instDone:'ホーム画面アプリとして起動しています',
   backup:'バックアップ',exportJson:'データを書き出す',importJson:'データを読み込む',copyJson:'コピー',copied:'コピーしました',imported:'読み込みました',importFail:'読み込めませんでした',backupNote:'claude.ai 版とホーム画面版のあいだでデータを移すときに使います。',
   shortDate:d=>`${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`,
@@ -333,7 +341,7 @@ en:{clkModes:['Clock','Timer','Pomodoro'],openClock:'Open clock',tReset:'Reset',
   tabs:['Today','Calendar','Routines'],titles:['Today','Calendar','Routines'],
   wd:['S','M','T','W','T','F','S'],wdl:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],when:['Morning','Midday','Evening','Anytime'],
   wdLong:d=>d.toLocaleDateString('en-US',{weekday:'long'}),ym:d=>d.toLocaleDateString('en-US',{month:'long',year:'numeric'}),now:'Now',
-  lang:'Language',bgH:'Background',bgUpload:'Choose image',bgRemove:'Remove image',bgNote:'Background images are stored on this device only.',dim:'Dim',blur:'Blur',glassA:'Glass',tint:'Glass tint',tints:['Frost','Smoke'],bgFail:'Could not store this image. Try a smaller one.',bgNames:['Frost','Mist','Night','Aurora','Accent','Ink','Midnight','Lime','Mint','Neon','Pale','Violet'],thH:'Theme',thNote:'Switch background, accent and card colours together',thNames:['Frost','Midnight','Lime','Mint','Neon','Pale','Violet','Ink'],thApplied:n=>`Theme set to ${n}`,modeH:'Appearance',modes:['Dark','Light'],texH:'Surface',texs:['Glass','Flat'],fontH:'Typeface',fonts:['Serif','Sans'],
+  lang:'Language',bgH:'Background',bgUpload:'Choose image',bgRemove:'Remove image',bgNote:'Background images are stored on this device only.',dim:'Dim',blur:'Blur',glassA:'Glass',tint:'Glass tint',tints:['Frost','Smoke'],bgFail:'Could not store this image. Try a smaller one.',bgNames:['Frost','Mist','Night','Aurora','Accent','Ink','Midnight','Lime','Mint','Neon','Pale','Violet'],thH:'Theme',grpLook:'Theme & appearance',grpBg:'Background & glass',grpNotif:'Notifications & reminders',grpApp:'App & backup',setSum:'Account, theme, background, notifications, backup',thNote:'Switch background, accent and card colours together',thNames:['Frost','Midnight','Lime','Mint','Neon','Pale','Violet','Ink'],thApplied:n=>`Theme set to ${n}`,modeH:'Appearance',modes:['Dark','Light'],texH:'Surface',texs:['Glass','Flat'],fontH:'Typeface',fonts:['Serif','Sans'],
   install:'Add to Home Screen',instIOS:'Open this page in Safari, tap Share, then “Add to Home Screen”.',instOther:'Use your browser menu: “Add to Home Screen” or “Install”.',instFrame:'You are viewing this inside claude.ai. To install it, open the web app version in Safari on your iPhone and add it there.',instDone:'Running as a Home Screen app',
   backup:'Backup',exportJson:'Export data',importJson:'Import data',copyJson:'Copy',copied:'Copied',imported:'Imported',importFail:'Could not import',backupNote:'Use this to move data between the claude.ai page and the Home Screen app.',
   shortDate:d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),
@@ -581,38 +589,39 @@ function acctUI(){
     <input type="password" name="pw" autocomplete="current-password" placeholder="${tr('pw')}" aria-label="${tr('pw')}" minlength="6" required>
     <div class="row"><button class="pill solid" type="submit" data-am="login">${tr('login')}<span class="ic">${IC.play}</span></button><button class="pill" type="submit" data-am="signup">${tr('signup')}<span class="ic">${IC.check}</span></button><button class="txt" type="submit" data-am="reset">${tr('reset')}</button></div>
     <p class="hint" role="status" id="autherr">${esc(authMsg)}</p></form>`}
-function vEdit(){const ns=notifState();
+const OPEN=new Set();
+function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
   const b=S.bg,seg=(attr,vals,labels,cur)=>`<div class="seg sm" role="group">${vals.map((v,i)=>`<button ${attr}="${v}" aria-pressed="${v===cur}">${labels[i]}</button>`).join('')}</div>`;
-  return `<section class="panel"><h3>${tr('settings')}</h3>
-    <p class="fl">${tr('acct')}</p>${acctUI()}
-    <p class="fl">${tr('lang')}</p>${seg('data-lang',['ja','en'],['日本語','English'],S.lang)}
-    <p class="fl">${tr('thH')} ― ${tr('thNote')}</p>
+  const grp=(k,title,hint,body)=>`<details class="grp" data-d="${k}"${o(k)}><summary><span class="gt">${title}${hint?`<small>${esc(hint)}</small>`:''}</span><i class="chev"></i></summary>${body}</details>`;
+  const thIdx=THEMES.findIndex(t=>t.id===S.ui.theme);
+  const settings=`<details class="panel sets" data-d="set"${o('set')}><summary><span class="gt"><h3>${tr('settings')}</h3><small>${tr('setSum')}</small></span><i class="chev"></i></summary>
+    ${grp('acct',tr('acct'),tr('short')[syncKey]||'',acctUI())}
+    ${grp('look',tr('grpLook'),thIdx>=0?tr('thNames')[thIdx]:'',`<p class="fl" style="margin-top:0">${tr('thH')} ― ${tr('thNote')}</p>
     <div class="thm">${THEMES.map((t,i)=>`<button data-theme="${t.id}" aria-pressed="${S.ui.theme===t.id}"><span class="pv" style="background:${bgVal(t.id)}"><b style="background:linear-gradient(135deg,${t.g[0]},${t.g[1]})"></b><i></i></span>${tr('thNames')[i]}</button>`).join('')}</div>
     <div class="row" style="margin-top:14px;gap:18px">
       <div><p class="fl" style="margin-top:0">${tr('modeH')}</p>${seg('data-uimode',['dark','light'],tr('modes'),S.ui.light?'light':'dark')}</div>
       <div><p class="fl" style="margin-top:0">${tr('texH')}</p>${seg('data-uitex',['glass','flat'],tr('texs'),S.ui.flat?'flat':'glass')}</div>
       <div><p class="fl" style="margin-top:0">${tr('fontH')}</p>${seg('data-uifont',['serif','sans'],tr('fonts'),S.ui.font)}</div></div>
-    <p class="fl">${tr('bgH')}</p>
-    <div class="bgs">${BGK.map((k,i)=>`<button data-bgp="${k}" style="background:${bgVal(k)}" aria-pressed="${b.kind==='preset'&&b.preset===k}" aria-label="${tr('bgNames')[i]}" title="${tr('bgNames')[i]}"></button>`).join('')}${BGIMG?`<button data-bgimg style="background:url('${BGIMG}') center/cover" aria-pressed="${b.kind==='image'}" aria-label="image"></button>`:''}</div>
+    <p class="fl">${tr('accent')} ― ${tr('accentDesc')}</p>
+    <div class="cols"><label><input type="color" data-th="g1" value="${S.theme.g1}" aria-label="${tr('accent')} ${tr('from')}">${tr('from')}</label><label><input type="color" data-th="g2" value="${S.theme.g2}" aria-label="${tr('accent')} ${tr('to')}">${tr('to')}</label><div class="pre">${presets([S.theme.g1,S.theme.g2],'data-tp')}</div></div>
+    <div class="prev"></div>`)}
+    ${grp('bg',tr('grpBg'),'',`<div class="bgs">${BGK.map((k,i)=>`<button data-bgp="${k}" style="background:${bgVal(k)}" aria-pressed="${b.kind==='preset'&&b.preset===k}" aria-label="${tr('bgNames')[i]}" title="${tr('bgNames')[i]}"></button>`).join('')}${BGIMG?`<button data-bgimg style="background:url('${BGIMG}') center/cover" aria-pressed="${b.kind==='image'}" aria-label="image"></button>`:''}</div>
     <div class="row" style="margin-top:12px"><label class="pill">${tr('bgUpload')}<span class="ic">${IC.play}</span><input class="vh" type="file" accept="image/*" data-bgfile></label>${BGIMG?`<button class="txt" data-bgdel>${tr('bgRemove')}</button>`:''}</div>
     <p class="hint">${tr('bgNote')}</p>
     <p class="fl">${tr('tint')}</p>${seg('data-tint',['frost','smoke'],tr('tints'),b.tint)}
     <div style="display:grid;gap:6px;margin-top:14px">
       <label class="sl">${tr('glassA')}<input type="range" min=".05" max=".9" step=".01" value="${b.glass}" data-bgr="glass"></label>
       <label class="sl">${tr('dim')}<input type="range" min="0" max=".8" step=".01" value="${b.dim}" data-bgr="dim"></label>
-      <label class="sl">${tr('blur')}<input type="range" min="0" max="40" step="1" value="${b.blur}" data-bgr="blur"></label></div>
-    <p class="fl">${tr('accent')} ― ${tr('accentDesc')}</p>
-    <div class="cols"><label><input type="color" data-th="g1" value="${S.theme.g1}" aria-label="${tr('accent')} ${tr('from')}">${tr('from')}</label><label><input type="color" data-th="g2" value="${S.theme.g2}" aria-label="${tr('accent')} ${tr('to')}">${tr('to')}</label><div class="pre">${presets([S.theme.g1,S.theme.g2],'data-tp')}</div></div>
-    <div class="prev"></div>
-    <p class="fl">${tr('notif')}</p>
-    <div class="row">${ns==='default'?`<button class="pill" data-notif>${tr('notifOff')}<span class="ic">${IC.check}</span></button>`:`<span class="meta" style="color:var(--muted)">${tr(ns==='granted'?'notifOn':ns==='denied'?'notifDenied':'notifNA')}</span>`}
+      <label class="sl">${tr('blur')}<input type="range" min="0" max="40" step="1" value="${b.blur}" data-bgr="blur"></label></div>`)}
+    ${grp('notif',tr('grpNotif'),'',`<div class="row">${ns==='default'?`<button class="pill" data-notif>${tr('notifOff')}<span class="ic">${IC.check}</span></button>`:`<span class="meta" style="color:var(--muted)">${tr(ns==='granted'?'notifOn':ns==='denied'?'notifDenied':'notifNA')}</span>`}
     ${DL||!inFrame?`<button class="pill" data-ics>${tr('exportIcs')}<span class="ic">${IC.cal}</span></button>`:''}</div>
-    <p class="hint">${tr('remNote')}</p>
-    <p class="fl">${tr('install')}</p><p class="hint" style="margin:0">${tr(standalone?'instDone':inFrame?'instFrame':iOS?'instIOS':'instOther')}</p>
+    <p class="hint">${tr('remNote')}</p>`)}
+    ${grp('lang',tr('lang'),S.lang==='en'?'English':'日本語',seg('data-lang',['ja','en'],['日本語','English'],S.lang))}
+    ${grp('app',tr('grpApp'),'',`<p class="fl" style="margin-top:0">${tr('install')}</p><p class="hint" style="margin:0">${tr(standalone?'instDone':inFrame?'instFrame':iOS?'instIOS':'instOther')}</p>
     <p class="fl">${tr('backup')}</p>
     <div class="row">${DL||!inFrame?`<button class="pill" data-exp>${tr('exportJson')}<span class="ic">${IC.cal}</span></button>`:''}<button class="pill" data-copy>${tr('copyJson')}<span class="ic">${IC.check}</span></button><label class="pill">${tr('importJson')}<span class="ic">${IC.play}</span><input class="vh" type="file" accept=".json,application/json" data-import></label></div>
-    <p class="hint">${tr('backupNote')}</p></section>`+
-  S.routines.map(r=>`<section class="card ed" data-r="${r.id}" style="--c1:${r.c1};--c2:${r.c2}">
+    <p class="hint">${tr('backupNote')}</p>`)}</details>`;
+  return S.routines.map(r=>`<section class="card ed" data-r="${r.id}" style="--c1:${r.c1};--c2:${r.c2}">
     <div class="row"><input class="nmi" data-f="name" value="${esc(r.name)}" aria-label="${tr('name')}" maxlength="40">
     <select data-f="when" aria-label="${tr('timeOfDay')}">${WHEN.map((w,i)=>`<option value="${w}"${w===r.when?' selected':''}>${tr('when')[i]}</option>`).join('')}</select></div>
     <p class="fl">${tr('repeat')} ― ${esc(schedLabel(r))}</p>
@@ -628,7 +637,7 @@ function vEdit(){const ns=notifState();
     <ol>${r.steps.map((s,i)=>`<li data-s="${s.id}"><input data-sf="name" value="${esc(s.name)}" aria-label="${tr('stepPh')}" maxlength="60" placeholder="${tr('stepPh')}">
       <input type="number" data-sf="min" value="${+s.min||0}" min="0" max="240" aria-label="${tr('min')}"><button class="ib up" data-mv="-1" aria-label="up"${i?'':' disabled'}>↑</button><button class="ib dn" data-mv="1" aria-label="down"${i<r.steps.length-1?'':' disabled'}>↓</button><button class="ib" data-dels aria-label="delete">×</button></li>`).join('')}</ol>
     <button class="ghost" data-adds>${tr('addStep')}</button>
-    <button class="danger" data-delr>${tr('delR')}</button></section>`).join('')+`<button class="add" data-addr>${tr('newR')}</button>`}
+    <button class="danger" data-delr>${tr('delR')}</button></section>`).join('')+`<button class="add" data-addr>${tr('newR')}</button>`+settings}
 function render(){applyTheme();header();$('#view').innerHTML={today:vToday,calendar:vCalendar,edit:vEdit}[view]();drawStep()}
 function go(v){view=v;history.replaceState(null,'','#'+v);render();scrollTo({top:0})}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
@@ -641,6 +650,7 @@ $('#toastbox').onclick=e=>{if(e.target.id==='undo'&&undo){undo();undo=null;$('#t
 const snapshot=()=>JSON.stringify(S.routines);
 const restore=j=>()=>{S.routines=JSON.parse(j);save();render()};
 
+$('#view').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.d)d.open?OPEN.add(d.dataset.d):OPEN.delete(d.dataset.d)},true);
 let amode='login';
 $('#view').addEventListener('submit',async e=>{const f=e.target.closest('[data-auth]');if(!f)return;e.preventDefault();if(!FBX)return;
   const em=f.em.value.trim(),pw=f.pw.value,m=(e.submitter&&e.submitter.dataset.am)||amode,out=$('#autherr');
@@ -656,7 +666,7 @@ $('#view').addEventListener('submit',async e=>{const f=e.target.closest('[data-a
 $('#view').addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.go)return go(t.dataset.go);
-  if(t.hasAttribute('data-goacct')){go('edit');const f=document.querySelector('[data-auth] input');if(f){f.scrollIntoView({block:'center'});f.focus()}return}
+  if(t.hasAttribute('data-goacct')){OPEN.add('set');OPEN.add('acct');go('edit');const f=document.querySelector('[data-auth] input');if(f){f.scrollIntoView({block:'center'});f.focus()}return}
   if(t.dataset.day){D=t.dataset.day;return render()}
   if(t.dataset.cal){CS=t.dataset.cal;return render()}
   if(t.dataset.open){D=t.dataset.open;return go('today')}
