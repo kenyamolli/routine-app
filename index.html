@@ -135,7 +135,9 @@ main{padding:8px 0 calc(130px + env(safe-area-inset-bottom))}
 .meter{grid-column:1/-1;position:relative;height:26px;margin-top:10px;background:repeating-linear-gradient(90deg,rgba(var(--fg),.5) 0 1px,transparent 1px 8px);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .meter i{position:absolute;top:-2px;bottom:-2px;width:2px;background:rgb(var(--fg));box-shadow:0 0 12px #fff;transition:left .6s}
 .past{margin:14px 0 0;font-size:14px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;margin-top:16px;align-items:start}
+.card{container-type:inline-size}
+@container (max-width:470px){.st .pill .lb{display:none}.st .pill{padding:0 5px;gap:0}}
 .card{position:relative;border-radius:30px;padding:22px;overflow:hidden;isolation:isolate;color:rgb(var(--fg));background:radial-gradient(90% 70% at 100% 0%,var(--c1),transparent 70%),radial-gradient(80% 70% at 0% 100%,var(--c2),transparent 72%),rgba(var(--gt),var(--ga));border:1px solid rgba(var(--fg),.2)}
 .card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 45% 55%,rgba(6,6,8,var(--ctr)),transparent 85%)}
 .ch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -214,6 +216,9 @@ h2{font-size:26px;margin:30px 0 14px}
 .fl{font-size:13px;color:rgba(var(--fg),.7);margin:16px 0 8px}
 input,select{min-height:44px;font-size:16px;border:1px solid rgba(var(--fg),.16);border-radius:14px;background:rgba(var(--field));padding:0 12px}
 select option{background:#111}
+select{-webkit-appearance:none;appearance:none;padding-right:40px!important;background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root.light select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2318181c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .ed .nmi{flex:1 1 220px;font-size:20px}
 .cols{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .cols label{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:rgba(var(--fg),.75)}
@@ -281,7 +286,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 /* ---- ToDo ---- */
 .tdh{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.tdh select{flex:1 1 auto;max-width:100%;font-size:17px}.tdh input{flex:1 1 140px}.tdh .danger{margin:0}
 .colsx{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px calc(-1 * max(4vw,16px)) 0;padding:2px max(4vw,16px) 12px;scroll-padding-inline:max(4vw,16px);align-items:flex-start}
-.tlist{flex:0 0 min(80vw,300px);scroll-snap-align:start;border-radius:24px;padding:10px;background:rgba(var(--gt),var(--ga));border:1px solid rgba(var(--fg),.18);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);display:flex;flex-direction:column;gap:8px}
+.tlist{flex:0 0 min(80vw,320px);scroll-snap-align:start;border-radius:24px;padding:10px;background:rgba(var(--gt),var(--ga));border:1px solid rgba(var(--fg),.18);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);display:flex;flex-direction:column;gap:8px}
 .flat .tlist{background:rgb(var(--surf));-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(var(--fg),.08)}
 .tlist header{display:flex;align-items:center;gap:4px;padding:0}.tln{flex:1;min-width:0;border:0;background:transparent;font-size:17px;font-weight:500;padding:0 6px;min-height:40px}.tln:focus{background:rgba(var(--field))}
 .tcn{font-size:12px;color:var(--muted);padding:0 4px}
@@ -311,14 +316,14 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 /* ---- 全画面時計：ドット表示・横向き ---- */
 .ctop .cr{display:inline-flex;gap:8px;align-items:center;margin-left:auto}
 #ckt .dmw{vertical-align:middle;font-size:inherit!important;margin:0!important;color:inherit!important}.ctop{flex-wrap:wrap;row-gap:8px;flex:none}#clk .cbot{flex:none}@media(max-width:430px){.ctop .seg button{padding:0 10px}.ctop .x{padding:0 12px}}#ckt .dm{flex:none;width:auto}.bigd .mid b{display:block}.csub b .dm{height:.78em}.bigd .mid b .dm{height:.72em}
-@media (orientation:landscape) and (max-height:620px){
+@media (orientation:landscape) and (max-height:900px) and (min-aspect-ratio:4/3){
   #clk{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(20px,5vw,56px);row-gap:6px;align-items:center;
     padding:calc(env(safe-area-inset-top) + 10px) max(22px,calc(env(safe-area-inset-right) + 10px)) calc(env(safe-area-inset-bottom) + 10px) max(22px,calc(env(safe-area-inset-left) + 10px));overflow:hidden}
   #clk .ctop{grid-column:1/-1;max-width:none}
   #clk .cmid{grid-column:1;grid-row:2;align-content:center;gap:8px;min-height:0}
   #clk .cbot{grid-column:2;grid-row:2;max-width:440px;margin:0;align-self:center}
-  #clk .bigd{width:min(calc(100vh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),46vw,420px)}
-  #clk[data-mode=pomo] .bigd{width:min(calc(100vh - 124px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),46vw,420px)}
+  #clk .bigd{width:min(calc(100vh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),46vw,560px)}
+  #clk[data-mode=pomo] .bigd{width:min(calc(100vh - 124px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),46vw,560px)}
   #clk .cbot{gap:8px}#clk .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:2px}#clk .chips button{flex:none;min-height:40px}
   #clk .cbtns .pill{min-height:46px}#clk .cbtns{gap:6px}#clk .csub{margin:0}
   #clk .bigd .mid b{font-size:clamp(40px,9vh,72px)}
@@ -329,6 +334,14 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
   #clk[data-mode=clock] .csub b{font-size:clamp(48px,14vh,92px);margin-bottom:10px}
   #clk .cset{max-height:46vh;overflow:auto}
 }
+/* ---- リストの色 ---- */
+.lcb{width:30px;height:30px;min-height:30px;padding:0;display:grid;place-items:center;flex:none;border-radius:50%}
+.lcb i{width:14px;height:14px;border-radius:50%;border:1.5px dashed rgba(var(--fg),.45)}
+.tlist.hascol .lcb i{background:var(--lc);border:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--lc) 30%,transparent)}
+.tlist.hascol{border-top:3px solid var(--lc);background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 26%,transparent),transparent 70%),rgba(var(--gt),var(--ga))}
+.flat .tlist.hascol{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 18%,transparent),transparent 70%),rgb(var(--surf))}
+.lpal{display:flex;gap:6px;flex-wrap:wrap;padding:2px 4px 4px}.lpal button{width:28px;height:28px;min-height:28px;border-radius:50%;padding:0;border:1px solid rgba(var(--fg),.25)}
+.lpal button[aria-pressed=true]{outline:2px solid rgb(var(--fg));outline-offset:2px}.lpal .nolbl{font-size:13px}
 /* ---- 優先度・期日 ---- */
 .ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:18px}
 .cdue{font-style:normal;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:rgba(var(--fg),.75)}.cdue svg{width:12px;height:12px}
@@ -453,7 +466,7 @@ const L={
 ja:{digs:['数字','ドット'],details:'詳細',note:'メモ',linksL:'リンク（1行に1つ）',stepDays:'行う曜日',stepDaysAll:'毎回',stepDaysHint:'選んだ曜日だけ、このステップが表示されます',delStep:'このステップを削除',moreOpts:'詳細・曜日',units:['分','秒','時間','回','セット','ページ','投稿','km','杯','なし'],sortSteps:'並べ替え',up:'上へ',down:'下へ',unitL:'単位',clkModes:['時計','タイマー','ポモドーロ'],openClock:'時計を開く',tReset:'リセット',tDone:'タイマーが終了しました',timerLbl:'タイマー',phases:{work:'集中',short:'小休憩',long:'長い休憩'},cycle:(a,b)=>`${a} / ${b} セット目`,todayFocus:n=>`今日の集中 ${n} 回`,pomoSet:'ポモドーロの設定',pWork:'集中（分）',pShort:'小休憩（分）',pLong:'長い休憩（分）',pEvery:'長い休憩までのセット数',pAuto:'次を自動で開始',phaseEnd:p=>`${p}が終わりました`,nextPh:p=>`次は${p}`,custom:'分を調整',
   tabs:['今日','ToDo','カレンダー','ルーティン'],titles:['今日','ToDo','カレンダー','ルーティン'],
   hp:['今日','今週','今月'],rateW:'今週の達成率',rateM:'今月の達成率',prevW:'先週',prevM:'先月',trendH:'達成率の推移',weeks8:'週ごと（直近8週）',months6:'月ごと（直近6か月）',
-  pri:'優先度',pris:['高','中','低','なし'],tdLists:['やること','進行中','完了'],tdBoardName:'ToDo',newBoard:'＋ 新しいボード',newBoardName:'新しいボード',boardName:'ボード名',delBoard:'ボードを削除',addCardPh:'カードを追加…',addListPh:'リストを追加…',moveTo:'リスト',label:'ラベル',due:'期限',checklist:'チェックリスト',checkPh:'項目を追加…',delCard:'カードを削除',delList:'リストを削除',emptyList:'カードはありません',cardTitle:'タイトル',
+  listColor:'リストの色',pri:'優先度',pris:['高','中','低','なし'],tdLists:['やること','進行中','完了'],tdBoardName:'ToDo',newBoard:'＋ 新しいボード',newBoardName:'新しいボード',boardName:'ボード名',delBoard:'ボードを削除',addCardPh:'カードを追加…',addListPh:'リストを追加…',moveTo:'リスト',label:'ラベル',due:'期限',checklist:'チェックリスト',checkPh:'項目を追加…',delCard:'カードを削除',delList:'リストを削除',emptyList:'カードはありません',cardTitle:'タイトル',
   widgetH:'ウィジェット',widgetSum:'Scriptable',widgetHow:'1. App Store で無料アプリ「Scriptable」を入れます。<br>2. 下のボタンでスクリプトをコピーし、Scriptable の「＋」で新規作成して貼り付け、名前を「gliiint」にして保存します。<br>3. Scriptable でスクリプトを一度実行し、このアプリと同じメールアドレスでログインします。<br>4. ホーム画面を長押し →「＋」→ Scriptable のウィジェットを追加 → ウィジェットを長押しして「ウィジェットを編集」→ Script に「gliiint」、Parameter に表示内容を入れます。',widgetModes:'Parameter：<b>today</b>（今日の達成率と時計）／ <b>todo</b>（ToDo リスト。<b>todo:進行中</b> のようにリスト名も指定可。中・大サイズでは丸を押すと「完了」リストへ移動、「＋」でカードを追加。カードが0件のときはウィジェットを押すと追加）／ <b>next</b>（次にやるステップ）',copyScript:'スクリプトをコピー',openScript:'スクリプトを表示',scriptCopied:'スクリプトをコピーしました',
   wd:['日','月','火','水','木','金','土'],wdl:['日','月','火','水','木','金','土'],when:['朝','昼','夜','随時'],
   wdLong:d=>'日月火水木金土'[d.getDay()]+'曜日',ym:d=>`${d.getFullYear()}年 ${d.getMonth()+1}月`,now:'現在時刻',
@@ -485,7 +498,7 @@ ja:{digs:['数字','ドット'],details:'詳細',note:'メモ',linksL:'リンク
 en:{digs:['Digits','Dots'],details:'Details',note:'Notes',linksL:'Links (one per line)',stepDays:'Days',stepDaysAll:'Every time',stepDaysHint:'This step only appears on the selected days',delStep:'Delete step',moreOpts:'Details & days',units:['min','sec','hr','reps','sets','pages','posts','km','cups','—'],sortSteps:'Reorder',up:'Move up',down:'Move down',unitL:'Unit',clkModes:['Clock','Timer','Pomodoro'],openClock:'Open clock',tReset:'Reset',tDone:'Timer finished',timerLbl:'Timer',phases:{work:'Focus',short:'Short break',long:'Long break'},cycle:(a,b)=>`Set ${a} of ${b}`,todayFocus:n=>`${n} focus sessions today`,pomoSet:'Pomodoro settings',pWork:'Focus (min)',pShort:'Short break (min)',pLong:'Long break (min)',pEvery:'Sets before a long break',pAuto:'Start the next one automatically',phaseEnd:p=>`${p} finished`,nextPh:p=>`Next: ${p}`,custom:'Adjust minutes',
   tabs:['Today','To-do','Calendar','Routines'],titles:['Today','To-do','Calendar','Routines'],
   hp:['Day','Week','Month'],rateW:'This week',rateM:'This month',prevW:'Last week',prevM:'Last month',trendH:'Completion trend',weeks8:'By week (last 8)',months6:'By month (last 6)',
-  pri:'Priority',pris:['High','Med','Low','None'],tdLists:['To do','Doing','Done'],tdBoardName:'To-do',newBoard:'+ New board',newBoardName:'New board',boardName:'Board name',delBoard:'Delete board',addCardPh:'Add a card…',addListPh:'Add a list…',moveTo:'List',label:'Label',due:'Due',checklist:'Checklist',checkPh:'Add an item…',delCard:'Delete card',delList:'Delete list',emptyList:'No cards',cardTitle:'Title',
+  listColor:'List colour',pri:'Priority',pris:['High','Med','Low','None'],tdLists:['To do','Doing','Done'],tdBoardName:'To-do',newBoard:'+ New board',newBoardName:'New board',boardName:'Board name',delBoard:'Delete board',addCardPh:'Add a card…',addListPh:'Add a list…',moveTo:'List',label:'Label',due:'Due',checklist:'Checklist',checkPh:'Add an item…',delCard:'Delete card',delList:'Delete list',emptyList:'No cards',cardTitle:'Title',
   widgetH:'Widget',widgetSum:'Scriptable',widgetHow:'1. Install the free app “Scriptable” from the App Store.<br>2. Copy the script below, create a new script in Scriptable with “+”, paste it, name it “gliiint” and save.<br>3. Run the script once in Scriptable and sign in with the same email as this app.<br>4. Long-press the Home Screen → “+” → add a Scriptable widget → long-press it, “Edit Widget”, set Script to “gliiint” and Parameter to what you want to show.',widgetModes:'Parameter: <b>today</b> (completion and clock) / <b>todo</b> (to-do list; <b>todo:Doing</b> picks a list; in medium and large, tap a circle to move the card to the last list and “+” to add a card; an empty widget adds a card when tapped) / <b>next</b> (next step)',copyScript:'Copy script',openScript:'View script',scriptCopied:'Script copied',
   wd:['S','M','T','W','T','F','S'],wdl:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],when:['Morning','Midday','Evening','Anytime'],
   wdLong:d=>d.toLocaleDateString('en-US',{weekday:'long'}),ym:d=>d.toLocaleDateString('en-US',{month:'long',year:'numeric'}),now:'Now',
@@ -562,7 +575,7 @@ const DEFT={am:'07:00',noon:'12:00',pm:'21:00',any:'09:00'};
 function norm(d){const th=d.theme||{};d.theme={g1:hx(th.g1,PRE[0][0]),g2:hx(th.g2,PRE[0][1])};d.lang=d.lang==='en'?'en':'ja';{const u=d.ui||{};d.ui={theme:typeof u.theme==='string'?u.theme:'frost',light:!!u.light,flat:!!u.flat,font:u.font==='sans'?'sans':'serif',dots:!!u.dots}}{const q=d.pomo||{},iv=(v,a,b,df)=>Number.isInteger(v)&&v>=a&&v<=b?v:df;d.pomo={work:iv(q.work,1,120,25),short:iv(q.short,1,60,5),long:iv(q.long,1,90,15),every:iv(q.every,1,12,4),auto:q.auto!==false,timer:iv(q.timer,1,180,10)};d.plog=d.plog&&typeof d.plog==='object'?d.plog:{}}
   {const t=d.todo,LL=L[d.lang],nb=()=>({id:uid(),name:LL.tdBoardName,lists:LL.tdLists.map(n=>({id:uid(),name:n,cards:[]}))});
    if(!t||!Array.isArray(t.boards)||!t.boards.length)d.todo={cur:null,boards:[nb()]};
-   else t.boards.forEach(b=>{b.name=String(b.name||'');b.lists=Array.isArray(b.lists)?b.lists:[];b.lists.forEach(l=>{l.name=String(l.name||'');l.cards=Array.isArray(l.cards)?l.cards:[];l.cards.forEach(c=>{c.t=String(c.t||'');c.note=String(c.note||'');c.due=/^\d{4}-\d{2}-\d{2}$/.test(c.due||'')?c.due:'';c.label=HEX.test(c.label||'')?c.label:'';c.pri=['high','mid','low'].includes(c.pri)?c.pri:'';c.checks=Array.isArray(c.checks)?c.checks:[]})})});
+   else t.boards.forEach(b=>{b.name=String(b.name||'');b.lists=Array.isArray(b.lists)?b.lists:[];b.lists.forEach(l=>{l.name=String(l.name||'');l.color=HEX.test(l.color||'')?l.color:'';l.cards=Array.isArray(l.cards)?l.cards:[];l.cards.forEach(c=>{c.t=String(c.t||'');c.note=String(c.note||'');c.due=/^\d{4}-\d{2}-\d{2}$/.test(c.due||'')?c.due:'';c.label=HEX.test(c.label||'')?c.label:'';c.pri=['high','mid','low'].includes(c.pri)?c.pri:'';c.checks=Array.isArray(c.checks)?c.checks:[]})})});
    d.todo.cur=d.todo.boards.some(b=>b.id===d.todo.cur)?d.todo.cur:d.todo.boards[0].id}const bg=d.bg||{};const cl=(v,a,b,df)=>typeof v==='number'&&v>=a&&v<=b?v:df;
   d.bg={kind:bg.kind==='image'?'image':'preset',preset:BGK.includes(bg.preset)?bg.preset:'frost',tint:bg.tint==='smoke'?'smoke':'frost',dim:cl(bg.dim,0,.8,.12),blur:cl(bg.blur,0,40,0),glass:cl(bg.glass,.05,.9,.16)};
   d.routines.forEach((r,i)=>{const p=PRE[(i+1)%PRE.length];r.c1=hx(r.c1,hx(r.color,p[0]));r.c2=hx(r.c2,p[1]);delete r.color;
@@ -772,6 +785,8 @@ function acctUI(){
     <p class="hint" role="status" id="autherr">${esc(authMsg)}</p></form>`}
 const OPEN=new Set(),SORT=new Set(),SDET=new Set();
 const LABELS=['#ff5a5a','#ffb340','#f5d547','#36c97a','#3d8bff','#a46bff'];
+const LCOLS=['#ff5a5a','#ff9a3d','#f5c542','#36c97a','#2fbfb0','#48aed4','#3d6bff','#a46bff','#ff6fb5','#8a8f98'];
+const LCOL=new Set();
 const IC2={chk:'<svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',note:'<svg viewBox="0 0 16 16"><path d="M3 4h10M3 8h10M3 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',cal:'<svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'};
 let TS=null,BED=false;
 const board=()=>S.todo.boards.find(b=>b.id===S.todo.cur)||S.todo.boards[0];
@@ -783,8 +798,9 @@ function vTodo(){const B=board(),multi=S.todo.boards.length>1;
   return `<div class="tdh"><select data-tdb aria-label="${tr('boardName')}">${S.todo.boards.map(b=>`<option value="${b.id}"${b.id===B.id?' selected':''}>${esc(b.name||tr('untitled'))}</option>`).join('')}<option value="__new">${tr('newBoard')}</option></select>
     <button class="ib more" data-tdbed aria-expanded="${BED}" aria-label="${tr('boardName')}">⋯</button></div>
     ${BED?`<div class="tdh"><input data-tdbn value="${esc(B.name)}" aria-label="${tr('boardName')}" maxlength="40">${multi?`<button class="danger" data-tdbdel>${tr('delBoard')}</button>`:''}</div>`:''}
-  <div class="colsx">${B.lists.map((l,li)=>`<section class="tlist" data-l="${l.id}"><header><input class="tln" data-tdl value="${esc(l.name)}" aria-label="${tr('moveTo')}" maxlength="40"><span class="tcn">${l.cards.length}</span>
+  <div class="colsx">${B.lists.map((l,li)=>`<section class="tlist${l.color?' hascol':''}" data-l="${l.id}"${l.color?` style="--lc:${l.color}"`:''}><header><button class="lcb" data-lcol aria-expanded="${LCOL.has(l.id)}" aria-label="${tr('listColor')}"><i></i></button><input class="tln" data-tdl value="${esc(l.name)}" aria-label="${tr('moveTo')}" maxlength="40"><span class="tcn">${l.cards.length}</span>
       <button class="ib sm" data-tdlm="-1" aria-label="${tr('up')}"${li?'':' disabled'}>‹</button><button class="ib sm" data-tdlm="1" aria-label="${tr('down')}"${li<B.lists.length-1?'':' disabled'}>›</button></header>
+    ${LCOL.has(l.id)?`<div class="lpal">${LCOLS.map(c=>`<button data-lc="${c}" style="background:${c}" aria-pressed="${l.color===c}" aria-label="${c}"></button>`).join('')}<button data-lc="" class="nolbl" aria-pressed="${!l.color}" aria-label="none">∅</button></div>`:''}
     <div class="tcs">${l.cards.map(cardHTML).join('')||`<p class="tempty">${tr('emptyList')}</p>`}</div>
     <form class="tadd" data-tdadd><input name="t" placeholder="${tr('addCardPh')}" maxlength="200" aria-label="${tr('addCardPh')}" enterkeyhint="done"><button class="ib" aria-label="add">＋</button></form>
     ${l.cards.length?'':`<button class="danger tdel" data-tdldel>${tr('delList')}</button>`}</section>`).join('')}
@@ -843,6 +859,8 @@ function tdClick(t,e){const B=board();
   if(t.hasAttribute('data-tdbed')){BED=!BED;render();if(BED){const n=document.querySelector('[data-tdbn]');n&&n.focus()}return}
   if(t.hasAttribute('data-tdbdel')){if(!t.classList.contains('arm')){t.classList.add('arm');setTimeout(()=>t.classList.remove('arm'),3000);return}const prev=JSON.stringify(S.todo);S.todo.boards=S.todo.boards.filter(x=>x!==B);S.todo.cur=S.todo.boards[0].id;save();render();return toast(tr('deleted',B.name),()=>{S.todo=JSON.parse(prev);save();render()})}
   const sec=t.closest('[data-l]'),li=sec?B.lists.findIndex(x=>x.id===sec.dataset.l):-1;
+  if(t.hasAttribute('data-lcol')){const id=sec.dataset.l;LCOL.has(id)?LCOL.delete(id):LCOL.add(id);return render()}
+  if(t.hasAttribute('data-lc')){B.lists[li].color=t.dataset.lc;LCOL.delete(B.lists[li].id);save();return render()}
   if(t.dataset.tdlm){const j=li+ +t.dataset.tdlm;if(j<0||j>=B.lists.length)return;[B.lists[li],B.lists[j]]=[B.lists[j],B.lists[li]];save();return render()}
   if(t.hasAttribute('data-tdldel')){const l=B.lists[li];B.lists.splice(li,1);save();render();return toast(tr('deleted',l.name),()=>{B.lists.splice(li,0,l);save();render()})}}
 function sheetClick(t){const f=TS&&findCard(TS);if(!f)return;const {b,l,c,i}=f;
@@ -1041,7 +1059,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.02-30';
+const APPV='2026.12.02-31';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});

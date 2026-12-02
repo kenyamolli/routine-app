@@ -342,9 +342,9 @@ function circleImg(t, size, color, filled) {
   if (filled) { c.setFillColor(color); c.fillEllipse(new Rect(size * 0.28, size * 0.28, size * 0.44, size * 0.44)); }
   return c.getImage();
 }
-function listIcon(t, size) {
+function listIcon(t, size, col) {
   const c = new DrawContext(); c.size = new Size(size, size); c.opaque = false; c.respectScreenScale = true;
-  c.setFillColor(t.g1); c.fillEllipse(new Rect(0, 0, size, size));
+  c.setFillColor(col ? new Color(col) : t.g1); c.fillEllipse(new Rect(0, 0, size, size));
   c.setFillColor(new Color("#ffffff"));
   const s = size / 28;
   for (let k = 0; k < 3; k++) { const y = (9 + k * 5) * s; c.fillEllipse(new Rect(7 * s, y - 1.3 * s, 2.6 * s, 2.6 * s)); c.fillRect(new Rect(11.5 * s, y - 0.9 * s, 10 * s, 1.8 * s)); }
@@ -382,7 +382,7 @@ function wTodo(S, fam, param) {
   if (fam && fam.startsWith("accessory")) { const s = w.addStack(); s.layoutVertically(); txt(s, `${name} ${cards.length}`, t, 13, "bold"); for (const c of cards.slice(0, 2)) txt(s, "○ " + c.t, t, 11, null, t.fg, 1); return w; }
   if (fam === "small") {
     const top = w.addStack(); top.centerAlignContent();
-    top.addImage(listIcon(t, 28)).imageSize = new Size(28, 28); top.addSpacer();
+    top.addImage(listIcon(t, 28, list && list.color)).imageSize = new Size(28, 28); top.addSpacer();
     txt(top, String(cards.length), t, 28, "bold", t.fg, 1);
     w.addSpacer(4); txt(w, name, t, 14, "bold", t.g1, 1); w.addSpacer(6);
     if (!cards.length) { txt(w, L.empty, t, 12, null, t.mut, 2); txt(w, L.tapAdd, t, 11, null, t.g1, 1); EMPTY_ADD = addUrl; }
@@ -392,7 +392,7 @@ function wTodo(S, fam, param) {
   if (fam === "medium") {
     const box = w.addStack();
     const left = box.addStack(); left.layoutVertically(); left.size = new Size(92, 0);
-    const lt = left.addStack(); lt.centerAlignContent(); lt.addImage(listIcon(t, 30)).imageSize = new Size(30, 30); lt.addSpacer(); if (!isDone) plus(lt, 15); left.addSpacer();
+    const lt = left.addStack(); lt.centerAlignContent(); lt.addImage(listIcon(t, 30, list && list.color)).imageSize = new Size(30, 30); lt.addSpacer(); if (!isDone) plus(lt, 15); left.addSpacer();
     txt(left, String(cards.length), t, 34, "bold", t.fg, 1); txt(left, name, t, 13, "bold", t.g1, 2);
     box.addSpacer(10);
     const right = box.addStack(); right.layoutVertically();
@@ -404,7 +404,7 @@ function wTodo(S, fam, param) {
     return w;
   }
   const head = w.addStack(); head.centerAlignContent(); head.spacing = 10;
-  head.addImage(listIcon(t, 30)).imageSize = new Size(30, 30);
+  head.addImage(listIcon(t, 30, list && list.color)).imageSize = new Size(30, 30);
   txt(head, name, t, 19, "bold", t.g1, 1); head.addSpacer(); txt(head, String(cards.length), t, 26, "bold", t.fg, 1); if (!isDone) plus(head, 17);
   w.addSpacer(10);
   if (!cards.length) { txt(w, L.empty, t, 14, null, t.mut); txt(w, L.tapAdd, t, 13, null, t.g1, 1); w.addSpacer(); EMPTY_ADD = addUrl; return w; }
