@@ -40,6 +40,7 @@ h1,h2,.sync,.rest,.note,.past{text-shadow:0 1px 14px rgba(0,0,0,.35)}
 .tabbar button{white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:92px;height:58px;border-radius:999px;color:rgba(255,255,255,.75);font-size:12px;padding:0 10px}
 .tabbar svg{width:20px;height:20px}
 .tabbar button[aria-current=page]{background:#fff;color:#0a0a0c}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding:16px 16px 16px 20px;border-radius:24px;margin-top:20px}.cta p{margin:0;flex:1 1 220px}
 .auth{display:grid;gap:10px;max-width:460px}.auth input{width:100%}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 input[type=range]{width:100%;min-height:32px;padding:0;border:0;background:none;accent-color:var(--g1)}
@@ -270,7 +271,7 @@ ja:{tabs:['今日','カレンダー','ルーティン'],titles:['今日','カレ
   name:'ルーティン名',timeOfDay:'時間帯',repeat:'繰り返し',reminder:'リマインダー',on:'On',off:'Off',gcal:'Google カレンダーに追加',colour:'カラー',c1:'色1',c2:'色2',stepsH:'ステップ',stepPh:'ステップ名',min:'分',
   addStep:'＋ ステップを追加',delR:'ルーティンを削除',confirm:'もう一度押して削除',newR:'＋ 新しいルーティン',newName:'新しいルーティン',firstStep:'最初のステップ',deleted:n=>`${n} を削除しました`,undoBtn:'元に戻す',
   remTitle:n=>`${n} の時間です`,dismiss:'閉じる',
-  acct:'アカウントと同期',email:'メールアドレス',pw:'パスワード（6文字以上）',login:'ログイン',signup:'新規登録',reset:'パスワード再設定メールを送る',logout:'ログアウト',loggedIn:e=>`${e} でログイン中 ・ 端末間で自動同期されます`,resetSent:'再設定メールを送りました',needEmail:'メールアドレスを入力してください',acctLoading:'同期サービスに接続しています…',acctFrame:'ここは claude.ai 版です（claude.ai アカウントで同期）。ホーム画面アプリ版とはデータが別です。移すときはバックアップを使ってください。',acctNA:'同期サービスに接続できませんでした。この端末に保存しています。',
+  acct:'アカウントと同期',loginCta:'ログインすると、iPhone と PC のあいだで自動同期されます',loginBtn:'ログイン / 新規登録',email:'メールアドレス',pw:'パスワード（6文字以上）',login:'ログイン',signup:'新規登録',reset:'パスワード再設定メールを送る',logout:'ログアウト',loggedIn:e=>`${e} でログイン中 ・ 端末間で自動同期されます`,resetSent:'再設定メールを送りました',needEmail:'メールアドレスを入力してください',acctLoading:'同期サービスに接続しています…',acctFrame:'ここは claude.ai 版です（claude.ai アカウントで同期）。ホーム画面アプリ版とはデータが別です。移すときはバックアップを使ってください。',acctNA:'同期サービスに接続できませんでした。この端末に保存しています。',
   authErr:{'auth/invalid-credential':'メールアドレスかパスワードが違います','auth/wrong-password':'メールアドレスかパスワードが違います','auth/user-not-found':'メールアドレスかパスワードが違います','auth/email-already-in-use':'このメールアドレスは登録済みです。ログインしてください','auth/weak-password':'パスワードは6文字以上にしてください','auth/invalid-email':'メールアドレスの形式が正しくありません','auth/missing-password':'パスワードを入力してください','auth/too-many-requests':'試行回数が多すぎます。しばらく待ってからお試しください','auth/network-request-failed':'ネットワークに接続できません','auth/operation-not-allowed':'Firebase でメール／パスワードのログインが有効になっていません','auth/configuration-not-found':'Firebase の Authentication が未設定です（「始める」とメール／パスワードの有効化）','x':'エラーが発生しました'},
   syncLogin:'未ログイン ・ ルーティン画面の設定からログインすると端末間で同期されます',
   syncCloud:'クラウドに同期済み ・ どの端末からでも続きができます',syncLocal:'この端末に保存しています',syncSample:'サンプルを表示中 ・ ルーティン画面で自分用に編集できます',syncSaving:'保存しています…',syncFail:'クラウドに保存できませんでした。この端末には保存されています',syncNo:'クラウドにつながりません。この端末に保存しています',
@@ -298,7 +299,7 @@ en:{tabs:['Today','Calendar','Routines'],titles:['Today','Calendar','Routines'],
   name:'Name',timeOfDay:'Time of day',repeat:'Repeat',reminder:'Reminder',on:'On',off:'Off',gcal:'Add to Google Calendar',colour:'Colour',c1:'Colour 1',c2:'Colour 2',stepsH:'Steps',stepPh:'Step name',min:'min',
   addStep:'+ Add step',delR:'Delete routine',confirm:'Tap again to delete',newR:'+ New routine',newName:'New routine',firstStep:'First step',deleted:n=>`Deleted ${n}`,undoBtn:'Undo',
   remTitle:n=>`Time for ${n}`,dismiss:'Dismiss',
-  acct:'Account & sync',email:'Email',pw:'Password (6+ characters)',login:'Log in',signup:'Sign up',reset:'Send password reset email',logout:'Log out',loggedIn:e=>`Signed in as ${e} · syncing across devices`,resetSent:'Reset email sent',needEmail:'Enter your email address',acctLoading:'Connecting to sync…',acctFrame:'This is the claude.ai version (synced with your claude.ai account). Its data is separate from the Home Screen app; use Backup to move it.',acctNA:'Could not reach the sync service. Saved on this device.',
+  acct:'Account & sync',loginCta:'Sign in to sync automatically between your iPhone and computer',loginBtn:'Log in / Sign up',email:'Email',pw:'Password (6+ characters)',login:'Log in',signup:'Sign up',reset:'Send password reset email',logout:'Log out',loggedIn:e=>`Signed in as ${e} · syncing across devices`,resetSent:'Reset email sent',needEmail:'Enter your email address',acctLoading:'Connecting to sync…',acctFrame:'This is the claude.ai version (synced with your claude.ai account). Its data is separate from the Home Screen app; use Backup to move it.',acctNA:'Could not reach the sync service. Saved on this device.',
   authErr:{'auth/invalid-credential':'Wrong email or password','auth/wrong-password':'Wrong email or password','auth/user-not-found':'Wrong email or password','auth/email-already-in-use':'This email is already registered. Log in instead.','auth/weak-password':'Use at least 6 characters','auth/invalid-email':'That email address looks wrong','auth/missing-password':'Enter a password','auth/too-many-requests':'Too many attempts. Try again later.','auth/network-request-failed':'No network connection','auth/operation-not-allowed':'Email/password sign-in is not enabled in Firebase','auth/configuration-not-found':'Firebase Authentication is not set up yet (Get started, then enable Email/Password)','x':'Something went wrong'},
   syncLogin:'Not signed in · log in under Routines › Settings to sync',
   syncCloud:'Synced to the cloud · pick up on any device',syncLocal:'Saved on this device',syncSample:'Showing samples · edit them under Routines',syncSaving:'Saving…',syncFail:'Could not save to the cloud. Saved on this device.',syncNo:'Cloud unavailable. Saved on this device.',
@@ -372,7 +373,7 @@ function softRender(){const a=document.activeElement;if(P||(a&&/INPUT|SELECT|TEX
 function loadFB(){return new Promise((ok,ng)=>{if(window.FB)return ok();const sc=document.createElement('script');sc.src='fb.js';sc.onload=ok;sc.onerror=ng;document.head.appendChild(sc)})}
 if(WEB)(async()=>{try{await loadFB();FBX=FB.init(FBCFG);fbState='ready';
   FB.onAuthStateChanged(FBX.auth,async u=>{fbUser=u;if(unsub){unsub();unsub=null}ref=null;
-    if(!u){setSync(S.sample?'syncSample':'syncLogin');if(view==='edit')softRender();return}
+    if(!u){setSync(S.sample?'syncSample':'syncLogin');softRender();return}
     const dref=FB.doc(FBX.db,'users',u.uid);
     let snap=null,server=true;try{snap=await FB.getDocFromServer(dref)}catch(e){server=false;try{snap=await FB.getDoc(dref)}catch(e2){}}
     ref={set:d=>FB.setDoc(dref,d)};
@@ -446,7 +447,8 @@ function vToday(){
   if(!S.routines.length)return `<div class="days">${days}</div><div class="empty"><p>${tr('empty')}</p><button class="pill solid" data-go="edit">${tr('create')}<span class="ic">${IC.play}</span></button></div>`;
   const on=S.routines.filter(r=>sched(r,D)).sort(byWhen),off=S.routines.filter(r=>!sched(r,D));
   const left=on.filter(r=>r.steps.length&&!full(r,D)).length,bs=Math.max(0,...S.routines.map(streak));
-  return `<div class="days">${days}</div>
+  const cta=WEB&&fbState==='ready'&&!fbUser?`<div class="cta glass"><p>${tr('loginCta')}</p><button class="pill solid" data-goacct>${tr('loginBtn')}<span class="ic">${IC.play}</span></button></div>`:'';
+  return `${cta}<div class="days">${days}</div>
   <section class="hero"><div><p class="lab">${isT?tr('rate'):tr('rateOn',tr('shortDate',kd(D)))}</p><div class="big">${dm(Math.round(t.p*100)+'%')}</div><p class="sm">${tr('steps',t.a,t.b)}　${!t.b?tr('noneToday'):left?tr('left',left):tr('allDone')}</p></div>
   <div class="side"><div><b>${dm(t.m)}</b><small>${tr('minLeft')}</small></div><div><b>${dm(bs)}</b><small>${tr('bestStreak')}</small></div></div>
   <div class="meter" aria-hidden="true"><i style="left:calc(${t.p*100}% - 1px)"></i></div></section>
@@ -570,6 +572,7 @@ $('#view').addEventListener('submit',async e=>{const f=e.target.closest('[data-a
 $('#view').addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.go)return go(t.dataset.go);
+  if(t.hasAttribute('data-goacct')){go('edit');const f=document.querySelector('[data-auth] input');if(f){f.scrollIntoView({block:'center'});f.focus()}return}
   if(t.dataset.day){D=t.dataset.day;return render()}
   if(t.dataset.cal){CS=t.dataset.cal;return render()}
   if(t.dataset.open){D=t.dataset.open;return go('today')}
