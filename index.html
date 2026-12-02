@@ -281,9 +281,9 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 /* ---- ToDo ---- */
 .tdh{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.tdh select{flex:1 1 auto;max-width:100%;font-size:17px}.tdh input{flex:1 1 140px}.tdh .danger{margin:0}
 .colsx{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px calc(-1 * max(4vw,16px)) 0;padding:2px max(4vw,16px) 12px;scroll-padding-inline:max(4vw,16px);align-items:flex-start}
-.tl{flex:0 0 min(80vw,300px);scroll-snap-align:start;border-radius:24px;padding:10px;background:rgba(var(--gt),var(--ga));border:1px solid rgba(var(--fg),.18);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);display:grid;gap:8px}
-.flat .tl{background:rgb(var(--surf));-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(var(--fg),.08)}
-.tl header{display:flex;align-items:center;gap:4px;padding:0}.tln{flex:1;min-width:0;border:0;background:transparent;font-size:17px;font-weight:500;padding:0 6px;min-height:40px}.tln:focus{background:rgba(var(--field))}
+.tlist{flex:0 0 min(80vw,300px);scroll-snap-align:start;border-radius:24px;padding:10px;background:rgba(var(--gt),var(--ga));border:1px solid rgba(var(--fg),.18);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);display:flex;flex-direction:column;gap:8px}
+.flat .tlist{background:rgb(var(--surf));-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(var(--fg),.08)}
+.tlist header{display:flex;align-items:center;gap:4px;padding:0}.tln{flex:1;min-width:0;border:0;background:transparent;font-size:17px;font-weight:500;padding:0 6px;min-height:40px}.tln:focus{background:rgba(var(--field))}
 .tcn{font-size:12px;color:var(--muted);padding:0 4px}
 .tcs{display:grid;gap:6px}.tempty{margin:6px;font-size:13px;color:var(--muted)}
 .tc{display:grid;gap:6px;text-align:left;padding:10px 12px;border-radius:16px;background:rgba(var(--on),.32);border:1px solid rgba(var(--fg),.1);min-height:44px;width:100%;font-size:15px;line-height:1.4}
@@ -308,6 +308,14 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 .cb[aria-pressed=true] svg{background:var(--grad);border-color:transparent;color:#fff}
 .ckl li:has(.cb[aria-pressed=true]) input{text-decoration:line-through;opacity:.6}
 .shb .danger{justify-self:start;margin-top:12px}
+/* ---- ToDo を画面に収める ---- */
+.kb .tabbar{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+.tabbar{transition:opacity .2s,transform .2s}
+:root[data-view=todo] .dcard{padding:6px 18px 6px 6px}:root[data-view=todo] .clock .dial{width:54px;height:54px}:root[data-view=todo] .dnum{font-size:36px}
+:root[data-view=todo] .ttl{margin-top:12px}:root[data-view=todo] main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.colsx .tlist{max-height:var(--avail,none);display:flex;flex-direction:column}.colsx .tlist>*{flex:none}.colsx .tlist>.tcs{flex:0 1 auto}
+.colsx .tcs{overflow-y:auto;overscroll-behavior:contain;align-content:start;min-height:0;margin:0 -4px;padding:0 4px}
+.colsx .tnew{max-height:none}
 /* ---- コンパクト化 ---- */
 .ttl{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;margin-top:18px;flex-wrap:wrap}
 .ttl h1{margin:0;font-size:clamp(28px,4.6vw,40px)}.ttl .sync{margin:0}
@@ -721,12 +729,12 @@ function vTodo(){const B=board(),multi=S.todo.boards.length>1;
   return `<div class="tdh"><select data-tdb aria-label="${tr('boardName')}">${S.todo.boards.map(b=>`<option value="${b.id}"${b.id===B.id?' selected':''}>${esc(b.name||tr('untitled'))}</option>`).join('')}<option value="__new">${tr('newBoard')}</option></select>
     <button class="ib more" data-tdbed aria-expanded="${BED}" aria-label="${tr('boardName')}">⋯</button></div>
     ${BED?`<div class="tdh"><input data-tdbn value="${esc(B.name)}" aria-label="${tr('boardName')}" maxlength="40">${multi?`<button class="danger" data-tdbdel>${tr('delBoard')}</button>`:''}</div>`:''}
-  <div class="colsx">${B.lists.map((l,li)=>`<section class="tl" data-l="${l.id}"><header><input class="tln" data-tdl value="${esc(l.name)}" aria-label="${tr('moveTo')}" maxlength="40"><span class="tcn">${l.cards.length}</span>
+  <div class="colsx">${B.lists.map((l,li)=>`<section class="tlist" data-l="${l.id}"><header><input class="tln" data-tdl value="${esc(l.name)}" aria-label="${tr('moveTo')}" maxlength="40"><span class="tcn">${l.cards.length}</span>
       <button class="ib sm" data-tdlm="-1" aria-label="${tr('up')}"${li?'':' disabled'}>‹</button><button class="ib sm" data-tdlm="1" aria-label="${tr('down')}"${li<B.lists.length-1?'':' disabled'}>›</button></header>
     <div class="tcs">${l.cards.map(cardHTML).join('')||`<p class="tempty">${tr('emptyList')}</p>`}</div>
     <form class="tadd" data-tdadd><input name="t" placeholder="${tr('addCardPh')}" maxlength="200" aria-label="${tr('addCardPh')}" enterkeyhint="done"><button class="ib" aria-label="add">＋</button></form>
     ${l.cards.length?'':`<button class="danger tdel" data-tdldel>${tr('delList')}</button>`}</section>`).join('')}
-    <section class="tl tnew"><form class="tadd" data-tdaddl><input name="t" placeholder="${tr('addListPh')}" maxlength="40" aria-label="${tr('addListPh')}"><button class="ib" aria-label="add">＋</button></form></section></div>`}
+    <section class="tlist tnew"><form class="tadd" data-tdaddl><input name="t" placeholder="${tr('addListPh')}" maxlength="40" aria-label="${tr('addListPh')}"><button class="ib" aria-label="add">＋</button></form></section></div>`}
 function renderSheet(){const el=$('#sheet');if(!el)return;const f=TS&&findCard(TS);if(!f){el.hidden=true;el.innerHTML='';return}
   const {b,l,c,i}=f,n=c.checks.length,dn=c.checks.filter(k=>k.d).length,act=document.activeElement,keep=act&&el.contains(act)?act.getAttribute('data-cf')||act.getAttribute('data-ckt'):null;
   el.hidden=false;el.innerHTML=`<div class="shbg" data-shx></div><div class="shb" role="dialog" aria-modal="true" aria-label="${esc(c.t)}">
@@ -813,7 +821,9 @@ function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
         <div class="dw">${[1,2,3,4,5,6,0].map(w=>`<button data-swd="${w}" aria-pressed="${!Array.isArray(s.days)?r.days.includes(w):s.days.includes(w)}"${r.days.includes(w)?'':' disabled'} aria-label="${W.wdl[w]}">${W.wd[w]}</button>`).join('')}<button class="q" data-swall aria-pressed="${!Array.isArray(s.days)}">${tr('stepDaysAll')}</button></div>
         <button class="danger" data-dels>${tr('delStep')}</button></div>`:''}</li>`).join('')}</ol>
     <div class="row sp"><button class="ghost" data-adds>${tr('addStep')}</button><button class="danger" data-delr>${tr('delR')}</button></div></details>`}).join('')+`<button class="add" data-addr>${tr('newR')}</button>`+settings}
-function render(){const cx=document.querySelector('.colsx'),sx=cx?cx.scrollLeft:null;applyTheme();header();$('#view').innerHTML={today:vToday,todo:vTodo,calendar:vCalendar,edit:vEdit}[view]();drawStep();if(sx!=null){const n=document.querySelector('.colsx');if(n)n.scrollLeft=sx}renderSheet()}
+function render(){const cx=document.querySelector('.colsx'),sx=cx?cx.scrollLeft:null;applyTheme();document.documentElement.dataset.view=view;header();$('#view').innerHTML={today:vToday,todo:vTodo,calendar:vCalendar,edit:vEdit}[view]();drawStep();if(sx!=null){const n=document.querySelector('.colsx');if(n)n.scrollLeft=sx}fitTodo();renderSheet()}
+function fitTodo(){const c=document.querySelector('.colsx');if(!c)return;const top=c.getBoundingClientRect().top+scrollY,tb=document.querySelector('.tabbar'),tbh=tb?tb.getBoundingClientRect().height:0;c.style.setProperty('--avail',Math.max(180,innerHeight-top-tbh-34)+'px')}
+addEventListener('resize',()=>{if(view==='todo')fitTodo()});
 function go(v){view=v;history.replaceState(null,'','#'+v);render();scrollTo({top:0})}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
 setInterval(()=>{const n=new Date(),c=pad(n.getHours())+':'+pad(n.getMinutes());if(c!==clockS)header()},5000);
@@ -838,6 +848,8 @@ $('#view').addEventListener('submit',async e=>{const f=e.target.closest('[data-a
     if(m!=='reset')authMsg=''}
   catch(x){err(x&&x.code)}
   f.querySelectorAll('button').forEach(b=>b.disabled=false)});
+document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=range]):not([type=color]):not([type=file]),textarea,select'))document.documentElement.classList.add('kb')});
+document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches('input,textarea,select'))document.documentElement.classList.remove('kb')},60));
 $('#sheet').addEventListener('click',e=>{const t=e.target.closest('button,[data-shx]');if(t)sheetClick(t)});
 $('#sheet').addEventListener('input',e=>{const f=TS&&findCard(TS);if(!f)return;const t=e.target,c=f.c;
   if(t.dataset.cf){c[t.dataset.cf]=t.dataset.cf==='due'?(/^\d{4}-\d{2}-\d{2}$/.test(t.value)?t.value:''):t.value.slice(0,t.dataset.cf==='note'?4000:200);save();if(view==='todo'){const cx=document.querySelector('.colsx'),sx=cx&&cx.scrollLeft;$('#view').innerHTML=vTodo();const n=document.querySelector('.colsx');if(n&&sx!=null)n.scrollLeft=sx}return}
@@ -933,7 +945,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.02-11';
+const APPV='2026.12.02-12';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
