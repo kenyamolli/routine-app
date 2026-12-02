@@ -259,7 +259,8 @@ function wTodo(S, fam, param) {
   const max = fam === "small" ? 4 : fam === "large" ? 11 : 5, tk = todayK();
   for (const c of cards.slice(0, max)) {
     const row = w.addStack(); row.centerAlignContent(); row.spacing = 6;
-    const dot = row.addText("●"); dot.font = Font.systemFont(7); dot.textColor = c.label ? new Color(c.label) : t.mut;
+    const PRI = { high: "#ff5a5a", mid: "#f5c542", low: "#36c97a" };
+    const dot = row.addText("●"); dot.font = Font.systemFont(8); dot.textColor = PRI[c.pri] ? new Color(PRI[c.pri]) : c.label ? new Color(c.label) : t.mut;
     txt(row, c.t || "—", t, fam === "small" ? 12 : 14, null, t.fg, 1);
     if (fam !== "small") {
       row.addSpacer();
