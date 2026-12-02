@@ -308,6 +308,15 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 .cb[aria-pressed=true] svg{background:var(--grad);border-color:transparent;color:#fff}
 .ckl li:has(.cb[aria-pressed=true]) input{text-decoration:line-through;opacity:.6}
 .shb .danger{justify-self:start;margin-top:12px}
+/* ---- カードのドラッグ ---- */
+.tc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.tc.ghost{position:fixed;z-index:40;pointer-events:none;margin:0;transform:rotate(2.5deg) scale(1.03);box-shadow:0 18px 40px rgba(0,0,0,.35);background:rgba(var(--on),.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tc.dragging{opacity:.3}
+.tlist.over{border-color:rgba(var(--fg),.55)}
+.tc.dropb{box-shadow:0 -4px 0 -1px var(--g1)}
+.tcs.dropend::after{content:"";display:block;height:3px;border-radius:3px;background:var(--g1);margin-top:2px}
+.dragmode,.dragmode *{-webkit-user-select:none;user-select:none;cursor:grabbing}
+.dragmode .colsx{scroll-snap-type:none}
 /* ---- iOS ホーム画面アプリの下端補正 ---- */
 #bg,#bgdim{bottom:calc(-40px - var(--gap,0px))}
 .tabbar{bottom:calc(env(safe-area-inset-bottom) + 10px - var(--gap,0px))}
@@ -641,6 +650,7 @@ function setHands(svg,d){const h=d.getHours()%12,m=d.getMinutes(),sec=d.getSecon
   rot('.hh',(h+m/60)*30);rot('.mh',(m+sec/60)*6);rot('.sh',Math.floor(sec)*6)}
 function header(){const vi=VIEWS.indexOf(view),n=new Date();clockS=pad(n.getHours())+':'+pad(n.getMinutes());
   $('#dcard').innerHTML=`<button class="clock" data-clk aria-label="${tr('openClock')}">${dialSVG(true)}</button><div class="dtx"><b>${esc(tr('wdLong',n))}</b><span>${esc(tr('ym',n))}</span></div><div class="dnum">${pad(n.getDate())}</div>`;
+  $('#dcard').querySelectorAll('.dial').forEach(d=>setHands(d,n));
   $('#title').textContent=tr('titles')[vi];
   $('#nav').setAttribute('aria-label',S.lang==='en'?'Views':'表示切替');
   $('#nav').innerHTML=tr('tabs').map((t,i)=>`<button data-v="${VIEWS[i]}"${i===vi?' aria-current="page"':''}>${NAVIC[i]}<span>${t}</span></button>`).join('');
@@ -756,8 +766,41 @@ function renderSheet(){const el=$('#sheet');if(!el)return;const f=TS&&findCard(T
     <form class="tadd" data-ckadd><input name="t" placeholder="${tr('checkPh')}" maxlength="200" enterkeyhint="done"><button class="ib" aria-label="add">＋</button></form>
     <button class="danger" data-cdel>${tr('delCard')}</button></div>`;
   if(keep){const k=el.querySelector(`[data-cf="${keep}"],[data-ckt="${keep}"]`);k&&k.focus()}}
+/* ---- カードのドラッグ（長押し／マウス） ---- */
+let DR=null,LP=null,dragEndAt=0;
+function clearMarks(){document.querySelectorAll('.tlist.over').forEach(e=>e.classList.remove('over'));document.querySelectorAll('.tc.dropb').forEach(e=>e.classList.remove('dropb'));document.querySelectorAll('.tcs.dropend').forEach(e=>e.classList.remove('dropend'))}
+function dragStart(el,x,y){const r=el.getBoundingClientRect(),g=el.cloneNode(true);g.classList.add('ghost');g.removeAttribute('data-card');
+  Object.assign(g.style,{width:r.width+'px',left:r.left+'px',top:r.top+'px'});document.body.appendChild(g);el.classList.add('dragging');
+  DR={id:el.dataset.card,el,g,dx:x-r.left,dy:y-r.top,x,y,to:null,as:0,vs:null};document.documentElement.classList.add('dragmode');
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}dragMove(x,y);requestAnimationFrame(dragLoop)}
+function dragMove(x,y){if(!DR)return;DR.x=x;DR.y=y;DR.g.style.left=(x-DR.dx)+'px';DR.g.style.top=(y-DR.dy)+'px';
+  const under=document.elementFromPoint(x,y),list=under&&under.closest('.tlist[data-l]');clearMarks();DR.to=null;
+  if(list){list.classList.add('over');const tcs=list.querySelector('.tcs'),cards=[...list.querySelectorAll('.tc:not(.dragging)')];let idx=cards.length;
+    for(let i=0;i<cards.length;i++){const b=cards[i].getBoundingClientRect();if(y<b.top+b.height/2){idx=i;break}}
+    if(cards[idx])cards[idx].classList.add('dropb');else tcs.classList.add('dropend');DR.to={l:list.dataset.l,idx};
+    const tb=tcs.getBoundingClientRect();DR.vs=y<tb.top+36?{el:tcs,d:-8}:y>tb.bottom-36?{el:tcs,d:8}:null}else DR.vs=null;
+  DR.as=x<44?-1:x>innerWidth-44?1:0}
+function dragLoop(){if(!DR)return;const c=document.querySelector('.colsx');let moved=false;
+  if(DR.as&&c){const b=c.scrollLeft;c.scrollLeft+=DR.as*14;moved=c.scrollLeft!==b}
+  if(DR.vs){const b=DR.vs.el.scrollTop;DR.vs.el.scrollTop+=DR.vs.d;moved=moved||DR.vs.el.scrollTop!==b}
+  if(moved)dragMove(DR.x,DR.y);requestAnimationFrame(dragLoop)}
+function dragEnd(cancel){if(!DR)return;const d=DR;DR=null;d.g.remove();d.el.classList.remove('dragging');clearMarks();document.documentElement.classList.remove('dragmode');dragEndAt=Date.now();
+  if(cancel||!d.to)return;const f=findCard(d.id);if(!f)return;const to=f.b.lists.find(l=>l.id===d.to.l);if(!to)return;
+  f.l.cards.splice(f.i,1);to.cards.splice(Math.min(d.to.idx,to.cards.length),0,f.c);save();render()}
+{const V=$('#view');
+  V.addEventListener('touchstart',e=>{if(view!=='todo'||e.touches.length>1)return;const c=e.target.closest('.tc[data-card]');if(!c)return;const t=e.touches[0];
+    LP={c,sx:t.clientX,sy:t.clientY,x:t.clientX,y:t.clientY,tm:setTimeout(()=>{if(LP){dragStart(LP.c,LP.x,LP.y);LP=null}},380)}},{passive:true});
+  V.addEventListener('touchmove',e=>{const t=e.touches[0];if(DR){e.preventDefault();dragMove(t.clientX,t.clientY);return}
+    if(LP){LP.x=t.clientX;LP.y=t.clientY;if(Math.hypot(LP.x-LP.sx,LP.y-LP.sy)>10){clearTimeout(LP.tm);LP=null}}},{passive:false});
+  const endT=cancel=>e=>{if(LP){clearTimeout(LP.tm);LP=null}if(DR){e.preventDefault();dragEnd(cancel)}};
+  V.addEventListener('touchend',endT(false),{passive:false});V.addEventListener('touchcancel',endT(true),{passive:false});
+  let MD=null;
+  V.addEventListener('mousedown',e=>{if(view!=='todo'||e.button)return;const c=e.target.closest('.tc[data-card]');if(c)MD={c,x:e.clientX,y:e.clientY}});
+  addEventListener('mousemove',e=>{if(DR){dragMove(e.clientX,e.clientY);return}if(MD&&Math.hypot(e.clientX-MD.x,e.clientY-MD.y)>6){dragStart(MD.c,e.clientX,e.clientY);MD=null}});
+  addEventListener('mouseup',()=>{MD=null;if(DR)dragEnd(false)});
+  V.addEventListener('contextmenu',e=>{if(e.target.closest('.tc[data-card]'))e.preventDefault()})}
 function tdClick(t,e){const B=board();
-  if(t.hasAttribute('data-card')){TS=t.dataset.card;return renderSheet()}
+  if(t.hasAttribute('data-card')){if(Date.now()-dragEndAt<450)return;TS=t.dataset.card;return renderSheet()}
   if(t.hasAttribute('data-tdbed')){BED=!BED;render();if(BED){const n=document.querySelector('[data-tdbn]');n&&n.focus()}return}
   if(t.hasAttribute('data-tdbdel')){if(!t.classList.contains('arm')){t.classList.add('arm');setTimeout(()=>t.classList.remove('arm'),3000);return}const prev=JSON.stringify(S.todo);S.todo.boards=S.todo.boards.filter(x=>x!==B);S.todo.cur=S.todo.boards[0].id;save();render();return toast(tr('deleted',B.name),()=>{S.todo=JSON.parse(prev);save();render()})}
   const sec=t.closest('[data-l]'),li=sec?B.lists.findIndex(x=>x.id===sec.dataset.l):-1;
@@ -953,7 +996,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.02-15';
+const APPV='2026.12.02-16';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
@@ -1006,7 +1049,7 @@ function renderClk(){const m=CK.mode,el=$('#clk'),M=tr('clkModes');el.setAttribu
     else bot=`<div class="cbtns">${btn}<button class="pill" data-ck="skip">${tr('skip')}<span class="ic">${IC.play}</span></button><button class="pill" data-ck="reset">${tr('tReset')}<span class="ic">${IC.check}</span></button></div>
       <details class="cset"><summary>${tr('pomoSet')}</summary><div class="g"><span>${tr('pWork')}</span>${stepper('work')}<span>${tr('pShort')}</span>${stepper('short')}<span>${tr('pLong')}</span>${stepper('long')}<span>${tr('pEvery')}</span>${stepper('every')}<span>${tr('pAuto')}</span><button class="tg" role="switch" data-pauto aria-checked="${S.pomo.auto}">${S.pomo.auto?tr('on'):tr('off')}<i></i></button></div></details>`}
   const op=el.querySelector('details[open]');el.innerHTML=top+`<div class="cmid">${mid}</div><div class="cbot">${bot}</div>`;if(op){const d=el.querySelector('details');d&&(d.open=true)}
-  el.querySelectorAll('.bigd .hands').forEach(h=>h.style.display=m==='clock'?'':'none');el.querySelectorAll('.bigd .arc').forEach(h=>h.style.display=m==='clock'?'none':'');ckLoop()}
+  el.querySelectorAll('.dial').forEach(d=>setHands(d,new Date()));el.querySelectorAll('.bigd .hands').forEach(h=>h.style.display=m==='clock'?'':'none');el.querySelectorAll('.bigd .arc').forEach(h=>h.style.display=m==='clock'?'none':'');ckLoop()}
 $('#dcard').addEventListener('click',e=>{if(e.target.closest('[data-clk]'))openClk()});
 $('#clk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.cm){CK.mode=b.dataset.cm;return renderClk()}
