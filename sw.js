@@ -1,4 +1,4 @@
-const C='routine-2026.12.02-12';
+const C='routine-2026.12.02-13';
 const ASSETS=['./','./index.html','./fb.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 const CACHE_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
