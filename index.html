@@ -450,7 +450,7 @@ const IC={play:'<svg viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="current
 
 /* ---- 言語 ---- */
 const L={
-ja:{digs:['数字','ドット'],details:'詳細',note:'メモ',linksL:'リンク（1行に1つ）',stepDays:'行う曜日',stepDaysAll:'毎回',stepDaysHint:'選んだ曜日だけ、このステップが表示されます',delStep:'このステップを削除',moreOpts:'詳細・曜日',units:['分','秒','回','セット','ページ','km','杯','なし'],sortSteps:'並べ替え',up:'上へ',down:'下へ',unitL:'単位',clkModes:['時計','タイマー','ポモドーロ'],openClock:'時計を開く',tReset:'リセット',tDone:'タイマーが終了しました',timerLbl:'タイマー',phases:{work:'集中',short:'小休憩',long:'長い休憩'},cycle:(a,b)=>`${a} / ${b} セット目`,todayFocus:n=>`今日の集中 ${n} 回`,pomoSet:'ポモドーロの設定',pWork:'集中（分）',pShort:'小休憩（分）',pLong:'長い休憩（分）',pEvery:'長い休憩までのセット数',pAuto:'次を自動で開始',phaseEnd:p=>`${p}が終わりました`,nextPh:p=>`次は${p}`,custom:'分を調整',
+ja:{digs:['数字','ドット'],details:'詳細',note:'メモ',linksL:'リンク（1行に1つ）',stepDays:'行う曜日',stepDaysAll:'毎回',stepDaysHint:'選んだ曜日だけ、このステップが表示されます',delStep:'このステップを削除',moreOpts:'詳細・曜日',units:['分','秒','時間','回','セット','ページ','投稿','km','杯','なし'],sortSteps:'並べ替え',up:'上へ',down:'下へ',unitL:'単位',clkModes:['時計','タイマー','ポモドーロ'],openClock:'時計を開く',tReset:'リセット',tDone:'タイマーが終了しました',timerLbl:'タイマー',phases:{work:'集中',short:'小休憩',long:'長い休憩'},cycle:(a,b)=>`${a} / ${b} セット目`,todayFocus:n=>`今日の集中 ${n} 回`,pomoSet:'ポモドーロの設定',pWork:'集中（分）',pShort:'小休憩（分）',pLong:'長い休憩（分）',pEvery:'長い休憩までのセット数',pAuto:'次を自動で開始',phaseEnd:p=>`${p}が終わりました`,nextPh:p=>`次は${p}`,custom:'分を調整',
   tabs:['今日','ToDo','カレンダー','ルーティン'],titles:['今日','ToDo','カレンダー','ルーティン'],
   hp:['今日','今週','今月'],rateW:'今週の達成率',rateM:'今月の達成率',prevW:'先週',prevM:'先月',trendH:'達成率の推移',weeks8:'週ごと（直近8週）',months6:'月ごと（直近6か月）',
   pri:'優先度',pris:['高','中','低','なし'],tdLists:['やること','進行中','完了'],tdBoardName:'ToDo',newBoard:'＋ 新しいボード',newBoardName:'新しいボード',boardName:'ボード名',delBoard:'ボードを削除',addCardPh:'カードを追加…',addListPh:'リストを追加…',moveTo:'リスト',label:'ラベル',due:'期限',checklist:'チェックリスト',checkPh:'項目を追加…',delCard:'カードを削除',delList:'リストを削除',emptyList:'カードはありません',cardTitle:'タイトル',
@@ -482,7 +482,7 @@ ja:{digs:['数字','ドット'],details:'詳細',note:'メモ',linksL:'リンク
   short:{syncCloud:'同期済み',syncLocal:'この端末に保存',syncSample:'サンプル表示中',syncSaving:'保存中…',syncFail:'同期エラー',syncNo:'オフライン',syncLogin:'未ログイン',syncDenied:'保存が拒否されました'},syncDenied:'クラウドへの保存が拒否されました（Firestore のルールを確認してください）。この端末には保存されています',syncLogin:'未ログイン ・ ルーティン画面の設定からログインすると端末間で同期されます',
   syncCloud:'クラウドに同期済み ・ どの端末からでも続きができます',syncLocal:'この端末に保存しています',syncSample:'サンプルを表示中 ・ ルーティン画面で自分用に編集できます',syncSaving:'保存しています…',syncFail:'クラウドに保存できませんでした。この端末には保存されています',syncNo:'クラウドにつながりません。この端末に保存しています',
   seed:[['朝のルーティン','am',[1,2,3,4,5,6,0],'06:30',[['白湯を飲む',1],['ストレッチ',5],['英語（シャドーイング）',20,'min',[1,3,5],'教材の続きから。音声は0.9倍速で'],['筋トレ',3,'set',[2,4]],['今日の目標を書く',3]]],['夜のルーティン','pm',ALL,'22:00',[['スマホを置く',1],['読書',15],['明日の準備',5],['一日の振り返り',5]]],['週末のリセット','am',[0],'10:00',[['部屋を整える',20],['一週間の振り返り',10],['来週の計画',10]]]]},
-en:{digs:['Digits','Dots'],details:'Details',note:'Notes',linksL:'Links (one per line)',stepDays:'Days',stepDaysAll:'Every time',stepDaysHint:'This step only appears on the selected days',delStep:'Delete step',moreOpts:'Details & days',units:['min','sec','reps','sets','pages','km','cups','—'],sortSteps:'Reorder',up:'Move up',down:'Move down',unitL:'Unit',clkModes:['Clock','Timer','Pomodoro'],openClock:'Open clock',tReset:'Reset',tDone:'Timer finished',timerLbl:'Timer',phases:{work:'Focus',short:'Short break',long:'Long break'},cycle:(a,b)=>`Set ${a} of ${b}`,todayFocus:n=>`${n} focus sessions today`,pomoSet:'Pomodoro settings',pWork:'Focus (min)',pShort:'Short break (min)',pLong:'Long break (min)',pEvery:'Sets before a long break',pAuto:'Start the next one automatically',phaseEnd:p=>`${p} finished`,nextPh:p=>`Next: ${p}`,custom:'Adjust minutes',
+en:{digs:['Digits','Dots'],details:'Details',note:'Notes',linksL:'Links (one per line)',stepDays:'Days',stepDaysAll:'Every time',stepDaysHint:'This step only appears on the selected days',delStep:'Delete step',moreOpts:'Details & days',units:['min','sec','hr','reps','sets','pages','posts','km','cups','—'],sortSteps:'Reorder',up:'Move up',down:'Move down',unitL:'Unit',clkModes:['Clock','Timer','Pomodoro'],openClock:'Open clock',tReset:'Reset',tDone:'Timer finished',timerLbl:'Timer',phases:{work:'Focus',short:'Short break',long:'Long break'},cycle:(a,b)=>`Set ${a} of ${b}`,todayFocus:n=>`${n} focus sessions today`,pomoSet:'Pomodoro settings',pWork:'Focus (min)',pShort:'Short break (min)',pLong:'Long break (min)',pEvery:'Sets before a long break',pAuto:'Start the next one automatically',phaseEnd:p=>`${p} finished`,nextPh:p=>`Next: ${p}`,custom:'Adjust minutes',
   tabs:['Today','To-do','Calendar','Routines'],titles:['Today','To-do','Calendar','Routines'],
   hp:['Day','Week','Month'],rateW:'This week',rateM:'This month',prevW:'Last week',prevM:'Last month',trendH:'Completion trend',weeks8:'By week (last 8)',months6:'By month (last 6)',
   pri:'Priority',pris:['High','Med','Low','None'],tdLists:['To do','Doing','Done'],tdBoardName:'To-do',newBoard:'+ New board',newBoardName:'New board',boardName:'Board name',delBoard:'Delete board',addCardPh:'Add a card…',addListPh:'Add a list…',moveTo:'List',label:'Label',due:'Due',checklist:'Checklist',checkPh:'Add an item…',delCard:'Delete card',delList:'Delete list',emptyList:'No cards',cardTitle:'Title',
@@ -638,9 +638,9 @@ function monthRange(k,off=0){const d=kd(k),a=new Date(d.getFullYear(),d.getMonth
 const clipR=r=>[r[0],r[1]>today()?today():r[1]];
 const md=k=>{const d=kd(k);return `${d.getMonth()+1}/${d.getDate()}`};
 let HP='day';
-const UNITS=['min','sec','rep','set','page','km','cup','none'];
+const UNITS=['min','sec','hour','rep','set','page','post','km','cup','none'];
 const uOf=s=>UNITS.includes(s.unit)?s.unit:'min';
-const secsOf=s=>{const n=+s.min||0,u=uOf(s);return u==='min'?Math.round(n*60):u==='sec'?Math.round(n):0};
+const secsOf=s=>{const n=+s.min||0,u=uOf(s);return u==='min'?Math.round(n*60):u==='sec'?Math.round(n):u==='hour'?Math.round(n*3600):0};
 const amt=s=>{const u=uOf(s);if(u==='none')return '';const n=+s.min||0;return n+(S.lang==='ja'&&u!=='km'?'':' ')+tr('units')[UNITS.indexOf(u)]};
 const mins=(r,k)=>Math.round((k?stepsOn(r,k):r.steps).reduce((a,s)=>a+secsOf(s),0)/60);
 function toggle(rid,sid,on,k=D){S.log[k]=S.log[k]||{};const d=new Set(S.log[k][rid]||[]);on?d.add(sid):d.delete(sid);S.log[k][rid]=[...d];save()}
@@ -655,7 +655,7 @@ const heatBg=q=>`color-mix(in srgb,color-mix(in srgb,var(--g2),var(--g1) ${Math.
 let T=null,ac=null;
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
 function beep(){try{if(!ac)return;[0,.28,.56].forEach(o=>{const g=ac.createGain(),os=ac.createOscillator();os.frequency.value=988;g.gain.setValueAtTime(.0001,ac.currentTime+o);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+o+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+o+.22);os.connect(g).connect(ac.destination);os.start(ac.currentTime+o);os.stop(ac.currentTime+o+.24)})}catch(e){}}
-const fmt=s=>{const a=Math.abs(Math.round(s));return (s<-0.5?'+':'')+Math.floor(a/60)+':'+pad(a%60)};
+const fmt=s=>{const a=Math.abs(Math.round(s));return (s<-0.5?'+':'')+(a>=3600?Math.floor(a/3600)+':'+pad(Math.floor(a%3600/60)):Math.floor(a/60))+':'+pad(a%60)};
 const remOf=t=>t.paused?t.left:(t.end-Date.now())/1000;
 function newTimer(sec){const total=+sec||0;return{total,left:total,end:Date.now()+total*1000,paused:false,rang:false}}
 function pauseToggle(t){if(t.paused){t.end=Date.now()+t.left*1000;t.paused=false}else{t.left=remOf(t);t.paused=true}}
@@ -1041,7 +1041,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.02-29';
+const APPV='2026.12.02-30';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});

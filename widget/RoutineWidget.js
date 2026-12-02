@@ -20,7 +20,7 @@ const TXT = {
     today: "今日", week: "今週", month: "今月", next: "次にやること", then: "その次", left: n => `残り ${n} ステップ`,
     allDone: "今日のステップはすべて完了", none: "今日の予定はありません", cards: n => `${n} 枚`, empty: "カードはありません", tapAdd: "タップして追加",
     more: n => `ほか ${n} 件`, login: "Scriptable でこのスクリプトを一度実行して、ログインしてください。",
-    offline: "オフライン表示", wd: ["日", "月", "火", "水", "木", "金", "土"], units: ["分", "秒", "回", "セット", "ページ", "km", "杯", ""],
+    offline: "オフライン表示", wd: ["日", "月", "火", "水", "木", "金", "土"], units: ["分", "秒", "時間", "回", "セット", "ページ", "投稿", "km", "杯", ""],
     menu: ["プレビュー：今日（中）", "プレビュー：次にやること（小）", "プレビュー：ToDo（大）", "ログアウト"], signinTitle: "gliiint にログイン",
     signinMsg: "アプリと同じメールアドレスとパスワードを入力してください。", email: "メールアドレス", password: "パスワード", signin: "ログイン", cancel: "キャンセル", loggedOut: "ログアウトしました", addTitle: "カードを追加", addPh: "タイトル", add: "追加", addMore: "追加して続ける", finish: "終了", added: n => `${n} 件入力済み`, addedTo: (l, n) => `「${l}」に ${n} 件追加しました`
   },
@@ -28,7 +28,7 @@ const TXT = {
     today: "Today", week: "Week", month: "Month", next: "Up next", then: "Then", left: n => `${n} steps left`,
     allDone: "All steps done for today", none: "Nothing scheduled today", cards: n => `${n} cards`, empty: "No cards", tapAdd: "Tap to add",
     more: n => `+${n} more`, login: "Run this script once in Scriptable and sign in.",
-    offline: "Offline", wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], units: ["min", "sec", "reps", "sets", "pages", "km", "cups", ""],
+    offline: "Offline", wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], units: ["min", "sec", "hr", "reps", "sets", "pages", "posts", "km", "cups", ""],
     menu: ["Preview: Today (medium)", "Preview: Up next (small)", "Preview: To-do (large)", "Sign out"], signinTitle: "Sign in to gliiint",
     signinMsg: "Use the same email and password as the app.", email: "Email", password: "Password", signin: "Sign in", cancel: "Cancel", loggedOut: "Signed out", addTitle: "Add a card", addPh: "Title", add: "Add", addMore: "Add another", finish: "Finish", added: n => `${n} entered`, addedTo: (l, n) => `Added ${n} to ${l}`
   }
@@ -178,7 +178,7 @@ const pad = n => String(n).padStart(2, "0");
 const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const kd = k => new Date(k + "T12:00:00");
 const todayK = () => key(new Date());
-const UNITS = ["min", "sec", "rep", "set", "page", "km", "cup", "none"];
+const UNITS = ["min", "sec", "hour", "rep", "set", "page", "post", "km", "cup", "none"];
 const rDays = r => Array.isArray(r.days) ? r.days : [0, 1, 2, 3, 4, 5, 6];
 const sched = (r, k) => rDays(r).includes(kd(k).getDay());
 const stepsOn = (r, k) => { const w = kd(k).getDay(); return (r.steps || []).filter(s => !Array.isArray(s.days) || s.days.includes(w)); };
