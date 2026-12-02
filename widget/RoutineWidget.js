@@ -18,19 +18,19 @@ const CACHE_FILE = "routine-widget-cache.json";
 const TXT = {
   ja: {
     today: "今日", week: "今週", month: "今月", next: "次にやること", then: "その次", left: n => `残り ${n} ステップ`,
-    allDone: "今日のステップはすべて完了", none: "今日の予定はありません", cards: n => `${n} 枚`, empty: "カードはありません",
+    allDone: "今日のステップはすべて完了", none: "今日の予定はありません", cards: n => `${n} 枚`, empty: "カードはありません", tapAdd: "タップして追加",
     more: n => `ほか ${n} 件`, login: "Scriptable でこのスクリプトを一度実行して、ログインしてください。",
     offline: "オフライン表示", wd: ["日", "月", "火", "水", "木", "金", "土"], units: ["分", "秒", "回", "セット", "ページ", "km", "杯", ""],
     menu: ["プレビュー：今日（中）", "プレビュー：次にやること（小）", "プレビュー：ToDo（大）", "ログアウト"], signinTitle: "gliiint にログイン",
-    signinMsg: "アプリと同じメールアドレスとパスワードを入力してください。", email: "メールアドレス", password: "パスワード", signin: "ログイン", cancel: "キャンセル", loggedOut: "ログアウトしました"
+    signinMsg: "アプリと同じメールアドレスとパスワードを入力してください。", email: "メールアドレス", password: "パスワード", signin: "ログイン", cancel: "キャンセル", loggedOut: "ログアウトしました", addTitle: "カードを追加", addPh: "タイトル", add: "追加", addMore: "追加して続ける", finish: "終了", added: n => `${n} 件入力済み`, addedTo: (l, n) => `「${l}」に ${n} 件追加しました`
   },
   en: {
     today: "Today", week: "Week", month: "Month", next: "Up next", then: "Then", left: n => `${n} steps left`,
-    allDone: "All steps done for today", none: "Nothing scheduled today", cards: n => `${n} cards`, empty: "No cards",
+    allDone: "All steps done for today", none: "Nothing scheduled today", cards: n => `${n} cards`, empty: "No cards", tapAdd: "Tap to add",
     more: n => `+${n} more`, login: "Run this script once in Scriptable and sign in.",
     offline: "Offline", wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], units: ["min", "sec", "reps", "sets", "pages", "km", "cups", ""],
     menu: ["Preview: Today (medium)", "Preview: Up next (small)", "Preview: To-do (large)", "Sign out"], signinTitle: "Sign in to gliiint",
-    signinMsg: "Use the same email and password as the app.", email: "Email", password: "Password", signin: "Sign in", cancel: "Cancel", loggedOut: "Signed out"
+    signinMsg: "Use the same email and password as the app.", email: "Email", password: "Password", signin: "Sign in", cancel: "Cancel", loggedOut: "Signed out", addTitle: "Add a card", addPh: "Title", add: "Add", addMore: "Add another", finish: "Finish", added: n => `${n} entered`, addedTo: (l, n) => `Added ${n} to ${l}`
   }
 };
 
@@ -108,6 +108,47 @@ function enc(v) {
   if (typeof v === "string") return { stringValue: v };
   if (typeof v === "boolean") return { booleanValue: v };
   return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+}
+async function mutateTodo(fn) {
+  const a = await auth(true, (readCache() || {}).lang);
+  if (!a) return null;
+  const url = `https://firestore.googleapis.com/v1/projects/${CFG.project}/databases/(default)/documents/users/${a.uid}`;
+  const g = new Request(url); g.headers = { Authorization: "Bearer " + a.token };
+  const j = await g.loadJSON(); if (j.error) throw new Error(j.error.message);
+  const st = fv({ mapValue: { fields: j.fields || {} } });
+  if (!st.todo || !st.todo.boards) return null;
+  const res = fn(st.todo); if (!res) return null;
+  st.t = Date.now();
+  const p = new Request(url + "?updateMask.fieldPaths=todo&updateMask.fieldPaths=t");
+  p.method = "PATCH"; p.headers = { Authorization: "Bearer " + a.token, "Content-Type": "application/json" };
+  p.body = JSON.stringify({ fields: { todo: enc(st.todo), t: enc(st.t) } });
+  const r = await p.loadJSON(); if (r.error) throw new Error(r.error.message);
+  writeCache(st);
+  return res;
+}
+async function addCards(listId, titles) {
+  return mutateTodo(td => {
+    for (const b of td.boards) { const l = (b.lists || []).find(x => x.id === listId); if (!l) continue;
+      l.cards = l.cards || [];
+      for (const t of titles) l.cards.push({ id: Math.random().toString(36).slice(2, 10), t: t.slice(0, 200), note: "", due: "", label: "", pri: "", checks: [] });
+      return { list: l.name, n: titles.length }; }
+    return null;
+  });
+}
+async function promptAdd(listId, lang) {
+  const L = TXT[lang] || TXT.ja, cached = readCache() || {};
+  let name = "ToDo"; for (const b of ((cached.todo || {}).boards || [])) { const l = (b.lists || []).find(x => x.id === listId); if (l) name = l.name; }
+  const titles = [];
+  while (true) {
+    const a = new Alert(); a.title = L.addTitle; a.message = `${name}${titles.length ? `\n${L.added(titles.length)}` : ""}`;
+    a.addTextField(L.addPh); a.addAction(L.add); a.addAction(L.addMore); a.addCancelAction(titles.length ? L.finish : L.cancel);
+    const i = await a.present(), v = (a.textFieldValue(0) || "").trim();
+    if (i === -1) break;
+    if (v) titles.push(v);
+    if (i === 0) break;
+  }
+  if (!titles.length) return null;
+  return addCards(listId, titles);
 }
 async function completeCard(id) {
   const a = await auth(true, (readCache() || {}).lang);
@@ -277,6 +318,7 @@ function wNext(S, fam) {
   return w;
 }
 
+let EMPTY_ADD = null;
 const PRI = { high: "#ff5a5a", mid: "#f5c542", low: "#36c97a" };
 function pickList(S, param) {
   const td = S.todo || { boards: [] }, boards = td.boards || [];
@@ -334,6 +376,8 @@ function wTodo(S, fam, param) {
   const { list, isDone } = pickList(S, param), cards = list ? (list.cards || []) : [];
   const name = list ? (list.name || "ToDo") : "ToDo";
   const run = id => `scriptable:///run/${encodeURIComponent(Script.name())}?done=${encodeURIComponent(id)}`;
+  const addUrl = list ? `scriptable:///run/${encodeURIComponent(Script.name())}?add=${encodeURIComponent(list.id)}` : null;
+  const plus = (stack, size) => { const p = stack.addStack(); p.size = new Size(size + 8, size + 8); p.centerAlignContent(); p.cornerRadius = (size + 8) / 2; p.backgroundColor = new Color(t.light ? "#000000" : "#ffffff", 0.12); const e = p.addText("+"); e.font = Font.systemFont(size); e.textColor = t.fg; if (addUrl) p.url = addUrl; };
   const openUrl = CFG.app + "#todo";
   if (fam && fam.startsWith("accessory")) { const s = w.addStack(); s.layoutVertically(); txt(s, `${name} ${cards.length}`, t, 13, "bold"); for (const c of cards.slice(0, 2)) txt(s, "○ " + c.t, t, 11, null, t.fg, 1); return w; }
   if (fam === "small") {
@@ -341,18 +385,18 @@ function wTodo(S, fam, param) {
     top.addImage(listIcon(t, 28)).imageSize = new Size(28, 28); top.addSpacer();
     txt(top, String(cards.length), t, 28, "bold", t.fg, 1);
     w.addSpacer(4); txt(w, name, t, 14, "bold", t.g1, 1); w.addSpacer(6);
-    if (!cards.length) txt(w, L.empty, t, 12, null, t.mut, 2);
+    if (!cards.length) { txt(w, L.empty, t, 12, null, t.mut, 2); txt(w, L.tapAdd, t, 11, null, t.g1, 1); EMPTY_ADD = addUrl; }
     for (const c of cards.slice(0, 3)) { todoRow(w, t, c, lang, { cs: 13, fs: 12, done: isDone }); w.addSpacer(4); }
     w.addSpacer(); return w;
   }
   if (fam === "medium") {
     const box = w.addStack();
     const left = box.addStack(); left.layoutVertically(); left.size = new Size(92, 0);
-    left.addImage(listIcon(t, 30)).imageSize = new Size(30, 30); left.addSpacer();
+    const lt = left.addStack(); lt.centerAlignContent(); lt.addImage(listIcon(t, 30)).imageSize = new Size(30, 30); lt.addSpacer(); if (!isDone) plus(lt, 15); left.addSpacer();
     txt(left, String(cards.length), t, 34, "bold", t.fg, 1); txt(left, name, t, 13, "bold", t.g1, 2);
     box.addSpacer(10);
     const right = box.addStack(); right.layoutVertically();
-    if (!cards.length) { right.addSpacer(); txt(right, L.empty, t, 13, null, t.mut, 2); right.addSpacer(); }
+    if (!cards.length) { right.addSpacer(); txt(right, L.empty, t, 13, null, t.mut, 2); txt(right, L.tapAdd, t, 12, null, t.g1, 1); right.addSpacer(); EMPTY_ADD = addUrl; }
     const max = 4;
     cards.slice(0, max).forEach((c, i) => { if (i) { right.addSpacer(5); sep(right, t); right.addSpacer(5); } todoRow(right, t, c, lang, { cs: 17, fs: 14, sub: false, done: isDone, doneUrl: isDone ? null : run(c.id), openUrl }); });
     if (cards.length > max) { right.addSpacer(4); txt(right, L.more(cards.length - max), t, 11, null, t.mut, 1); }
@@ -361,9 +405,9 @@ function wTodo(S, fam, param) {
   }
   const head = w.addStack(); head.centerAlignContent(); head.spacing = 10;
   head.addImage(listIcon(t, 30)).imageSize = new Size(30, 30);
-  txt(head, name, t, 19, "bold", t.g1, 1); head.addSpacer(); txt(head, String(cards.length), t, 26, "bold", t.fg, 1);
+  txt(head, name, t, 19, "bold", t.g1, 1); head.addSpacer(); txt(head, String(cards.length), t, 26, "bold", t.fg, 1); if (!isDone) plus(head, 17);
   w.addSpacer(10);
-  if (!cards.length) { txt(w, L.empty, t, 14, null, t.mut); w.addSpacer(); return w; }
+  if (!cards.length) { txt(w, L.empty, t, 14, null, t.mut); txt(w, L.tapAdd, t, 13, null, t.g1, 1); w.addSpacer(); EMPTY_ADD = addUrl; return w; }
   const max = 7;
   cards.slice(0, max).forEach((c, i) => { if (i) { w.addSpacer(6); sep(w, t); w.addSpacer(6); } todoRow(w, t, c, lang, { cs: 19, fs: 15, sub: true, done: isDone, doneUrl: isDone ? null : run(c.id), openUrl }); });
   if (cards.length > max) { w.addSpacer(6); txt(w, L.more(cards.length - max), t, 12, null, t.mut, 1); }
@@ -380,10 +424,11 @@ function build(res, fam, param) {
   const S = res.state;
   const lang = S && S.lang === "en" ? "en" : "ja";
   if (!S || (res.needLogin && !S.routines)) return wMessage(TXT[lang].login, S);
+  EMPTY_ADD = null;
   const mode = /^todo/i.test(param) ? "todo" : param === "next" ? "next" : "today";
   const w = mode === "todo" ? wTodo(S, fam, param) : mode === "next" ? wNext(S, fam) : wToday(S, fam);
   if (res.stale || res.needLogin) { const s = w.addStack(); txt(s, res.needLogin ? TXT[lang].login : TXT[lang].offline, theme(S), 9, null, theme(S).mut, 2); }
-  w.url = CFG.app + (mode === "todo" ? "#todo" : "#today");
+  w.url = EMPTY_ADD || CFG.app + (mode === "todo" ? "#todo" : "#today");
   w.refreshAfterDate = new Date(Date.now() + 15 * 60 * 1000);
   return w;
 }
@@ -391,6 +436,14 @@ function build(res, fam, param) {
 /* ---------------- main ---------------- */
 async function main() {
   const q = args.queryParameters || {};
+  if (q.add && !config.runsInWidget) {
+    const lang = (readCache() || {}).lang === "en" ? "en" : "ja";
+    try {
+      const r = await promptAdd(q.add, lang);
+      if (r) { const n = new Notification(); n.title = "gliiint"; n.body = TXT[lang].addedTo(r.list, r.n); n.sound = null; await n.schedule(); }
+    } catch (e) { const n = new Notification(); n.title = "gliiint"; n.body = String(e.message || e); await n.schedule(); }
+    return Script.complete();
+  }
   if (q.done && !config.runsInWidget) {
     const lang = (readCache() || {}).lang === "en" ? "en" : "ja";
     try {
@@ -420,4 +473,4 @@ async function main() {
 }
 
 if (typeof __ROUTINE_TEST__ === "undefined") main();
-else module.exports = { enc, completeCard, pickList, dueLabel, fv, dayTot, upcoming, amt, build, theme, wToday, wNext, wTodo, stepsOn, weekTot, monthTot };
+else module.exports = { enc, completeCard, addCards, pickList, dueLabel, fv, dayTot, upcoming, amt, build, theme, wToday, wNext, wTodo, stepsOn, weekTot, monthTot };
