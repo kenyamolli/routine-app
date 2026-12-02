@@ -832,7 +832,7 @@ function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
 function render(){const cx=document.querySelector('.colsx'),sx=cx?cx.scrollLeft:null;applyTheme();document.documentElement.dataset.view=view;header();$('#view').innerHTML={today:vToday,todo:vTodo,calendar:vCalendar,edit:vEdit}[view]();drawStep();if(sx!=null){const n=document.querySelector('.colsx');if(n)n.scrollLeft=sx}fitTodo();renderSheet()}
 function fitTodo(){const c=document.querySelector('.colsx');if(!c)return;const top=c.getBoundingClientRect().top+scrollY,tb=document.querySelector('.tabbar'),tbt=tb?tb.getBoundingClientRect().top+scrollY:innerHeight-90;c.style.setProperty('--avail',Math.max(180,Math.min(innerHeight,tbt)-top-16)+'px')}
 addEventListener('resize',()=>{fixGap();if(view==='todo')fitTodo()});
-function fixGap(){if(!standalone)return;const g=Math.round(screen.height-innerHeight);document.documentElement.style.setProperty('--gap',(g>0&&g<80&&innerHeight>innerWidth?g:0)+'px')}
+function fixGap(){if(!standalone)return;const h=Math.max(screen.height,screen.width);document.documentElement.style.minHeight=(innerHeight>innerWidth?h+1:0)+'px'}
 function go(v){view=v;history.replaceState(null,'','#'+v);render();scrollTo({top:0})}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
 setInterval(()=>{const n=new Date(),c=pad(n.getHours())+':'+pad(n.getMinutes());if(c!==clockS)header()},5000);
@@ -954,7 +954,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.02-13';
+const APPV='2026.12.02-14';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
