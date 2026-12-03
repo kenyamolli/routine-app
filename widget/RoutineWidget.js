@@ -161,7 +161,7 @@ async function completeCard(id) {
   for (const b of td.boards) for (const l of (b.lists || [])) {
     const i = (l.cards || []).findIndex(c => c.id === id); if (i < 0) continue;
     const done = b.lists[b.lists.length - 1]; if (done === l) return { title: l.cards[i].t, already: true, st };
-    const [c] = l.cards.splice(i, 1); done.cards = done.cards || []; done.cards.unshift(c);
+    const [c] = l.cards.splice(i, 1); c.doneAt = todayK(); done.cards = done.cards || []; done.cards.unshift(c);
     st.t = Date.now();
     const p = new Request(url + "?updateMask.fieldPaths=todo&updateMask.fieldPaths=t");
     p.method = "PATCH"; p.headers = { Authorization: "Bearer " + a.token, "Content-Type": "application/json" };
@@ -180,12 +180,15 @@ const kd = k => new Date(k + "T12:00:00");
 const todayK = () => key(new Date());
 const UNITS = ["min", "sec", "hour", "rep", "set", "page", "post", "km", "cup", "none"];
 const rDays = r => Array.isArray(r.days) ? r.days : [0, 1, 2, 3, 4, 5, 6];
-const sched = (r, k) => rDays(r).includes(kd(k).getDay());
-const stepsOn = (r, k) => { const w = kd(k).getDay(); return (r.steps || []).filter(s => !Array.isArray(s.days) || s.days.includes(w)); };
+const sched = (r, k) => rDays(r).includes(kd(k).getDay()) && (!r.since || r.since <= k);
+const defSteps = (r, k) => { if (!sched(r, k)) return []; const w = kd(k).getDay(); return (r.steps || []).filter(s => (!Array.isArray(s.days) || s.days.includes(w)) && (!s.since || s.since <= k)); };
+const snap = (S, k) => k < todayK() && S.plan && S.plan[k] ? S.plan[k] : null;
+function planDay(S, k) { const p = snap(S, k); if (p) return p; const o = {}; for (const r of S.routines || []) { const ids = defSteps(r, k).map(s => s.id); if (ids.length) o[r.id] = ids; } return o; }
+const stepsOn = (r, k, S) => { const p = S && snap(S, k); if (p) { const ids = p[r.id] || []; return (r.steps || []).filter(s => ids.includes(s.id)); } return defSteps(r, k); };
 const doneOf = (S, rid, k) => ((S.log || {})[k] || {})[rid] || [];
 function dayTot(S, k) {
-  let a = 0, b = 0;
-  for (const r of S.routines || []) { if (!sched(r, k)) continue; const d = doneOf(S, r.id, k); for (const s of stepsOn(r, k)) { b++; if (d.includes(s.id)) a++; } }
+  let a = 0, b = 0; const p = planDay(S, k);
+  for (const rid in p) { const d = doneOf(S, rid, k); for (const id of p[rid]) { b++; if (d.includes(id)) a++; } }
   return { a, b, p: b ? a / b : 0 };
 }
 function rangeTot(S, from, to) {
