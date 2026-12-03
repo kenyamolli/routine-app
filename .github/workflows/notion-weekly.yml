@@ -1,0 +1,33 @@
+name: Weekly report to Notion
+
+on:
+  schedule:
+    # 毎週日曜 6:00（日本時間）に、先週（日〜土）の記録を追加する
+    - cron: "0 21 * * 6"
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "last = 先週 / current = 今週（途中経過）"
+        required: false
+        default: "last"
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Write this week's numbers to Notion
+        run: node tools/notion-weekly.mjs
+        env:
+          TZ: Asia/Tokyo
+          WEEK: ${{ github.event.inputs.week || 'last' }}
+          GLIIINT_EMAIL: ${{ secrets.GLIIINT_EMAIL }}
+          GLIIINT_PASSWORD: ${{ secrets.GLIIINT_PASSWORD }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ vars.NOTION_DATABASE_ID }}
