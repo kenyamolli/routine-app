@@ -375,6 +375,15 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 .colsx .tlist{display:flex;flex-direction:column}.colsx .tlist>*{flex:none}.colsx .tlist>.tcs{flex:0 1 auto}
 .colsx .tcs{grid-auto-rows:max-content;overflow-y:auto;overscroll-behavior:contain;align-content:start;min-height:0;margin:0 -4px;padding:0 4px}
 .colsx .tnew{max-height:none}
+/* ---- 達成率のゲージ：色が溜まっていく ---- */
+.hero .meter{height:26px;margin-top:8px;background:none;-webkit-mask:none;mask:none;position:relative}
+.hero .meter::before{content:"";position:absolute;left:0;right:0;top:30%;bottom:30%;background:repeating-linear-gradient(90deg,rgba(var(--fg),.28) 0 2px,transparent 2px 8px)}
+.hero .meter i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p) * 100%);box-shadow:none;transition:width .6s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(90deg,var(--g1),var(--g2));background-size:calc(100% / var(--p)) 100%;
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 8px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 8px)}
+.hero .meter b{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:3px;left:calc(var(--p) * 100% - 3px);background:#fff;box-shadow:0 0 10px var(--g1),0 0 18px var(--g2);transition:left .6s cubic-bezier(.2,.8,.2,1)}
+.hero .meter[style*="--p:0.001"] b{opacity:.5}
+@media(prefers-reduced-motion:reduce){.hero .meter i,.hero .meter b{transition:none}}
 /* ---- コンパクト化 ---- */
 .ttl{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;margin-top:18px;flex-wrap:wrap}
 .ttl h1{margin:0;font-size:clamp(28px,4.6vw,40px)}.ttl .sync{margin:0}
@@ -745,7 +754,7 @@ function vToday(){
     return `<section class="hero"><div class="hrow"><p class="lab">${lab}</p><div class="seg sm hp" role="group">${['day','week','month'].map((k,i)=>`<button data-hp="${k}" aria-pressed="${HP===k}">${tr('hp')[i]}</button>`).join('')}</div></div>
     <div><div class="big">${dm(Math.round(hv.p*100)+'%')}</div><p class="sm">${tr('steps',hv.a,hv.b)}${per?'':`　${!t.b?tr('noneToday'):left?tr('left',left):tr('allDone')}`}</p></div>
     <div class="side">${per?`<div><b>${dm(Math.round(pv.p*100)+'%')}</b><small>${HP==='week'?tr('prevW'):tr('prevM')}</small></div>`:`<div><b>${dm(t.m)}</b><small>${tr('minLeft')}</small></div>`}<div><b>${dm(bs)}</b><small>${tr('bestStreak')}</small></div></div>
-    <div class="meter" aria-hidden="true"><i style="left:calc(${hv.p*100}% - 1px)"></i></div></section>`})()}
+    <div class="meter" aria-hidden="true" style="--p:${Math.max(.001,Math.min(1,hv.p))}"><i></i><b></b></div></section>`})()}
   ${isT?'':`<p class="past">${esc(tr('editing',tr('shortDate',kd(D))))}<button class="txt" data-day="${today()}">${tr('backToday')}</button></p>`}
   <div class="grid">${on.map(r=>{const d=doneOf(r.id),p=ratio(r,D),f=full(r,D),st=streak(r),ss=stepsOn(r,D);
     return `<article class="card" style="--c1:${r.c1};--c2:${r.c2}">
@@ -1084,7 +1093,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.03-2';
+const APPV='2026.12.03-3';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
