@@ -428,7 +428,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 </style></head><body>
 <div id="bg"></div><div id="bgdim"></div>
 <header><div class="wrap"><div class="dcard glass" id="dcard"></div><div class="ttl"><h1 id="title"></h1><p class="sync" id="sync"></p></div></div></header>
-<main><div class="wrap" id="view"></div></main>
+<main><div class="wrap" id="view" tabindex="-1" style="outline:none"></div></main>
 <nav class="tabbar glass" id="nav"></nav>
 <div id="remind" hidden role="alert"></div>
 <div id="play" hidden role="dialog" aria-modal="true"><div class="pbox">
@@ -929,7 +929,14 @@ function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
         <div class="dw">${[1,2,3,4,5,6,0].map(w=>`<button data-swd="${w}" aria-pressed="${!Array.isArray(s.days)?r.days.includes(w):s.days.includes(w)}"${r.days.includes(w)?'':' disabled'} aria-label="${W.wdl[w]}">${W.wd[w]}</button>`).join('')}<button class="q" data-swall aria-pressed="${!Array.isArray(s.days)}">${tr('stepDaysAll')}</button></div>
         <button class="danger" data-dels>${tr('delStep')}</button></div>`:''}</li>`).join('')}</ol>
     <div class="row sp"><button class="ghost" data-adds>${tr('addStep')}</button><button class="danger" data-delr>${tr('delR')}</button></div></details>`}).join('')+`<button class="add" data-addr>${tr('newR')}</button>`+settings}
-function render(){const cx=document.querySelector('.colsx'),sx=cx?cx.scrollLeft:null;applyTheme();document.documentElement.dataset.view=view;header();$('#view').innerHTML={today:vToday,todo:vTodo,calendar:vCalendar,edit:vEdit}[view]();drawStep();if(sx!=null){const n=document.querySelector('.colsx');if(n)n.scrollLeft=sx}fitTodo();renderSheet()}
+let lastView=null,userScrolled=false;
+addEventListener('touchmove',()=>{userScrolled=true},{passive:true});addEventListener('wheel',()=>{userScrolled=true},{passive:true});
+function render(){const cx=document.querySelector('.colsx'),sx=cx?cx.scrollLeft:null,y=scrollY,same=lastView===view,act=document.activeElement;lastView=view;
+  const v=$('#view');if(same){v.style.minHeight=v.offsetHeight+'px';if(act&&act.tagName==='BUTTON'&&v.contains(act))act.blur()}
+  applyTheme();document.documentElement.dataset.view=view;header();v.innerHTML={today:vToday,todo:vTodo,calendar:vCalendar,edit:vEdit}[view]();drawStep();
+  if(sx!=null){const n=document.querySelector('.colsx');if(n)n.scrollLeft=sx}fitTodo();renderSheet();
+  if(same){v.style.minHeight='';const fix=()=>{if(!userScrolled&&Math.abs(scrollY-y)>1)scrollTo(0,y)};userScrolled=false;fix();requestAnimationFrame(fix);setTimeout(fix,150)}
+  if(act&&act.tagName==='BUTTON'&&!document.body.contains(act)&&document.activeElement===document.body){try{v.focus({preventScroll:true})}catch(e){}}}
 let FULLH=0,FULLW=0,TBSPACE=0;
 function fitTodo(){const c=document.querySelector('.colsx');if(!c)return;const kb=document.documentElement.classList.contains('kb'),tb=document.querySelector('.tabbar');
   if(innerWidth!==FULLW){FULLW=innerWidth;FULLH=0}
@@ -1059,7 +1066,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.02-31';
+const APPV='2026.12.03-1';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
