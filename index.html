@@ -453,6 +453,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 .panel+h2,h2{margin-top:36px}
 .colsx{gap:16px}
 
+.modebox{padding:12px 14px;border-radius:18px;background:rgba(var(--fg),.06);margin-bottom:6px}.modebox .seg button{padding:0 12px}
 /* ---- ガラスの透け具合・カードのグラデーション ---- */
 .glass,.panel,.hero,.card,.stat,.day,.st,.tlist,.sdot,.tabbar{-webkit-backdrop-filter:blur(var(--gb,28px)) saturate(160%);backdrop-filter:blur(var(--gb,28px)) saturate(160%)}
 .flat .glass,.flat .panel,.flat .hero,.flat .card,.flat .stat,.flat .day,.flat .st,.flat .tlist{-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -527,7 +528,7 @@ ja:{digs:['数字','ドット'],details:'詳細',note:'メモ',linksL:'リンク
   widgetH:'ウィジェット',widgetSum:'Scriptable',widgetHow:'1. App Store で無料アプリ「Scriptable」を入れます。<br>2. 下のボタンでスクリプトをコピーし、Scriptable の「＋」で新規作成して貼り付け、名前を「gliiint」にして保存します。<br>3. Scriptable でスクリプトを一度実行し、このアプリと同じメールアドレスでログインします。<br>4. ホーム画面を長押し →「＋」→ Scriptable のウィジェットを追加 → ウィジェットを長押しして「ウィジェットを編集」→ Script に「gliiint」、Parameter に表示内容を入れます。',widgetModes:'Parameter：<b>today</b>（今日の達成率と時計）／ <b>todo</b>（ToDo リスト。<b>todo:進行中</b> のようにリスト名も指定可。中・大サイズでは丸を押すと「完了」リストへ移動、「＋」でカードを追加。カードが0件のときはウィジェットを押すと追加）／ <b>next</b>（次にやるステップ）',copyScript:'スクリプトをコピー',openScript:'スクリプトを表示',scriptCopied:'スクリプトをコピーしました',
   wd:['日','月','火','水','木','金','土'],wdl:['日','月','火','水','木','金','土'],when:['朝','昼','夜','随時'],
   wdLong:d=>'日月火水木金土'[d.getDay()]+'曜日',ym:d=>`${d.getFullYear()}年 ${d.getMonth()+1}月`,now:'現在時刻',
-  grad:'グラデーション',grads:['右上から','左上から','上から','下から','斜め','中央から','なし'],photo:'写真',photoRemove:'写真を外す',photoPick:'写真を選ぶ',photoChange:'写真を変える',imgTooMany:'写真が多すぎて保存できません。いくつか外してください',imgNoSync:'写真をクラウドに保存できませんでした（この端末には保存済み）。Firestore のルールを確認してください',lang:'言語',bgH:'背景',bgUpload:'画像を選ぶ',bgRemove:'画像を外す',bgNote:'背景画像はこの端末にのみ保存されます',dim:'暗さ',blur:'ぼかし',glassA:'ガラスの濃さ',glassBlur:'ガラスのぼかし',tint:'ガラスの色',tints:['フロスト','スモーク'],bgFail:'画像を保存できませんでした。小さめの画像でお試しください',bgNames:['フロスト','霧','夜','オーロラ','ポイント','漆黒','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','gliiint','gliiint ナイト'],thH:'テーマ',grpLook:'テーマと表示',grpBg:'背景とガラス',grpNotif:'通知とリマインダー',grpApp:'アプリとバックアップ',ver:'バージョン',setSum:'アカウント・テーマ・背景・通知・バックアップ',thNote:'背景とポイントカラーを切り替えます（ルーティンの色や写真はそのまま）',thNames:['gliiint','gliiint ナイト','フロスト','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','漆黒'],thApplied:n=>`テーマ「${n}」にしました`,modeH:'表示',modes:['ダーク','ライト'],texH:'質感',texs:['ガラス','フラット'],fontH:'書体',fonts:['明朝','ゴシック'],
+  grad:'グラデーション',grads:['右上から','左上から','上から','下から','斜め','中央から','なし'],modes2:['通常','ナイト'],modeNow:'表示中のモード',modeAuto:'自動切り替え',autos:['iPhoneに合わせる','時刻','手動'],nightFrom:'ナイトの時間',nightTo:'ナイトの終わり',modeHint:m=>`この下のテーマ・背景・ガラス・ポイントカラーは「${m}」モードに保存されます。`,photo:'写真',photoRemove:'写真を外す',photoPick:'写真を選ぶ',photoChange:'写真を変える',imgTooMany:'写真が多すぎて保存できません。いくつか外してください',imgNoSync:'写真をクラウドに保存できませんでした（この端末には保存済み）。Firestore のルールを確認してください',lang:'言語',bgH:'背景',bgUpload:'画像を選ぶ',bgRemove:'画像を外す',bgNote:'背景画像はこの端末にのみ保存されます',dim:'暗さ',blur:'ぼかし',glassA:'ガラスの濃さ',glassBlur:'ガラスのぼかし',tint:'ガラスの色',tints:['フロスト','スモーク'],bgFail:'画像を保存できませんでした。小さめの画像でお試しください',bgNames:['フロスト','霧','夜','オーロラ','ポイント','漆黒','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','gliiint','gliiint ナイト'],thH:'テーマ',grpLook:'テーマと表示',grpBg:'背景とガラス',grpNotif:'通知とリマインダー',grpApp:'アプリとバックアップ',ver:'バージョン',setSum:'アカウント・テーマ・背景・通知・バックアップ',thNote:'背景とポイントカラーを切り替えます（ルーティンの色や写真はそのまま）',thNames:['gliiint','gliiint ナイト','フロスト','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','漆黒'],thApplied:n=>`テーマ「${n}」にしました`,modeH:'表示',modes:['ダーク','ライト'],texH:'質感',texs:['ガラス','フラット'],fontH:'書体',fonts:['明朝','ゴシック'],
   install:'ホーム画面に追加',instIOS:'Safari でこのページを開き、共有ボタン →「ホーム画面に追加」を選びます。',instOther:'ブラウザのメニューから「ホーム画面に追加」または「インストール」を選びます。',instFrame:'ここは claude.ai 内の表示です。ホーム画面アプリにするには、Web アプリ版のページを iPhone の Safari で開いて追加してください。',instDone:'ホーム画面アプリとして起動しています',
   backup:'バックアップ',exportJson:'データを書き出す',importJson:'データを読み込む',copyJson:'コピー',copied:'コピーしました',imported:'読み込みました',importFail:'読み込めませんでした',backupNote:'claude.ai 版とホーム画面版のあいだでデータを移すときに使います。',
   shortDate:d=>`${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`,
@@ -559,7 +560,7 @@ en:{digs:['Digits','Dots'],details:'Details',note:'Notes',linksL:'Links (one per
   widgetH:'Widget',widgetSum:'Scriptable',widgetHow:'1. Install the free app “Scriptable” from the App Store.<br>2. Copy the script below, create a new script in Scriptable with “+”, paste it, name it “gliiint” and save.<br>3. Run the script once in Scriptable and sign in with the same email as this app.<br>4. Long-press the Home Screen → “+” → add a Scriptable widget → long-press it, “Edit Widget”, set Script to “gliiint” and Parameter to what you want to show.',widgetModes:'Parameter: <b>today</b> (completion and clock) / <b>todo</b> (to-do list; <b>todo:Doing</b> picks a list; in medium and large, tap a circle to move the card to the last list and “+” to add a card; an empty widget adds a card when tapped) / <b>next</b> (next step)',copyScript:'Copy script',openScript:'View script',scriptCopied:'Script copied',
   wd:['S','M','T','W','T','F','S'],wdl:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],when:['Morning','Midday','Evening','Anytime'],
   wdLong:d=>d.toLocaleDateString('en-US',{weekday:'long'}),ym:d=>d.toLocaleDateString('en-US',{month:'long',year:'numeric'}),now:'Now',
-  grad:'Gradient',grads:['Top right','Top left','Top down','Bottom up','Diagonal','Centre','None'],photo:'Photo',photoRemove:'Remove photo',photoPick:'Choose photo',photoChange:'Change photo',imgTooMany:'Too many photos to store. Remove a few first.',imgNoSync:'Could not save the photo to the cloud (saved on this device). Check the Firestore rules.',lang:'Language',bgH:'Background',bgUpload:'Choose image',bgRemove:'Remove image',bgNote:'Background images are stored on this device only.',dim:'Dim',blur:'Blur',glassA:'Glass',glassBlur:'Glass blur',tint:'Glass tint',tints:['Frost','Smoke'],bgFail:'Could not store this image. Try a smaller one.',bgNames:['Frost','Mist','Night','Aurora','Accent','Ink','Midnight','Lime','Mint','Neon','Pale','Violet','gliiint','gliiint Night'],thH:'Theme',grpLook:'Theme & appearance',grpBg:'Background & glass',grpNotif:'Notifications & reminders',grpApp:'App & backup',ver:'Version',setSum:'Account, theme, background, notifications, backup',thNote:'Switches the background and accent (routine colours and photos stay as they are)',thNames:['gliiint','gliiint Night','Frost','Midnight','Lime','Mint','Neon','Pale','Violet','Ink'],thApplied:n=>`Theme set to ${n}`,modeH:'Appearance',modes:['Dark','Light'],texH:'Surface',texs:['Glass','Flat'],fontH:'Typeface',fonts:['Serif','Sans'],
+  grad:'Gradient',grads:['Top right','Top left','Top down','Bottom up','Diagonal','Centre','None'],modes2:['Day','Night'],modeNow:'Current mode',modeAuto:'Switch automatically',autos:['Follow iPhone','By time','Manual'],nightFrom:'Night hours',nightTo:'Night ends',modeHint:m=>`Theme, background, glass and accent below are saved for ${m} mode.`,photo:'Photo',photoRemove:'Remove photo',photoPick:'Choose photo',photoChange:'Change photo',imgTooMany:'Too many photos to store. Remove a few first.',imgNoSync:'Could not save the photo to the cloud (saved on this device). Check the Firestore rules.',lang:'Language',bgH:'Background',bgUpload:'Choose image',bgRemove:'Remove image',bgNote:'Background images are stored on this device only.',dim:'Dim',blur:'Blur',glassA:'Glass',glassBlur:'Glass blur',tint:'Glass tint',tints:['Frost','Smoke'],bgFail:'Could not store this image. Try a smaller one.',bgNames:['Frost','Mist','Night','Aurora','Accent','Ink','Midnight','Lime','Mint','Neon','Pale','Violet','gliiint','gliiint Night'],thH:'Theme',grpLook:'Theme & appearance',grpBg:'Background & glass',grpNotif:'Notifications & reminders',grpApp:'App & backup',ver:'Version',setSum:'Account, theme, background, notifications, backup',thNote:'Switches the background and accent (routine colours and photos stay as they are)',thNames:['gliiint','gliiint Night','Frost','Midnight','Lime','Mint','Neon','Pale','Violet','Ink'],thApplied:n=>`Theme set to ${n}`,modeH:'Appearance',modes:['Dark','Light'],texH:'Surface',texs:['Glass','Flat'],fontH:'Typeface',fonts:['Serif','Sans'],
   install:'Add to Home Screen',instIOS:'Open this page in Safari, tap Share, then “Add to Home Screen”.',instOther:'Use your browser menu: “Add to Home Screen” or “Install”.',instFrame:'You are viewing this inside claude.ai. To install it, open the web app version in Safari on your iPhone and add it there.',instDone:'Running as a Home Screen app',
   backup:'Backup',exportJson:'Export data',importJson:'Import data',copyJson:'Copy',copied:'Copied',imported:'Imported',importFail:'Could not import',backupNote:'Use this to move data between the claude.ai page and the Home Screen app.',
   shortDate:d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),
@@ -626,7 +627,17 @@ const bgVal=k=>{const v=BGS[k]||BGS.frost;return typeof v==='function'?v():v};
 const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
 const standalone=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-let BGIMG=null;try{BGIMG=localStorage.getItem('routine-bg')}catch(e){}
+let BGIMG=null;const BGIMGS={day:null,night:null};try{BGIMGS.day=localStorage.getItem('routine-bg');BGIMGS.night=localStorage.getItem('routine-bg-night')}catch(e){}
+let ACT='day',OVR=null,LASTAUTO=null;
+const bgKey=m=>m==='night'?'routine-bg-night':'routine-bg';
+function setBgImg(v){try{v?localStorage.setItem(bgKey(ACT),v):localStorage.removeItem(bgKey(ACT))}catch(e){toast(tr('bgFail'))}BGIMGS[ACT]=v;BGIMG=v}
+function autoMode(){const m=S.mode||{};if(m.auto==='system')return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';
+  if(m.auto==='time'){const n=new Date(),c=pad(n.getHours())+':'+pad(n.getMinutes()),f=m.from||'18:00',t=m.to||'06:00';return (f<=t?(c>=f&&c<t):(c>=f||c<t))?'night':'day'}
+  return m.manual==='night'?'night':'day'}
+function curMode(){const a=autoMode();if(LASTAUTO!==null&&a!==LASTAUTO)OVR=null;LASTAUTO=a;return OVR||a}
+function syncLook(){if(!S.looks)return;S.looks[ACT]={bg:S.bg,theme:S.theme,ui:{theme:S.ui.theme,light:S.ui.light,flat:S.ui.flat}}}
+function bindLook(){const L1=S.looks&&S.looks[ACT];if(!L1)return;S.bg=L1.bg;S.theme=L1.theme;Object.assign(S.ui,L1.ui);BGIMG=BGIMGS[ACT]}
+function applyMode(){if(!S||!S.looks)return;const m=curMode();if(m!==ACT){syncLook();ACT=m;bindLook();if(!P)render();else applyTheme()}}
 let IMG={};try{IMG=JSON.parse(localStorage.getItem('routine-imgs')||'{}')||{}}catch(e){IMG={}}
 let mediaRef=null;
 function saveImgs(){try{localStorage.setItem('routine-imgs',JSON.stringify(IMG))}catch(e){toast(tr('bgFail'))}
@@ -639,6 +650,13 @@ function norm(d){const th=d.theme||{};d.theme={g1:hx(th.g1,PRE[0][0]),g2:hx(th.g
    else t.boards.forEach(b=>{b.name=String(b.name||'');b.lists=Array.isArray(b.lists)?b.lists:[];b.lists.forEach(l=>{l.name=String(l.name||'');l.color=HEX.test(l.color||'')?l.color:'';l.cards=Array.isArray(l.cards)?l.cards:[];l.cards.forEach(c=>{c.t=String(c.t||'');c.note=String(c.note||'');c.due=/^\d{4}-\d{2}-\d{2}$/.test(c.due||'')?c.due:'';c.label=HEX.test(c.label||'')?c.label:'';c.pri=['high','mid','low'].includes(c.pri)?c.pri:'';c.checks=Array.isArray(c.checks)?c.checks:[]})})});
    d.todo.cur=d.todo.boards.some(b=>b.id===d.todo.cur)?d.todo.cur:d.todo.boards[0].id}const bg=d.bg||{};const cl=(v,a,b,df)=>typeof v==='number'&&v>=a&&v<=b?v:df;
   d.bg={kind:bg.kind==='image'?'image':'preset',preset:BGK.includes(bg.preset)?bg.preset:'frost',tint:bg.tint==='smoke'?'smoke':'frost',dim:cl(bg.dim,0,.8,.12),blur:cl(bg.blur,0,40,0),glass:cl(bg.glass,0,.9,.16),gblur:cl(bg.gblur,0,40,28)};
+  {const nb=x=>{x=x||{};return{kind:x.kind==='image'?'image':'preset',preset:BGK.includes(x.preset)?x.preset:'frost',tint:x.tint==='smoke'?'smoke':'frost',dim:cl(x.dim,0,.8,.12),blur:cl(x.blur,0,40,0),glass:cl(x.glass,0,.9,.16),gblur:cl(x.gblur,0,40,28)}};
+   const nt=x=>({g1:hx(x&&x.g1,PRE[0][0]),g2:hx(x&&x.g2,PRE[0][1])}),nu=x=>({theme:x&&typeof x.theme==='string'?x.theme:'frost',light:!!(x&&x.light),flat:!!(x&&x.flat)});
+   const cur={bg:d.bg,theme:d.theme,ui:{theme:d.ui.theme,light:d.ui.light,flat:d.ui.flat}},L0=d.looks&&typeof d.looks==='object'?d.looks:{};
+   const mkL=(x,fb)=>{const s0=x&&x.bg?x:JSON.parse(JSON.stringify(fb));return{bg:nb(s0.bg),theme:nt(s0.theme),ui:nu(s0.ui)}};
+   const nf=JSON.parse(JSON.stringify(cur));if(!L0.night){nf.ui.light=false;nf.bg.tint='smoke';nf.bg.dim=Math.max(nf.bg.dim,.35);nf.bg.glass=Math.max(nf.bg.glass,.3)}
+   d.looks={day:mkL(L0.day,cur),night:mkL(L0.night,nf)};
+   const m=d.mode||{};d.mode={auto:['system','time','off'].includes(m.auto)?m.auto:'off',from:TM.test(m.from||'')?m.from:'18:00',to:TM.test(m.to||'')?m.to:'06:00',manual:m.manual==='night'?'night':'day'}}
   d.routines.forEach((r,i)=>{const p=PRE[(i+1)%PRE.length];r.c1=hx(r.c1,hx(r.color,p[0]));r.c2=hx(r.c2,p[1]);delete r.color;
     r.when=OLDW[r.when]||(WHEN.includes(r.when)?r.when:'any');
     r.days=Array.isArray(r.days)?[...new Set(r.days.filter(x=>ALL.includes(x)))].sort():ALL.slice();
@@ -649,11 +667,12 @@ function norm(d){const th=d.theme||{};d.theme={g1:hx(th.g1,PRE[0][0]),g2:hx(th.g
 const LS='routine-app-v1';
 const navLang=(navigator.language||'ja').startsWith('ja')?'ja':'en';
 try{const x=JSON.parse(localStorage.getItem(LS));S=norm(valid(x)?x:seed(navLang))}catch(e){S=norm(seed(navLang))}
+ACT=curMode();bindLook();
 let ref=null,writing=false,dirty=false,tm=null,syncKey=S.sample?'syncSample':'syncLocal',DL=null;
 const SYNCLV={syncCloud:'ok',syncSaving:'warn',syncNo:'warn',syncFail:'err',syncDenied:'err'};
 const setSync=k=>{syncKey=k;const e=$('#sync');if(!e)return;e.innerHTML=`<span class="sdot ${SYNCLV[k]||''}" title="${esc(tr(k))}"><i></i>${esc(tr('short')[k]||tr(k))}</span>`};
 function prune(){const cut=key(dayAgo(420));for(const k in S.log)if(k<cut)delete S.log[k]}
-function save(){S.t=Date.now();if(S.sample){delete S.sample;setSync(ref?'syncSaving':'syncLocal')}prune();ensurePlan();PDC=new Map();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!ref)return;dirty=true;clearTimeout(tm);tm=setTimeout(flush,700)}
+function save(){syncLook();S.t=Date.now();if(S.sample){delete S.sample;setSync(ref?'syncSaving':'syncLocal')}prune();ensurePlan();PDC=new Map();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!ref)return;dirty=true;clearTimeout(tm);tm=setTimeout(flush,700)}
 async function flush(){if(writing||!dirty||!ref)return;writing=true;dirty=false;
   try{await ref.set(JSON.parse(JSON.stringify(S)));setSync('syncCloud')}
   catch(e){console.warn('sync error',e&&e.code,e&&e.message);setSync(e&&e.code==='permission-denied'?'syncDenied':'syncFail');if(e&&e.code==='invalid_argument')ref=null}
@@ -676,7 +695,7 @@ async function flush(){if(writing||!dirty||!ref)return;writing=true;dirty=false;
 const FBCFG={apiKey:"AIzaSyCqWhkwlS0MVw6RKTxJtLWd3oKjjvnvbXM",authDomain:"routine-app-b0c3f.firebaseapp.com",projectId:"routine-app-b0c3f",storageBucket:"routine-app-b0c3f.firebasestorage.app",messagingSenderId:"12016910348",appId:"1:12016910348:web:6599eae9fae41d6d99ae29"};
 const WEB=!inFrame&&/^https?:$/.test(location.protocol);
 let FBX=null,fbUser=null,fbState=WEB?'loading':'off',unsub=null,authMsg='';
-function adopt(d){S=norm(JSON.parse(JSON.stringify(d)));PDC=new Map();if(ensurePlan())setTimeout(save,0);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function adopt(d){S=norm(JSON.parse(JSON.stringify(d)));ACT=curMode();bindLook();PDC=new Map();if(ensurePlan())setTimeout(save,0);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function softRender(){const a=document.activeElement;if(P||(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&$('#view').contains(a)))return;render()}
 function loadFB(){return new Promise((ok,ng)=>{if(window.FB)return ok();const sc=document.createElement('script');sc.src='fb.js';sc.onload=ok;sc.onerror=ng;document.head.appendChild(sc)})}
 if(WEB)(async()=>{try{await loadFB();FBX=FB.init(FBCFG);fbState='ready';
@@ -961,7 +980,12 @@ function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
   const thIdx=THEMES.findIndex(t=>t.id===S.ui.theme);
   const settings=`<details class="panel sets" data-d="set"${o('set')}><summary><span class="gt"><h3>${tr('settings')}</h3><small>${tr('setSum')}</small></span><i class="chev"></i></summary>
     ${grp('acct',tr('acct'),tr('short')[syncKey]||'',acctUI())}
-    ${grp('look',tr('grpLook'),thIdx>=0?tr('thNames')[thIdx]:'',`<p class="fl" style="margin-top:0">${tr('thH')} ― ${tr('thNote')}</p>
+    ${grp('look',tr('grpLook'),(ACT==='night'?tr('modes2')[1]:tr('modes2')[0])+' ・ '+(thIdx>=0?tr('thNames')[thIdx]:''),`<div class="modebox">
+      <p class="fl" style="margin-top:0">${tr('modeNow')}</p>${seg('data-lmode',['day','night'],tr('modes2'),ACT)}
+      <p class="fl">${tr('modeAuto')}</p>${seg('data-lauto',['system','time','off'],tr('autos'),S.mode.auto)}
+      ${S.mode.auto==='time'?`<div class="row" style="margin-top:8px"><span class="meta">${tr('nightFrom')}</span><input type="time" data-lfrom value="${S.mode.from}" aria-label="${tr('nightFrom')}"><span class="meta">〜</span><input type="time" data-lto value="${S.mode.to}" aria-label="${tr('nightTo')}"></div>`:''}
+      <p class="hint">${tr('modeHint',ACT==='night'?tr('modes2')[1]:tr('modes2')[0])}</p></div>
+    <p class="fl">${tr('thH')} ― ${tr('thNote')}</p>
     <div class="thm">${THEMES.map((t,i)=>`<button data-theme="${t.id}" aria-pressed="${S.ui.theme===t.id}"><span class="pv" style="background:${bgVal(t.id)}"><b style="background:linear-gradient(135deg,${t.g[0]},${t.g[1]})"></b><i></i></span>${tr('thNames')[i]}</button>`).join('')}</div>
     <div class="row" style="margin-top:14px;gap:18px">
       <div><p class="fl" style="margin-top:0">${tr('modeH')}</p>${seg('data-uimode',['dark','light'],tr('modes'),S.ui.light?'light':'dark')}</div>
@@ -972,7 +996,7 @@ function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
     <div class="prev"></div>`)}
     ${grp('bg',tr('grpBg'),'',`<div class="bgs">${BGK.map((k,i)=>`<button data-bgp="${k}" style="background:${bgVal(k)}" aria-pressed="${b.kind==='preset'&&b.preset===k}" aria-label="${tr('bgNames')[i]}" title="${tr('bgNames')[i]}"></button>`).join('')}${BGIMG?`<button data-bgimg style="background:url('${BGIMG}') center/cover" aria-pressed="${b.kind==='image'}" aria-label="image"></button>`:''}</div>
     <div class="row" style="margin-top:12px"><label class="pill">${tr('bgUpload')}<span class="ic">${IC.play}</span><input class="vh" type="file" accept="image/*" data-bgfile></label>${BGIMG?`<button class="txt" data-bgdel>${tr('bgRemove')}</button>`:''}</div>
-    <p class="hint">${tr('bgNote')}</p>
+    <p class="hint">${tr('bgNote')} ${tr('modeHint',ACT==='night'?tr('modes2')[1]:tr('modes2')[0])}</p>
     <p class="fl">${tr('tint')}</p>${seg('data-tint',['frost','smoke'],tr('tints'),b.tint)}
     <div style="display:grid;gap:6px;margin-top:14px">
       <label class="sl">${tr('glassA')}<input type="range" min="0" max=".9" step=".01" value="${b.glass}" data-bgr="glass"></label>
@@ -1090,13 +1114,15 @@ $('#view').addEventListener('click',async e=>{
     S.ui.theme=th.id;S.ui.light=!!th.light;S.ui.flat=!!th.flat;S.theme={g1:th.g[0],g2:th.g[1]};Object.assign(S.bg,{kind:'preset',preset:th.id,tint:th.tint,glass:th.glass,dim:th.dim,blur:0});
     save();render();
     return toast(tr('thApplied',tr('thNames')[THEMES.indexOf(th)]),()=>{S=norm(JSON.parse(prev));save();render()})}
+  if(t.dataset.lmode){const m=t.dataset.lmode;if(S.mode.auto==='off'){S.mode.manual=m;OVR=null}else OVR=(m===autoMode()?null:m);save();applyMode();return render()}
+  if(t.dataset.lauto){S.mode.auto=t.dataset.lauto;OVR=null;LASTAUTO=null;if(S.mode.auto==='off')S.mode.manual=ACT;save();applyMode();return render()}
   if(t.dataset.uimode){S.ui.light=t.dataset.uimode==='light';save();return render()}
   if(t.dataset.uitex){S.ui.flat=t.dataset.uitex==='flat';save();return render()}
   if(t.dataset.uifont){S.ui.font=t.dataset.uifont;save();return render()}
   if(t.dataset.lang){if(t.dataset.lang!==S.lang){S.lang=t.dataset.lang;save();$('#remind').hidden=true;render()}return}
   if(t.dataset.bgp){S.bg.kind='preset';S.bg.preset=t.dataset.bgp;save();return render()}
   if(t.hasAttribute('data-bgimg')){S.bg.kind='image';save();return render()}
-  if(t.hasAttribute('data-bgdel')){BGIMG=null;try{localStorage.removeItem('routine-bg')}catch(err){}S.bg.kind='preset';save();return render()}
+  if(t.hasAttribute('data-bgdel')){setBgImg(null);S.bg.kind='preset';save();return render()}
   if(t.dataset.tint){S.bg.tint=t.dataset.tint;S.bg.glass=t.dataset.tint==='smoke'?.5:.16;save();return render()}
   if(t.hasAttribute('data-exp')){try{await saveFile('routine-backup.json',JSON.stringify(S),'application/json');toast(tr('saved'))}catch(err){toast(tr('saveFail'))}return}
   if(t.hasAttribute('data-wcopy')){try{const r=await fetch('widget/RoutineWidget.js',{cache:'no-store'});await navigator.clipboard.writeText(await r.text());toast(tr('scriptCopied'))}catch(err){toast(tr('saveFail'))}return}
@@ -1134,6 +1160,7 @@ $('#view').addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.th){S.theme[t.dataset.th]=hx(t.value,S.theme[t.dataset.th]);applyTheme();save();return}
   if(t.dataset.bgr){S.bg[t.dataset.bgr]=+t.value;applyTheme();save();return}
+  if(t.hasAttribute('data-lfrom')||t.hasAttribute('data-lto')){if(TM.test(t.value)){S.mode[t.hasAttribute('data-lfrom')?'from':'to']=t.value;save();applyMode()}return}
   if(t.hasAttribute('data-rblur')){const sec=t.closest('[data-r]'),r=sec&&R(sec.dataset.r);if(r){r.imgBlur=+t.value;save()}return}
   if(t.hasAttribute('data-tdbn')){board().name=t.value.slice(0,40);const o=document.querySelector(`[data-tdb] option[value="${board().id}"]`);if(o)o.textContent=board().name||tr('untitled');save();return}
   if(t.hasAttribute('data-tdl')){const l=board().lists.find(x=>x.id===t.closest('[data-l]').dataset.l);if(l){l.name=t.value.slice(0,40);save()}return}
@@ -1154,7 +1181,7 @@ $('#view').addEventListener('change',async e=>{const f=e.target.files&&e.target.
   if(f&&e.target.hasAttribute('data-rimg')){const sec=e.target.closest('[data-r]'),r=sec&&R(sec.dataset.r);if(!r)return;
     try{const d=await loadImgSized(f,720,.72);const next=Object.assign({},IMG,{[r.id]:d});if(JSON.stringify(next).length>900000){toast(tr('imgTooMany'));return}
       IMG=next;if(r.imgBlur==null){r.imgBlur=6;save()}saveImgs();render()}catch(err){toast(tr('bgFail'))}return}
-  if(f&&e.target.hasAttribute('data-bgfile')){try{const d=await loadImg(f);localStorage.setItem('routine-bg',d);BGIMG=d;S.bg.kind='image';save();render()}catch(err){toast(tr('bgFail'))}return}
+  if(f&&e.target.hasAttribute('data-bgfile')){try{const d=await loadImg(f);setBgImg(d);S.bg.kind='image';save();render()}catch(err){toast(tr('bgFail'))}return}
   if(f&&e.target.hasAttribute('data-import')){try{const x=JSON.parse(await f.text());if(!valid(x))throw 0;const prev=JSON.stringify(S);S=norm(x);delete S.sample;save();render();toast(tr('imported'),()=>{S=norm(JSON.parse(prev));save();render()})}catch(err){toast(tr('importFail'))}return}if(e.target.hasAttribute('data-rt')&&view==='edit')render()});
 
 /* ---- リマインダー ---- */
@@ -1162,7 +1189,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.05-3';
+const APPV='2026.12.06-1';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
@@ -1267,6 +1294,8 @@ setInterval(()=>{if(P)drawPTime();else if(T)drawStep()},250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!P&&view!=='edit'){if(D!==today()&&!T&&D>key(dayAgo(1)))D=today();render()}});
 
 fixGap();if(ensurePlan())save();render();
+if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',applyMode):mq.addListener(applyMode))}
+setInterval(applyMode,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyMode()});
 }
 </script>
 </body></html>
