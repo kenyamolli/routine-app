@@ -375,6 +375,16 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 .colsx .tlist{display:flex;flex-direction:column}.colsx .tlist>*{flex:none}.colsx .tlist>.tcs{flex:0 1 auto}
 .colsx .tcs{grid-auto-rows:max-content;overflow-y:auto;overscroll-behavior:contain;align-content:start;min-height:0;margin:0 -4px;padding:0 4px}
 .colsx .tnew{max-height:none}
+/* ---- ルーティンの写真 ---- */
+.card.hasimg{--fg:255,255,255;--on:10,10,12;color:#fff;background:#1a1c22}
+.card.hasimg::before{background:linear-gradient(180deg,rgba(8,10,16,.18) 0%,rgba(8,10,16,.28) 45%,rgba(8,10,16,.62) 100%)}
+.card .cimg{position:absolute;inset:calc(var(--cb) * -2);z-index:-2;background-size:cover;background-position:center;filter:blur(var(--cb)) saturate(1.05)}
+.card.hasimg .st{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.card.hasimg .st.ok{background:rgba(255,255,255,.06)}
+.card.hasimg h3,.card.hasimg .meta{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.flat .card.hasimg{background:#1a1c22}.flat .card.hasimg::before{display:block}
+.sw.big.ph{background-size:cover;background-position:center;width:22px;height:22px;border-radius:7px}
+.phprev{width:64px;height:44px;border-radius:12px;background-size:cover;background-position:center;border:1px solid rgba(var(--fg),.2);flex:none}
 /* ---- 達成率のゲージ：色が溜まっていく ---- */
 .hero .meter{height:26px;margin-top:8px;background:none;-webkit-mask:none;mask:none;position:relative}
 .hero .meter::before{content:"";position:absolute;left:0;right:0;top:30%;bottom:30%;background:repeating-linear-gradient(90deg,rgba(var(--fg),.28) 0 2px,transparent 2px 8px)}
@@ -479,7 +489,7 @@ ja:{digs:['数字','ドット'],details:'詳細',note:'メモ',linksL:'リンク
   widgetH:'ウィジェット',widgetSum:'Scriptable',widgetHow:'1. App Store で無料アプリ「Scriptable」を入れます。<br>2. 下のボタンでスクリプトをコピーし、Scriptable の「＋」で新規作成して貼り付け、名前を「gliiint」にして保存します。<br>3. Scriptable でスクリプトを一度実行し、このアプリと同じメールアドレスでログインします。<br>4. ホーム画面を長押し →「＋」→ Scriptable のウィジェットを追加 → ウィジェットを長押しして「ウィジェットを編集」→ Script に「gliiint」、Parameter に表示内容を入れます。',widgetModes:'Parameter：<b>today</b>（今日の達成率と時計）／ <b>todo</b>（ToDo リスト。<b>todo:進行中</b> のようにリスト名も指定可。中・大サイズでは丸を押すと「完了」リストへ移動、「＋」でカードを追加。カードが0件のときはウィジェットを押すと追加）／ <b>next</b>（次にやるステップ）',copyScript:'スクリプトをコピー',openScript:'スクリプトを表示',scriptCopied:'スクリプトをコピーしました',
   wd:['日','月','火','水','木','金','土'],wdl:['日','月','火','水','木','金','土'],when:['朝','昼','夜','随時'],
   wdLong:d=>'日月火水木金土'[d.getDay()]+'曜日',ym:d=>`${d.getFullYear()}年 ${d.getMonth()+1}月`,now:'現在時刻',
-  lang:'言語',bgH:'背景',bgUpload:'画像を選ぶ',bgRemove:'画像を外す',bgNote:'背景画像はこの端末にのみ保存されます',dim:'暗さ',blur:'ぼかし',glassA:'ガラスの濃さ',tint:'ガラスの色',tints:['フロスト','スモーク'],bgFail:'画像を保存できませんでした。小さめの画像でお試しください',bgNames:['フロスト','霧','夜','オーロラ','ポイント','漆黒','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','gliiint','gliiint ナイト'],thH:'テーマ',grpLook:'テーマと表示',grpBg:'背景とガラス',grpNotif:'通知とリマインダー',grpApp:'アプリとバックアップ',ver:'バージョン',setSum:'アカウント・テーマ・背景・通知・バックアップ',thNote:'背景・ポイントカラー・カードの色をまとめて切り替えます',thNames:['gliiint','gliiint ナイト','フロスト','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','漆黒'],thApplied:n=>`テーマ「${n}」にしました`,modeH:'表示',modes:['ダーク','ライト'],texH:'質感',texs:['ガラス','フラット'],fontH:'書体',fonts:['明朝','ゴシック'],
+  photo:'写真',photoRemove:'写真を外す',photoPick:'写真を選ぶ',photoChange:'写真を変える',imgTooMany:'写真が多すぎて保存できません。いくつか外してください',imgNoSync:'写真をクラウドに保存できませんでした（この端末には保存済み）。Firestore のルールを確認してください',lang:'言語',bgH:'背景',bgUpload:'画像を選ぶ',bgRemove:'画像を外す',bgNote:'背景画像はこの端末にのみ保存されます',dim:'暗さ',blur:'ぼかし',glassA:'ガラスの濃さ',tint:'ガラスの色',tints:['フロスト','スモーク'],bgFail:'画像を保存できませんでした。小さめの画像でお試しください',bgNames:['フロスト','霧','夜','オーロラ','ポイント','漆黒','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','gliiint','gliiint ナイト'],thH:'テーマ',grpLook:'テーマと表示',grpBg:'背景とガラス',grpNotif:'通知とリマインダー',grpApp:'アプリとバックアップ',ver:'バージョン',setSum:'アカウント・テーマ・背景・通知・バックアップ',thNote:'背景とポイントカラーを切り替えます（ルーティンの色や写真はそのまま）',thNames:['gliiint','gliiint ナイト','フロスト','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','漆黒'],thApplied:n=>`テーマ「${n}」にしました`,modeH:'表示',modes:['ダーク','ライト'],texH:'質感',texs:['ガラス','フラット'],fontH:'書体',fonts:['明朝','ゴシック'],
   install:'ホーム画面に追加',instIOS:'Safari でこのページを開き、共有ボタン →「ホーム画面に追加」を選びます。',instOther:'ブラウザのメニューから「ホーム画面に追加」または「インストール」を選びます。',instFrame:'ここは claude.ai 内の表示です。ホーム画面アプリにするには、Web アプリ版のページを iPhone の Safari で開いて追加してください。',instDone:'ホーム画面アプリとして起動しています',
   backup:'バックアップ',exportJson:'データを書き出す',importJson:'データを読み込む',copyJson:'コピー',copied:'コピーしました',imported:'読み込みました',importFail:'読み込めませんでした',backupNote:'claude.ai 版とホーム画面版のあいだでデータを移すときに使います。',
   shortDate:d=>`${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`,
@@ -511,7 +521,7 @@ en:{digs:['Digits','Dots'],details:'Details',note:'Notes',linksL:'Links (one per
   widgetH:'Widget',widgetSum:'Scriptable',widgetHow:'1. Install the free app “Scriptable” from the App Store.<br>2. Copy the script below, create a new script in Scriptable with “+”, paste it, name it “gliiint” and save.<br>3. Run the script once in Scriptable and sign in with the same email as this app.<br>4. Long-press the Home Screen → “+” → add a Scriptable widget → long-press it, “Edit Widget”, set Script to “gliiint” and Parameter to what you want to show.',widgetModes:'Parameter: <b>today</b> (completion and clock) / <b>todo</b> (to-do list; <b>todo:Doing</b> picks a list; in medium and large, tap a circle to move the card to the last list and “+” to add a card; an empty widget adds a card when tapped) / <b>next</b> (next step)',copyScript:'Copy script',openScript:'View script',scriptCopied:'Script copied',
   wd:['S','M','T','W','T','F','S'],wdl:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],when:['Morning','Midday','Evening','Anytime'],
   wdLong:d=>d.toLocaleDateString('en-US',{weekday:'long'}),ym:d=>d.toLocaleDateString('en-US',{month:'long',year:'numeric'}),now:'Now',
-  lang:'Language',bgH:'Background',bgUpload:'Choose image',bgRemove:'Remove image',bgNote:'Background images are stored on this device only.',dim:'Dim',blur:'Blur',glassA:'Glass',tint:'Glass tint',tints:['Frost','Smoke'],bgFail:'Could not store this image. Try a smaller one.',bgNames:['Frost','Mist','Night','Aurora','Accent','Ink','Midnight','Lime','Mint','Neon','Pale','Violet','gliiint','gliiint Night'],thH:'Theme',grpLook:'Theme & appearance',grpBg:'Background & glass',grpNotif:'Notifications & reminders',grpApp:'App & backup',ver:'Version',setSum:'Account, theme, background, notifications, backup',thNote:'Switch background, accent and card colours together',thNames:['gliiint','gliiint Night','Frost','Midnight','Lime','Mint','Neon','Pale','Violet','Ink'],thApplied:n=>`Theme set to ${n}`,modeH:'Appearance',modes:['Dark','Light'],texH:'Surface',texs:['Glass','Flat'],fontH:'Typeface',fonts:['Serif','Sans'],
+  photo:'Photo',photoRemove:'Remove photo',photoPick:'Choose photo',photoChange:'Change photo',imgTooMany:'Too many photos to store. Remove a few first.',imgNoSync:'Could not save the photo to the cloud (saved on this device). Check the Firestore rules.',lang:'Language',bgH:'Background',bgUpload:'Choose image',bgRemove:'Remove image',bgNote:'Background images are stored on this device only.',dim:'Dim',blur:'Blur',glassA:'Glass',tint:'Glass tint',tints:['Frost','Smoke'],bgFail:'Could not store this image. Try a smaller one.',bgNames:['Frost','Mist','Night','Aurora','Accent','Ink','Midnight','Lime','Mint','Neon','Pale','Violet','gliiint','gliiint Night'],thH:'Theme',grpLook:'Theme & appearance',grpBg:'Background & glass',grpNotif:'Notifications & reminders',grpApp:'App & backup',ver:'Version',setSum:'Account, theme, background, notifications, backup',thNote:'Switches the background and accent (routine colours and photos stay as they are)',thNames:['gliiint','gliiint Night','Frost','Midnight','Lime','Mint','Neon','Pale','Violet','Ink'],thApplied:n=>`Theme set to ${n}`,modeH:'Appearance',modes:['Dark','Light'],texH:'Surface',texs:['Glass','Flat'],fontH:'Typeface',fonts:['Serif','Sans'],
   install:'Add to Home Screen',instIOS:'Open this page in Safari, tap Share, then “Add to Home Screen”.',instOther:'Use your browser menu: “Add to Home Screen” or “Install”.',instFrame:'You are viewing this inside claude.ai. To install it, open the web app version in Safari on your iPhone and add it there.',instDone:'Running as a Home Screen app',
   backup:'Backup',exportJson:'Export data',importJson:'Import data',copyJson:'Copy',copied:'Copied',imported:'Imported',importFail:'Could not import',backupNote:'Use this to move data between the claude.ai page and the Home Screen app.',
   shortDate:d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),
@@ -579,6 +589,10 @@ const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
 const standalone=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let BGIMG=null;try{BGIMG=localStorage.getItem('routine-bg')}catch(e){}
+let IMG={};try{IMG=JSON.parse(localStorage.getItem('routine-imgs')||'{}')||{}}catch(e){IMG={}}
+let mediaRef=null;
+function saveImgs(){try{localStorage.setItem('routine-imgs',JSON.stringify(IMG))}catch(e){toast(tr('bgFail'))}
+  if(mediaRef)mediaRef.set({imgs:IMG,t:Date.now()}).catch(e=>{console.warn('media save',e&&e.code);toast(tr('imgNoSync'))})}
 const OLDW={'朝':'am','昼':'noon','夜':'pm','いつでも':'any'};
 const DEFT={am:'07:00',noon:'12:00',pm:'21:00',any:'09:00'};
 function norm(d){const th=d.theme||{};d.theme={g1:hx(th.g1,PRE[0][0]),g2:hx(th.g2,PRE[0][1])};d.lang=d.lang==='en'?'en':'ja';if(!d.plan||typeof d.plan!=='object')d.plan={};{const u=d.ui||{};d.ui={theme:typeof u.theme==='string'?u.theme:'frost',light:!!u.light,flat:!!u.flat,font:u.font==='sans'?'sans':'serif',dots:!!u.dots}}{const q=d.pomo||{},iv=(v,a,b,df)=>Number.isInteger(v)&&v>=a&&v<=b?v:df;d.pomo={work:iv(q.work,1,120,25),short:iv(q.short,1,60,5),long:iv(q.long,1,90,15),every:iv(q.every,1,12,4),auto:q.auto!==false,timer:iv(q.timer,1,180,10)};d.plog=d.plog&&typeof d.plog==='object'?d.plog:{}}
@@ -591,7 +605,7 @@ function norm(d){const th=d.theme||{};d.theme={g1:hx(th.g1,PRE[0][0]),g2:hx(th.g
     r.when=OLDW[r.when]||(WHEN.includes(r.when)?r.when:'any');
     r.days=Array.isArray(r.days)?[...new Set(r.days.filter(x=>ALL.includes(x)))].sort():ALL.slice();
     r.remind={on:!!(r.remind&&r.remind.on),time:TM.test(r.remind&&r.remind.time||'')?r.remind.time:DEFT[r.when]};
-    r.steps=Array.isArray(r.steps)?r.steps:[]});return d}
+    r.imgBlur=typeof r.imgBlur==='number'&&r.imgBlur>=0&&r.imgBlur<=24?r.imgBlur:undefined;r.steps=Array.isArray(r.steps)?r.steps:[]});return d}
 
 /* ---- 保存 ---- */
 const LS='routine-app-v1';
@@ -633,6 +647,9 @@ if(WEB)(async()=>{try{await loadFB();FBX=FB.init(FBCFG);fbState='ready';
     const dref=FB.doc(FBX.db,'users',u.uid);
     let snap=null,server=true;try{snap=await FB.getDocFromServer(dref)}catch(e){server=false;try{snap=await FB.getDoc(dref)}catch(e2){}}
     ref={set:d=>FB.setDoc(dref,d)};
+    {const mref=FB.doc(FBX.db,'users',u.uid,'media','routines');mediaRef={set:d=>FB.setDoc(mref,d)};
+     FB.getDoc(mref).then(m=>{const d=m&&m.exists()?m.data():null;if(d&&d.imgs&&typeof d.imgs==='object'){IMG=Object.assign({},IMG,d.imgs);for(const k in IMG)if(!IMG[k])delete IMG[k];try{localStorage.setItem('routine-imgs',JSON.stringify(IMG))}catch(e){}softRender()}
+       else if(Object.keys(IMG).length)saveImgs()}).catch(e=>console.warn('media load',e&&e.code))}
     const d=snap&&snap.exists()?snap.data():null;
     if(valid(d)&&(S.sample||(d.t||0)>=(S.t||0))){adopt(d);setSync('syncCloud')}
     else if(server&&!S.sample){dirty=true;flush()}
@@ -757,7 +774,8 @@ function vToday(){
     <div class="meter" aria-hidden="true" style="--p:${Math.max(.001,Math.min(1,hv.p))}"><i></i><b></b></div></section>`})()}
   ${isT?'':`<p class="past">${esc(tr('editing',tr('shortDate',kd(D))))}<button class="txt" data-day="${today()}">${tr('backToday')}</button></p>`}
   <div class="grid">${on.map(r=>{const d=doneOf(r.id),p=ratio(r,D),f=full(r,D),st=streak(r),ss=stepsOn(r,D);
-    return `<article class="card" style="--c1:${r.c1};--c2:${r.c2}">
+    const im=IMG[r.id];
+    return `<article class="card${im?' hasimg':''}" style="--c1:${r.c1};--c2:${r.c2}">${im?`<i class="cimg" style="background-image:url('${im}');--cb:${+r.imgBlur||0}px"></i>`:''}
       <div class="ch"><div><h3>${esc(r.name)}</h3><p class="meta">${tr('when')[WHEN.indexOf(r.when)]}${r.remind.on?` ${r.remind.time}`:''} ・ ${tr('meta',ss.length,mins(r,D))}${st?` ・ ${tr('streak',st)}`:''}</p></div><div class="cnt">${dm(cntDone(r,D)+'/'+planIds(r,D).length)}</div></div>
       <div class="line"><i style="width:${p*100}%"></i></div>
       <ul class="sts">${ss.map(s=>row(r,s,d.includes(s.id),isT)).join('')}</ul>
@@ -935,7 +953,7 @@ function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
     <p class="hint">${tr('backupNote')}</p>`)}</details>`;
   const W=L[S.lang];
   return S.routines.map((r,ri)=>{const so=SORT.has(r.id);return `<details class="card ed" data-r="${r.id}" data-d="r:${r.id}" style="--c1:${r.c1};--c2:${r.c2}"${o('r:'+r.id)}>
-    <summary><i class="sw big"></i><span class="sum"><b>${esc(r.name||tr('untitled'))}</b><small>${esc(schedLabel(r))} ・ ${tr('meta',r.steps.length,mins(r))}${r.remind.on?` ・ ${r.remind.time}`:''}</small></span>
+    <summary><i class="sw big${IMG[r.id]?' ph':''}"${IMG[r.id]?` style="background-image:url('${IMG[r.id]}')"`:''}></i><span class="sum"><b>${esc(r.name||tr('untitled'))}</b><small>${esc(schedLabel(r))} ・ ${tr('meta',r.steps.length,mins(r))}${r.remind.on?` ・ ${r.remind.time}`:''}</small></span>
       <button class="ib sm" data-rmv="-1" aria-label="${tr('up')}"${ri?'':' disabled'}>↑</button><button class="ib sm" data-rmv="1" aria-label="${tr('down')}"${ri<S.routines.length-1?'':' disabled'}>↓</button><i class="chev"></i></summary>
     <div class="row"><input class="nmi" data-f="name" value="${esc(r.name)}" aria-label="${tr('name')}" maxlength="40">
     <select data-f="when" aria-label="${tr('timeOfDay')}">${WHEN.map((w,i)=>`<option value="${w}"${w===r.when?' selected':''}>${tr('when')[i]}</option>`).join('')}</select></div>
@@ -944,6 +962,9 @@ function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
     <div class="two"><div><p class="fl">${tr('reminder')}</p>
       <div class="row"><button class="tg" role="switch" aria-checked="${r.remind.on}" data-rem aria-label="${tr('reminder')}">${r.remind.on?tr('on'):tr('off')}<i></i></button><input type="time" data-rt value="${r.remind.time}" aria-label="${tr('reminder')}"></div></div>
       <div><p class="fl">${tr('colour')}</p><div class="pre">${presets([r.c1,r.c2],'data-rp')}<input type="color" data-c="c1" value="${r.c1}" aria-label="${tr('c1')}"><input type="color" data-c="c2" value="${r.c2}" aria-label="${tr('c2')}"></div></div></div>
+    <p class="fl">${tr('photo')}</p>
+    <div class="row phrow">${IMG[r.id]?`<span class="phprev" style="background-image:url('${IMG[r.id]}')"></span>`:''}<label class="pill">${IMG[r.id]?tr('photoChange'):tr('photoPick')}<span class="ic">${IC.play}</span><input class="vh" type="file" accept="image/*" data-rimg></label>${IMG[r.id]?`<button class="txt" data-rimgdel>${tr('photoRemove')}</button>`:''}</div>
+    ${IMG[r.id]?`<label class="sl" style="margin-top:8px">${tr('blur')}<input type="range" min="0" max="24" step="1" value="${+r.imgBlur||0}" data-rblur></label>`:''}
     ${r.remind.on&&r.days.length?`<a class="txt gl" href="${esc(gcal(r))}" target="_blank" rel="noopener">${tr('gcal')}</a>`:''}
     <div class="sh"><p class="fl">${tr('stepsH')}</p>${r.steps.length>1?`<button class="txt" data-sort>${so?tr('done'):tr('sortSteps')}</button>`:''}</div>
     <ol class="steps">${r.steps.map((s,i)=>`<li data-s="${s.id}"><input data-sf="name" value="${esc(s.name)}" aria-label="${tr('stepPh')}" maxlength="60" placeholder="${tr('stepPh')}">
@@ -1026,7 +1047,7 @@ $('#view').addEventListener('click',async e=>{
   if(t.hasAttribute('data-logout')){try{await FB.signOut(FBX.auth)}catch(err){}return render()}
   if(t.dataset.theme){const th=THEMES.find(x=>x.id===t.dataset.theme);if(!th)return;const prev=JSON.stringify(S);
     S.ui.theme=th.id;S.ui.light=!!th.light;S.ui.flat=!!th.flat;S.theme={g1:th.g[0],g2:th.g[1]};Object.assign(S.bg,{kind:'preset',preset:th.id,tint:th.tint,glass:th.glass,dim:th.dim,blur:0});
-    S.routines.forEach((r,i)=>{const c=th.cards[i%th.cards.length];r.c1=c[0];r.c2=c[1]});save();render();
+    save();render();
     return toast(tr('thApplied',tr('thNames')[THEMES.indexOf(th)]),()=>{S=norm(JSON.parse(prev));save();render()})}
   if(t.dataset.uimode){S.ui.light=t.dataset.uimode==='light';save();return render()}
   if(t.dataset.uitex){S.ui.flat=t.dataset.uitex==='flat';save();return render()}
@@ -1053,6 +1074,7 @@ $('#view').addEventListener('click',async e=>{
   if(!r)return;
   if(t.dataset.rmv){e.preventDefault();const i=S.routines.indexOf(r),j=i+ +t.dataset.rmv;if(j<0||j>=S.routines.length)return;[S.routines[i],S.routines[j]]=[S.routines[j],S.routines[i]];save();return render()}
   if(t.hasAttribute('data-sort')){SORT.has(r.id)?SORT.delete(r.id):SORT.add(r.id);return render()}
+  if(t.hasAttribute('data-rimgdel')){delete IMG[r.id];saveImgs();return render()}
   if(t.dataset.rp){const p=PRE[+t.dataset.rp];r.c1=p[0];r.c2=p[1];save();return render()}
   if(t.dataset.wd){const i=+t.dataset.wd;r.days=r.days.includes(i)?r.days.filter(x=>x!==i):[...r.days,i].sort();save();return render()}
   if(t.dataset.dq){r.days={all:ALL.slice(),wk:[1,2,3,4,5],we:[0,6]}[t.dataset.dq];save();return render()}
@@ -1070,6 +1092,7 @@ $('#view').addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.th){S.theme[t.dataset.th]=hx(t.value,S.theme[t.dataset.th]);applyTheme();save();return}
   if(t.dataset.bgr){S.bg[t.dataset.bgr]=+t.value;applyTheme();save();return}
+  if(t.hasAttribute('data-rblur')){const sec=t.closest('[data-r]'),r=sec&&R(sec.dataset.r);if(r){r.imgBlur=+t.value;save()}return}
   if(t.hasAttribute('data-tdbn')){board().name=t.value.slice(0,40);const o=document.querySelector(`[data-tdb] option[value="${board().id}"]`);if(o)o.textContent=board().name||tr('untitled');save();return}
   if(t.hasAttribute('data-tdl')){const l=board().lists.find(x=>x.id===t.closest('[data-l]').dataset.l);if(l){l.name=t.value.slice(0,40);save()}return}
   if(t.type==='file')return;
@@ -1083,8 +1106,12 @@ $('#view').addEventListener('input',e=>{
 });
 async function saveFile(name,data,mime){if(DL)return DL.save({filename:name,data});if(inFrame)throw new Error('no');
   const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:mime}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function loadImgSized(file,max,q){return new Promise((ok,ng)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};im.onerror=ng;im.src=u})}
 function loadImg(file){return new Promise((ok,ng)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};im.onerror=ng;im.src=u})}
 $('#view').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];
+  if(f&&e.target.hasAttribute('data-rimg')){const sec=e.target.closest('[data-r]'),r=sec&&R(sec.dataset.r);if(!r)return;
+    try{const d=await loadImgSized(f,720,.72);const next=Object.assign({},IMG,{[r.id]:d});if(JSON.stringify(next).length>900000){toast(tr('imgTooMany'));return}
+      IMG=next;if(r.imgBlur==null){r.imgBlur=6;save()}saveImgs();render()}catch(err){toast(tr('bgFail'))}return}
   if(f&&e.target.hasAttribute('data-bgfile')){try{const d=await loadImg(f);localStorage.setItem('routine-bg',d);BGIMG=d;S.bg.kind='image';save();render()}catch(err){toast(tr('bgFail'))}return}
   if(f&&e.target.hasAttribute('data-import')){try{const x=JSON.parse(await f.text());if(!valid(x))throw 0;const prev=JSON.stringify(S);S=norm(x);delete S.sample;save();render();toast(tr('imported'),()=>{S=norm(JSON.parse(prev));save();render()})}catch(err){toast(tr('importFail'))}return}if(e.target.hasAttribute('data-rt')&&view==='edit')render()});
 
@@ -1093,7 +1120,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.03-3';
+const APPV='2026.12.04-1';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
