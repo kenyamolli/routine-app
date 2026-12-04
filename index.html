@@ -452,6 +452,36 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 .stats{gap:20px}
 .panel+h2,h2{margin-top:36px}
 .colsx{gap:16px}
+
+/* ---- ガラスの透け具合・カードのグラデーション ---- */
+.glass,.panel,.hero,.card,.stat,.day,.st,.tlist,.sdot,.tabbar{-webkit-backdrop-filter:blur(var(--gb,28px)) saturate(160%);backdrop-filter:blur(var(--gb,28px)) saturate(160%)}
+.flat .glass,.flat .panel,.flat .hero,.flat .card,.flat .stat,.flat .day,.flat .st,.flat .tlist{-webkit-backdrop-filter:none;backdrop-filter:none}
+.card,.stat{--k:calc(var(--gk,1) * 100%);--a1:color-mix(in srgb,var(--c1) var(--k),transparent);--a2:color-mix(in srgb,var(--c2) var(--k),transparent);--base:rgba(var(--gt),var(--ga))}
+.card.g-tr,.stat{background:radial-gradient(90% 70% at 100% 0%,var(--a1),transparent 70%),radial-gradient(80% 70% at 0% 100%,var(--a2),transparent 72%),var(--base)}
+.card.g-tl{background:radial-gradient(90% 70% at 0% 0%,var(--a1),transparent 70%),radial-gradient(80% 70% at 100% 100%,var(--a2),transparent 72%),var(--base)}
+.card.g-tb{background:linear-gradient(180deg,var(--a1) 0%,transparent 55%),linear-gradient(0deg,var(--a2) 0%,transparent 45%),var(--base)}
+.card.g-bt{background:linear-gradient(0deg,var(--a1) 0%,transparent 55%),linear-gradient(180deg,var(--a2) 0%,transparent 45%),var(--base)}
+.card.g-diag{background:linear-gradient(135deg,var(--a1) 0%,transparent 50%,var(--a2) 100%),var(--base)}
+.card.g-center{background:radial-gradient(75% 65% at 50% 45%,var(--a1),transparent 75%),radial-gradient(120% 90% at 50% 120%,var(--a2),transparent 70%),var(--base)}
+.card.g-none{background:color-mix(in srgb,var(--c1) calc(var(--gk,1) * 70%),rgba(var(--gt),var(--ga)))}
+.card::before,.stat::before{opacity:var(--gk,1)}
+.card.g-none::before{opacity:calc(var(--gk,1) * .55)}
+.hero{background:radial-gradient(65% 120% at 88% 0%,color-mix(in srgb,var(--g1) calc(var(--gk,1) * 100%),transparent),transparent 68%),radial-gradient(60% 110% at 5% 115%,color-mix(in srgb,var(--g2) calc(var(--gk,1) * 100%),transparent),transparent 62%),rgba(var(--gt),var(--ga))}
+.hero::before{opacity:var(--gk,1)}
+.flat .card.g-tr,.flat .card.g-tl,.flat .card.g-tb,.flat .card.g-bt,.flat .card.g-diag,.flat .card.g-center,.flat .card.g-none,.flat .stat{background:rgb(var(--surf))}
+.card.hasimg{background:#1a1c22}
+.gsel{display:flex;gap:8px;flex-wrap:wrap}
+.gsel button{display:grid;justify-items:center;gap:4px;padding:0;min-height:0;font-size:11px;color:rgba(var(--fg),.8)}
+.gsel i{display:block;width:46px;height:34px;border-radius:10px;border:1px solid rgba(var(--fg),.22);background:rgba(var(--gt),.2)}
+.gsel .g-tr i{background:radial-gradient(90% 80% at 100% 0%,var(--c1),transparent 70%),radial-gradient(80% 80% at 0% 100%,var(--c2),transparent 72%),#20222a}
+.gsel .g-tl i{background:radial-gradient(90% 80% at 0% 0%,var(--c1),transparent 70%),radial-gradient(80% 80% at 100% 100%,var(--c2),transparent 72%),#20222a}
+.gsel .g-tb i{background:linear-gradient(180deg,var(--c1),transparent 60%),linear-gradient(0deg,var(--c2),transparent 50%),#20222a}
+.gsel .g-bt i{background:linear-gradient(0deg,var(--c1),transparent 60%),linear-gradient(180deg,var(--c2),transparent 50%),#20222a}
+.gsel .g-diag i{background:linear-gradient(135deg,var(--c1),transparent 50%,var(--c2)),#20222a}
+.gsel .g-center i{background:radial-gradient(70% 70% at 50% 45%,var(--c1),transparent 75%),radial-gradient(120% 90% at 50% 120%,var(--c2),transparent 70%),#20222a}
+.gsel .g-none i{background:var(--c1)}
+.gsel button[aria-pressed=true] i{outline:2px solid rgb(var(--fg));outline-offset:2px}
+.gsel button[aria-pressed=true] span{color:rgb(var(--fg))}
 </style></head><body>
 <div id="bg"></div><div id="bgdim"></div>
 <header><div class="wrap"><div class="dcard glass" id="dcard"></div><div class="ttl"><h1 id="title"></h1><p class="sync" id="sync"></p></div></div></header>
@@ -497,7 +527,7 @@ ja:{digs:['数字','ドット'],details:'詳細',note:'メモ',linksL:'リンク
   widgetH:'ウィジェット',widgetSum:'Scriptable',widgetHow:'1. App Store で無料アプリ「Scriptable」を入れます。<br>2. 下のボタンでスクリプトをコピーし、Scriptable の「＋」で新規作成して貼り付け、名前を「gliiint」にして保存します。<br>3. Scriptable でスクリプトを一度実行し、このアプリと同じメールアドレスでログインします。<br>4. ホーム画面を長押し →「＋」→ Scriptable のウィジェットを追加 → ウィジェットを長押しして「ウィジェットを編集」→ Script に「gliiint」、Parameter に表示内容を入れます。',widgetModes:'Parameter：<b>today</b>（今日の達成率と時計）／ <b>todo</b>（ToDo リスト。<b>todo:進行中</b> のようにリスト名も指定可。中・大サイズでは丸を押すと「完了」リストへ移動、「＋」でカードを追加。カードが0件のときはウィジェットを押すと追加）／ <b>next</b>（次にやるステップ）',copyScript:'スクリプトをコピー',openScript:'スクリプトを表示',scriptCopied:'スクリプトをコピーしました',
   wd:['日','月','火','水','木','金','土'],wdl:['日','月','火','水','木','金','土'],when:['朝','昼','夜','随時'],
   wdLong:d=>'日月火水木金土'[d.getDay()]+'曜日',ym:d=>`${d.getFullYear()}年 ${d.getMonth()+1}月`,now:'現在時刻',
-  photo:'写真',photoRemove:'写真を外す',photoPick:'写真を選ぶ',photoChange:'写真を変える',imgTooMany:'写真が多すぎて保存できません。いくつか外してください',imgNoSync:'写真をクラウドに保存できませんでした（この端末には保存済み）。Firestore のルールを確認してください',lang:'言語',bgH:'背景',bgUpload:'画像を選ぶ',bgRemove:'画像を外す',bgNote:'背景画像はこの端末にのみ保存されます',dim:'暗さ',blur:'ぼかし',glassA:'ガラスの濃さ',tint:'ガラスの色',tints:['フロスト','スモーク'],bgFail:'画像を保存できませんでした。小さめの画像でお試しください',bgNames:['フロスト','霧','夜','オーロラ','ポイント','漆黒','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','gliiint','gliiint ナイト'],thH:'テーマ',grpLook:'テーマと表示',grpBg:'背景とガラス',grpNotif:'通知とリマインダー',grpApp:'アプリとバックアップ',ver:'バージョン',setSum:'アカウント・テーマ・背景・通知・バックアップ',thNote:'背景とポイントカラーを切り替えます（ルーティンの色や写真はそのまま）',thNames:['gliiint','gliiint ナイト','フロスト','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','漆黒'],thApplied:n=>`テーマ「${n}」にしました`,modeH:'表示',modes:['ダーク','ライト'],texH:'質感',texs:['ガラス','フラット'],fontH:'書体',fonts:['明朝','ゴシック'],
+  grad:'グラデーション',grads:['右上から','左上から','上から','下から','斜め','中央から','なし'],photo:'写真',photoRemove:'写真を外す',photoPick:'写真を選ぶ',photoChange:'写真を変える',imgTooMany:'写真が多すぎて保存できません。いくつか外してください',imgNoSync:'写真をクラウドに保存できませんでした（この端末には保存済み）。Firestore のルールを確認してください',lang:'言語',bgH:'背景',bgUpload:'画像を選ぶ',bgRemove:'画像を外す',bgNote:'背景画像はこの端末にのみ保存されます',dim:'暗さ',blur:'ぼかし',glassA:'ガラスの濃さ',glassBlur:'ガラスのぼかし',tint:'ガラスの色',tints:['フロスト','スモーク'],bgFail:'画像を保存できませんでした。小さめの画像でお試しください',bgNames:['フロスト','霧','夜','オーロラ','ポイント','漆黒','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','gliiint','gliiint ナイト'],thH:'テーマ',grpLook:'テーマと表示',grpBg:'背景とガラス',grpNotif:'通知とリマインダー',grpApp:'アプリとバックアップ',ver:'バージョン',setSum:'アカウント・テーマ・背景・通知・バックアップ',thNote:'背景とポイントカラーを切り替えます（ルーティンの色や写真はそのまま）',thNames:['gliiint','gliiint ナイト','フロスト','ミッドナイト','ライム','ミント','ネオン','ペール','バイオレット','漆黒'],thApplied:n=>`テーマ「${n}」にしました`,modeH:'表示',modes:['ダーク','ライト'],texH:'質感',texs:['ガラス','フラット'],fontH:'書体',fonts:['明朝','ゴシック'],
   install:'ホーム画面に追加',instIOS:'Safari でこのページを開き、共有ボタン →「ホーム画面に追加」を選びます。',instOther:'ブラウザのメニューから「ホーム画面に追加」または「インストール」を選びます。',instFrame:'ここは claude.ai 内の表示です。ホーム画面アプリにするには、Web アプリ版のページを iPhone の Safari で開いて追加してください。',instDone:'ホーム画面アプリとして起動しています',
   backup:'バックアップ',exportJson:'データを書き出す',importJson:'データを読み込む',copyJson:'コピー',copied:'コピーしました',imported:'読み込みました',importFail:'読み込めませんでした',backupNote:'claude.ai 版とホーム画面版のあいだでデータを移すときに使います。',
   shortDate:d=>`${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`,
@@ -529,7 +559,7 @@ en:{digs:['Digits','Dots'],details:'Details',note:'Notes',linksL:'Links (one per
   widgetH:'Widget',widgetSum:'Scriptable',widgetHow:'1. Install the free app “Scriptable” from the App Store.<br>2. Copy the script below, create a new script in Scriptable with “+”, paste it, name it “gliiint” and save.<br>3. Run the script once in Scriptable and sign in with the same email as this app.<br>4. Long-press the Home Screen → “+” → add a Scriptable widget → long-press it, “Edit Widget”, set Script to “gliiint” and Parameter to what you want to show.',widgetModes:'Parameter: <b>today</b> (completion and clock) / <b>todo</b> (to-do list; <b>todo:Doing</b> picks a list; in medium and large, tap a circle to move the card to the last list and “+” to add a card; an empty widget adds a card when tapped) / <b>next</b> (next step)',copyScript:'Copy script',openScript:'View script',scriptCopied:'Script copied',
   wd:['S','M','T','W','T','F','S'],wdl:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],when:['Morning','Midday','Evening','Anytime'],
   wdLong:d=>d.toLocaleDateString('en-US',{weekday:'long'}),ym:d=>d.toLocaleDateString('en-US',{month:'long',year:'numeric'}),now:'Now',
-  photo:'Photo',photoRemove:'Remove photo',photoPick:'Choose photo',photoChange:'Change photo',imgTooMany:'Too many photos to store. Remove a few first.',imgNoSync:'Could not save the photo to the cloud (saved on this device). Check the Firestore rules.',lang:'Language',bgH:'Background',bgUpload:'Choose image',bgRemove:'Remove image',bgNote:'Background images are stored on this device only.',dim:'Dim',blur:'Blur',glassA:'Glass',tint:'Glass tint',tints:['Frost','Smoke'],bgFail:'Could not store this image. Try a smaller one.',bgNames:['Frost','Mist','Night','Aurora','Accent','Ink','Midnight','Lime','Mint','Neon','Pale','Violet','gliiint','gliiint Night'],thH:'Theme',grpLook:'Theme & appearance',grpBg:'Background & glass',grpNotif:'Notifications & reminders',grpApp:'App & backup',ver:'Version',setSum:'Account, theme, background, notifications, backup',thNote:'Switches the background and accent (routine colours and photos stay as they are)',thNames:['gliiint','gliiint Night','Frost','Midnight','Lime','Mint','Neon','Pale','Violet','Ink'],thApplied:n=>`Theme set to ${n}`,modeH:'Appearance',modes:['Dark','Light'],texH:'Surface',texs:['Glass','Flat'],fontH:'Typeface',fonts:['Serif','Sans'],
+  grad:'Gradient',grads:['Top right','Top left','Top down','Bottom up','Diagonal','Centre','None'],photo:'Photo',photoRemove:'Remove photo',photoPick:'Choose photo',photoChange:'Change photo',imgTooMany:'Too many photos to store. Remove a few first.',imgNoSync:'Could not save the photo to the cloud (saved on this device). Check the Firestore rules.',lang:'Language',bgH:'Background',bgUpload:'Choose image',bgRemove:'Remove image',bgNote:'Background images are stored on this device only.',dim:'Dim',blur:'Blur',glassA:'Glass',glassBlur:'Glass blur',tint:'Glass tint',tints:['Frost','Smoke'],bgFail:'Could not store this image. Try a smaller one.',bgNames:['Frost','Mist','Night','Aurora','Accent','Ink','Midnight','Lime','Mint','Neon','Pale','Violet','gliiint','gliiint Night'],thH:'Theme',grpLook:'Theme & appearance',grpBg:'Background & glass',grpNotif:'Notifications & reminders',grpApp:'App & backup',ver:'Version',setSum:'Account, theme, background, notifications, backup',thNote:'Switches the background and accent (routine colours and photos stay as they are)',thNames:['gliiint','gliiint Night','Frost','Midnight','Lime','Mint','Neon','Pale','Violet','Ink'],thApplied:n=>`Theme set to ${n}`,modeH:'Appearance',modes:['Dark','Light'],texH:'Surface',texs:['Glass','Flat'],fontH:'Typeface',fonts:['Serif','Sans'],
   install:'Add to Home Screen',instIOS:'Open this page in Safari, tap Share, then “Add to Home Screen”.',instOther:'Use your browser menu: “Add to Home Screen” or “Install”.',instFrame:'You are viewing this inside claude.ai. To install it, open the web app version in Safari on your iPhone and add it there.',instDone:'Running as a Home Screen app',
   backup:'Backup',exportJson:'Export data',importJson:'Import data',copyJson:'Copy',copied:'Copied',imported:'Imported',importFail:'Could not import',backupNote:'Use this to move data between the claude.ai page and the Home Screen app.',
   shortDate:d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),
@@ -608,12 +638,12 @@ function norm(d){const th=d.theme||{};d.theme={g1:hx(th.g1,PRE[0][0]),g2:hx(th.g
    if(!t||!Array.isArray(t.boards)||!t.boards.length)d.todo={cur:null,boards:[nb()]};
    else t.boards.forEach(b=>{b.name=String(b.name||'');b.lists=Array.isArray(b.lists)?b.lists:[];b.lists.forEach(l=>{l.name=String(l.name||'');l.color=HEX.test(l.color||'')?l.color:'';l.cards=Array.isArray(l.cards)?l.cards:[];l.cards.forEach(c=>{c.t=String(c.t||'');c.note=String(c.note||'');c.due=/^\d{4}-\d{2}-\d{2}$/.test(c.due||'')?c.due:'';c.label=HEX.test(c.label||'')?c.label:'';c.pri=['high','mid','low'].includes(c.pri)?c.pri:'';c.checks=Array.isArray(c.checks)?c.checks:[]})})});
    d.todo.cur=d.todo.boards.some(b=>b.id===d.todo.cur)?d.todo.cur:d.todo.boards[0].id}const bg=d.bg||{};const cl=(v,a,b,df)=>typeof v==='number'&&v>=a&&v<=b?v:df;
-  d.bg={kind:bg.kind==='image'?'image':'preset',preset:BGK.includes(bg.preset)?bg.preset:'frost',tint:bg.tint==='smoke'?'smoke':'frost',dim:cl(bg.dim,0,.8,.12),blur:cl(bg.blur,0,40,0),glass:cl(bg.glass,.05,.9,.16)};
+  d.bg={kind:bg.kind==='image'?'image':'preset',preset:BGK.includes(bg.preset)?bg.preset:'frost',tint:bg.tint==='smoke'?'smoke':'frost',dim:cl(bg.dim,0,.8,.12),blur:cl(bg.blur,0,40,0),glass:cl(bg.glass,0,.9,.16),gblur:cl(bg.gblur,0,40,28)};
   d.routines.forEach((r,i)=>{const p=PRE[(i+1)%PRE.length];r.c1=hx(r.c1,hx(r.color,p[0]));r.c2=hx(r.c2,p[1]);delete r.color;
     r.when=OLDW[r.when]||(WHEN.includes(r.when)?r.when:'any');
     r.days=Array.isArray(r.days)?[...new Set(r.days.filter(x=>ALL.includes(x)))].sort():ALL.slice();
     r.remind={on:!!(r.remind&&r.remind.on),time:TM.test(r.remind&&r.remind.time||'')?r.remind.time:DEFT[r.when]};
-    r.imgBlur=typeof r.imgBlur==='number'&&r.imgBlur>=0&&r.imgBlur<=24?r.imgBlur:undefined;r.steps=Array.isArray(r.steps)?r.steps:[]});return d}
+    r.grad=['tr','tl','tb','bt','diag','center','none'].includes(r.grad)?r.grad:'tr';r.imgBlur=typeof r.imgBlur==='number'&&r.imgBlur>=0&&r.imgBlur<=24?r.imgBlur:undefined;r.steps=Array.isArray(r.steps)?r.steps:[]});return d}
 
 /* ---- 保存 ---- */
 const LS='routine-app-v1';
@@ -712,7 +742,7 @@ function schedLabel(r){const d=r.days;if(d.length===7)return tr('every');if(d.jo
 function applyTheme(){const st=document.documentElement.style,b=S.bg,rc=document.documentElement.classList;rc.toggle('light',S.ui.light);rc.toggle('flat',S.ui.flat);rc.toggle('sans',S.ui.font==='sans');st.setProperty('--g1',S.theme.g1);st.setProperty('--g2',S.theme.g2);document.documentElement.lang=S.lang;
   {const base=b.kind==='image'&&BGIMG?'#000000':(BGBASE[b.preset]||'#060608');document.documentElement.style.backgroundColor=base;const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=base}
   $('#bg').style.background=b.kind==='image'&&BGIMG?`url("${BGIMG}") center/cover no-repeat`:bgVal(b.preset);
-  const sm=b.tint==='smoke'&&!S.ui.light;st.setProperty('--gt',sm?'18,18,24':'255,255,255');st.setProperty('--ctr',S.ui.light?0:sm?.78:.3);st.setProperty('--ga',b.glass);st.setProperty('--dim',b.dim);st.setProperty('--bgblur',b.blur+'px')}
+  const sm=b.tint==='smoke'&&!S.ui.light;st.setProperty('--gt',sm?'18,18,24':'255,255,255');st.setProperty('--ctr',S.ui.light?0:sm?.78:.3);st.setProperty('--ga',b.glass);st.setProperty('--gb',b.gblur+'px');st.setProperty('--gk',Math.min(1,b.glass/.15).toFixed(3));st.setProperty('--dim',b.dim);st.setProperty('--bgblur',b.blur+'px')}
 const heatBg=q=>`color-mix(in srgb,color-mix(in srgb,var(--g2),var(--g1) ${Math.round(q*100)}%) ${Math.round(35+q*65)}%,rgba(var(--fg),.1))`;
 
 /* ---- タイマー ---- */
@@ -783,7 +813,7 @@ function vToday(){
   ${isT?'':`<p class="past">${esc(tr('editing',tr('shortDate',kd(D))))}<button class="txt" data-day="${today()}">${tr('backToday')}</button></p>`}
   <div class="grid">${on.map(r=>{const d=doneOf(r.id),p=ratio(r,D),f=full(r,D),st=streak(r),ss=stepsOn(r,D);
     const im=IMG[r.id];
-    return `<article class="card${im?' hasimg':''}" style="--c1:${r.c1};--c2:${r.c2}">${im?`<i class="cimg" style="background-image:url('${im}');--cb:${+r.imgBlur||0}px"></i>`:''}
+    return `<article class="card g-${r.grad||'tr'}${im?' hasimg':''}" style="--c1:${r.c1};--c2:${r.c2}">${im?`<i class="cimg" style="background-image:url('${im}');--cb:${+r.imgBlur||0}px"></i>`:''}
       <div class="ch"><div><h3>${esc(r.name)}</h3><p class="meta">${tr('when')[WHEN.indexOf(r.when)]}${r.remind.on?` ${r.remind.time}`:''} ・ ${tr('meta',ss.length,mins(r,D))}${st?` ・ ${tr('streak',st)}`:''}</p></div><div class="cnt">${dm(cntDone(r,D)+'/'+planIds(r,D).length)}</div></div>
       <div class="line"><i style="width:${p*100}%"></i></div>
       <ul class="sts">${ss.map(s=>row(r,s,d.includes(s.id),isT)).join('')}</ul>
@@ -945,7 +975,8 @@ function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
     <p class="hint">${tr('bgNote')}</p>
     <p class="fl">${tr('tint')}</p>${seg('data-tint',['frost','smoke'],tr('tints'),b.tint)}
     <div style="display:grid;gap:6px;margin-top:14px">
-      <label class="sl">${tr('glassA')}<input type="range" min=".05" max=".9" step=".01" value="${b.glass}" data-bgr="glass"></label>
+      <label class="sl">${tr('glassA')}<input type="range" min="0" max=".9" step=".01" value="${b.glass}" data-bgr="glass"></label>
+      <label class="sl">${tr('glassBlur')}<input type="range" min="0" max="40" step="1" value="${b.gblur}" data-bgr="gblur"></label>
       <label class="sl">${tr('dim')}<input type="range" min="0" max=".8" step=".01" value="${b.dim}" data-bgr="dim"></label>
       <label class="sl">${tr('blur')}<input type="range" min="0" max="40" step="1" value="${b.blur}" data-bgr="blur"></label></div>`)}
     ${grp('notif',tr('grpNotif'),'',`<div class="row">${ns==='default'?`<button class="pill" data-notif>${tr('notifOff')}<span class="ic">${IC.check}</span></button>`:`<span class="meta" style="color:var(--muted)">${tr(ns==='granted'?'notifOn':ns==='denied'?'notifDenied':'notifNA')}</span>`}
@@ -960,7 +991,7 @@ function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
     <div class="row">${DL||!inFrame?`<button class="pill" data-exp>${tr('exportJson')}<span class="ic">${IC.cal}</span></button>`:''}<button class="pill" data-copy>${tr('copyJson')}<span class="ic">${IC.check}</span></button><label class="pill">${tr('importJson')}<span class="ic">${IC.play}</span><input class="vh" type="file" accept=".json,application/json" data-import></label></div>
     <p class="hint">${tr('backupNote')}</p>`)}</details>`;
   const W=L[S.lang];
-  return S.routines.map((r,ri)=>{const so=SORT.has(r.id);return `<details class="card ed" data-r="${r.id}" data-d="r:${r.id}" style="--c1:${r.c1};--c2:${r.c2}"${o('r:'+r.id)}>
+  return S.routines.map((r,ri)=>{const so=SORT.has(r.id);return `<details class="card ed g-${r.grad||'tr'}" data-r="${r.id}" data-d="r:${r.id}" style="--c1:${r.c1};--c2:${r.c2}"${o('r:'+r.id)}>
     <summary><i class="sw big${IMG[r.id]?' ph':''}"${IMG[r.id]?` style="background-image:url('${IMG[r.id]}')"`:''}></i><span class="sum"><b>${esc(r.name||tr('untitled'))}</b><small>${esc(schedLabel(r))} ・ ${tr('meta',r.steps.length,mins(r))}${r.remind.on?` ・ ${r.remind.time}`:''}</small></span>
       <button class="ib sm" data-rmv="-1" aria-label="${tr('up')}"${ri?'':' disabled'}>↑</button><button class="ib sm" data-rmv="1" aria-label="${tr('down')}"${ri<S.routines.length-1?'':' disabled'}>↓</button><i class="chev"></i></summary>
     <div class="row"><input class="nmi" data-f="name" value="${esc(r.name)}" aria-label="${tr('name')}" maxlength="40">
@@ -970,6 +1001,8 @@ function vEdit(){const ns=notifState(),o=k=>OPEN.has(k)?' open':'';
     <div class="two"><div><p class="fl">${tr('reminder')}</p>
       <div class="row"><button class="tg" role="switch" aria-checked="${r.remind.on}" data-rem aria-label="${tr('reminder')}">${r.remind.on?tr('on'):tr('off')}<i></i></button><input type="time" data-rt value="${r.remind.time}" aria-label="${tr('reminder')}"></div></div>
       <div><p class="fl">${tr('colour')}</p><div class="pre">${presets([r.c1,r.c2],'data-rp')}<input type="color" data-c="c1" value="${r.c1}" aria-label="${tr('c1')}"><input type="color" data-c="c2" value="${r.c2}" aria-label="${tr('c2')}"></div></div></div>
+    <p class="fl">${tr('grad')}</p>
+    <div class="gsel">${['tr','tl','tb','bt','diag','center','none'].map((g,i)=>`<button data-rg="${g}" class="g-${g}" aria-pressed="${(r.grad||'tr')===g}" style="--c1:${r.c1};--c2:${r.c2}"><i></i><span>${tr('grads')[i]}</span></button>`).join('')}</div>
     <p class="fl">${tr('photo')}</p>
     <div class="row phrow">${IMG[r.id]?`<span class="phprev" style="background-image:url('${IMG[r.id]}')"></span>`:''}<label class="pill">${IMG[r.id]?tr('photoChange'):tr('photoPick')}<span class="ic">${IC.play}</span><input class="vh" type="file" accept="image/*" data-rimg></label>${IMG[r.id]?`<button class="txt" data-rimgdel>${tr('photoRemove')}</button>`:''}</div>
     ${IMG[r.id]?`<label class="sl" style="margin-top:8px">${tr('blur')}<input type="range" min="0" max="24" step="1" value="${+r.imgBlur||0}" data-rblur></label>`:''}
@@ -1082,6 +1115,7 @@ $('#view').addEventListener('click',async e=>{
   if(!r)return;
   if(t.dataset.rmv){e.preventDefault();const i=S.routines.indexOf(r),j=i+ +t.dataset.rmv;if(j<0||j>=S.routines.length)return;[S.routines[i],S.routines[j]]=[S.routines[j],S.routines[i]];save();return render()}
   if(t.hasAttribute('data-sort')){SORT.has(r.id)?SORT.delete(r.id):SORT.add(r.id);return render()}
+  if(t.dataset.rg){r.grad=t.dataset.rg;save();return render()}
   if(t.hasAttribute('data-rimgdel')){delete IMG[r.id];saveImgs();return render()}
   if(t.dataset.rp){const p=PRE[+t.dataset.rp];r.c1=p[0];r.c2=p[1];save();return render()}
   if(t.dataset.wd){const i=+t.dataset.wd;r.days=r.days.includes(i)?r.days.filter(x=>x!==i):[...r.days,i].sort();save();return render()}
@@ -1128,7 +1162,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.05-2';
+const APPV='2026.12.05-3';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
