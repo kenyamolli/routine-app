@@ -444,20 +444,14 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr) auto}.side{text-align:right;grid-template-columns:1fr}}
 @media(max-width:560px){.st .pill .lb{display:none}.st .pill{padding:0 5px;gap:0}.row.sp{flex-wrap:wrap}}
 @media(max-width:480px){.st{grid-template-columns:minmax(0,1fr) auto}.acts{flex-wrap:nowrap}}
-/* ---- カード間の余白を広めに ---- */
-.days{margin:18px 0 18px}
-.cta{margin-top:18px}
+/* ---- カード間の余白を広めに（カードの中の余白は変えない） ---- */
 .grid{gap:20px;margin-top:20px}
-.sts{gap:9px}
 .ed{margin-top:18px}
 .add{margin-top:22px}
 .sets{margin-top:32px}
 .stats{gap:20px}
 .panel+h2,h2{margin-top:36px}
 .colsx{gap:16px}
-.tcs{gap:8px}
-.dtl{gap:10px}
-.thm{gap:14px}
 </style></head><body>
 <div id="bg"></div><div id="bgdim"></div>
 <header><div class="wrap"><div class="dcard glass" id="dcard"></div><div class="ttl"><h1 id="title"></h1><p class="sync" id="sync"></p></div></div></header>
@@ -1134,7 +1128,7 @@ const FIRED='routine-fired';
 function fire(r){const b=$('#remind');b.dataset.r=r.id;b.innerHTML=`<p>${esc(tr('remTitle',r.name))}</p><div class="row"><button class="pill solid" data-rs>${tr('start')}<span class="ic">${IC.play}</span></button><button class="pill" data-rx>${tr('dismiss')}<span class="ic">${IC.check}</span></button></div>`;b.hidden=false;beep();
   notify(tr('remTitle',r.name),stepsOn(r,today()).map(s=>s.name).join(' / '),r.id)}
 function notify(title,body,tag){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(g=>g.showNotification(title,{body,tag,icon:'icon-192.png'})).catch(()=>{});return}new Notification(title,{body,tag})}catch(e){}}
-const APPV='2026.12.05-1';
+const APPV='2026.12.05-2';
 if('serviceWorker' in navigator&&!inFrame&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
